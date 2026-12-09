@@ -30,7 +30,7 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
   <section class="wrap pb-20 sm:pb-28">
     <div class="grid gap-14 lg:grid-cols-12">
       <div class="lg:col-span-8">
-        <div id="form-errors" class="mb-8 hidden rounded-md border border-error bg-surface p-5 text-error" tabindex="-1" role="alert">
+        <div id="form-errors" class="mb-8 hidden rounded-md border border-error bg-surface p-5 text-error" tabindex="-1" role="alert" aria-live="assertive">
           <h2 class="font-sans text-lg font-semibold">Merci de corriger les points suivants :</h2>
           <ul class="mt-3 list-disc space-y-1 pl-6"></ul>
         </div>
@@ -92,7 +92,7 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
           <!-- Anti-spam : champ invisible que seuls les robots remplissent. -->
           <div class="hidden" hidden aria-hidden="true">
             <label for="website">Ne pas remplir</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
           </div>
 
           <div>

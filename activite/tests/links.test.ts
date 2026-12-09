@@ -23,7 +23,13 @@ test('aucun lien interne cassé', () => {
   for (const e of files) {
     const f = join(e.parentPath, e.name);
     const s = readFileSync(f, 'utf8');
-    const urls = [...s.matchAll(/\b(?:href|src|action)="(\/[^"]*)"/g), ...s.matchAll(/url\(["']?(\/[^)"']*)/g)].map((m) => m[1]);
+    const srcsetUrls = [...s.matchAll(/\bsrcset="([^"]*)"/g)]
+      .flatMap((m) => m[1].split(',').map((part) => part.trim().split(/\s+/)[0]))
+      .filter((u) => u.startsWith('/'));
+    const urls = [
+      ...[...s.matchAll(/\b(?:href|src|action)="(\/[^"]*)"/g), ...s.matchAll(/url\(["']?(\/[^)"']*)/g)].map((m) => m[1]),
+      ...srcsetUrls,
+    ];
     for (const u of urls) {
       if (u.startsWith('//')) continue;
       const path = u.split(/[?#]/)[0];

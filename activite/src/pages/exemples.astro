@@ -21,7 +21,7 @@ import { site } from '../config';
     {examples.map((x, i) => (
       <section class:list={['border-b border-line', i % 2 === 0 && 'bg-surface']} aria-labelledby={`ex-${x.id}`}>
         <div class="wrap section">
-          <div class="group relative grid gap-12 rounded-lg p-3 -m-3 transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 lg:grid-cols-12 lg:items-center">
+          <div class:list={['group relative grid gap-12 rounded-lg p-3 -m-3 transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 lg:grid-cols-12 lg:items-center', i % 2 === 0 ? 'hover:bg-ground/60 focus-within:ring-offset-surface' : 'hover:bg-surface/80 focus-within:ring-offset-ground']}>
             <div class:list={['transition-transform group-hover:-translate-y-1 lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
               <Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} eager={i === 0} />
             </div>
@@ -43,7 +43,7 @@ import { site } from '../config';
                   <dd class="mt-1 text-muted">{x.quotePath}</dd>
                 </div>
               </dl>
-              <a href={x.url} class="btn btn-primary mt-9 group-hover:bg-accent-hover after:absolute after:inset-0 focus-visible:outline-none">Ouvrir l’exemple<span class="sr-only"> : {x.trade}</span></a>
+              <a href={x.url} class="btn btn-primary mt-9 group-hover:bg-accent-hover after:absolute after:inset-0 after:z-10 focus-visible:outline-none">Ouvrir l’exemple<span class="sr-only"> : {x.trade}</span></a>
             </div>
           </div>
         </div>

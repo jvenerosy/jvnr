@@ -1,6 +1,6 @@
 // Textes du site : exemples, offre, méthode, FAQ, choix du formulaire.
 // Les coordonnées, prix et URL sont dans src/config.ts.
-import { offer } from '../config.ts';
+import { offer, hosting, maintenance } from '../config.ts';
 import { demos, demoPath } from '../demos.ts';
 
 /** 1490 → « 1 490 € » (espace insécable fine, comme en typographie française). */
@@ -81,7 +81,8 @@ export const offerItems = [
   { title: 'Zone d’intervention', text: 'Les communes et secteurs où vous travaillez, pour que le visiteur sache tout de suite si vous venez chez lui.' },
   { title: 'Formulaire de demande de devis', text: 'Type de travaux, commune, délai, budget : vous recevez des demandes déjà qualifiées.' },
   { title: 'Bases du référencement local', text: 'Titres, descriptions, données structurées et pages pensées pour les recherches « métier + ville ».' },
-  { title: 'Mise en ligne', text: 'Installation sur l’hébergement, branchement du nom de domaine et vérifications finales.' },
+  { title: 'Hébergement et domaine .fr (1re année)', text: 'Hébergement standard et nom de domaine .fr inclus la première année, enregistré à votre nom.' },
+  { title: 'Mise en ligne', text: 'Installation, branchement du nom de domaine et vérifications finales.' },
 ];
 
 /** Section « Ce dont j'ai besoin de votre part ». */
@@ -98,8 +99,6 @@ export const needs = [
 export const options = [
   { icon: 'file-plus', title: 'Pages supplémentaires', text: 'Une page par service, par ville importante ou par type de chantier.' },
   { icon: 'pen-line', title: 'Rédaction des textes', text: 'Je rédige à partir d’un échange avec vous, au lieu de partir de vos notes.' },
-  { icon: 'server', title: 'Hébergement', text: 'Je peux m’en occuper, ou installer le site chez l’hébergeur de votre choix.' },
-  { icon: 'globe', title: 'Nom de domaine', text: 'Réservation ou transfert, à votre nom.' },
   { icon: 'shopping-cart', title: 'Site marchand ou fonctionnalités spécifiques', text: 'Prise de rendez-vous, espace client, catalogue… étudiés au cas par cas.' },
 ];
 
@@ -136,7 +135,14 @@ export const faq = [
   { q: 'Pourrai-je modifier le site moi-même ?', a: 'Oui pour l’essentiel : ajouter une réalisation, changer un texte ou un numéro. Je vous montre comment faire à la mise en ligne.' },
   { q: 'Est-ce que vous garantissez la première place sur Google ?', a: 'Non, et personne ne peut le garantir honnêtement. Je mets en place les bases du référencement local (pages claires, titres, zone d’intervention, données structurées) qui aident Google à comprendre ce que vous faites et où.' },
   { q: 'Le site m’appartient-il ?', a: 'Le nom de domaine est enregistré à votre nom. Les conditions de livraison et de propriété du site sont écrites noir sur blanc dans le devis.' },
-  { q: 'La maintenance est-elle obligatoire ?', a: 'Non. C’est une option, utile si vous ne voulez pas vous occuper des mises à jour et des petites modifications.' },
+  {
+    q: 'La maintenance est-elle obligatoire ?',
+    a: `Non. Avec la maintenance optionnelle à ${euros(maintenance.pricePerMonth ?? 59)}/mois, les mises à jour, petites modifications, sauvegardes ainsi que la gestion et le coût des renouvellements de l’hébergement standard et du domaine .fr sont inclus. Sans maintenance, le forfait hébergement standard, domaine .fr et gestion des renouvellements coûte ${euros(hosting.renewalPerYear)}/an à partir de la deuxième année.`,
+  },
+  {
+    q: 'Quel est le délai habituel et comment se fait le paiement ?',
+    a: `Le délai habituel est de ${offer.typicalDelay}. Le règlement se fait en deux fois : 50 % à la commande et 50 % à la mise en ligne (soit ${euros(offer.price / 2)} à la commande et ${euros(offer.price / 2)} à la mise en ligne pour l’offre principale), par virement bancaire ou PayPal.`,
+  },
   { q: 'Vous travaillez seulement en Seine-et-Marne ?', a: 'Je suis basé à Châtres et je travaille en priorité en Seine-et-Marne et en Île-de-France, ce qui permet de se voir facilement. Les échanges peuvent aussi se faire par téléphone ou en visio.' },
 ];
 

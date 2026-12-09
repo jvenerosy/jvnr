@@ -103,7 +103,7 @@ if (!noindex) {
         '@type': 'Offer',
         '@id': `${site.domain}/offre/#offer`,
         name: 'Site internet pour artisan',
-        description: `Site internet complet de ${offer.pages} : design adapté au métier, mobile, réalisations, avis clients, zone d’intervention, formulaire de devis, bases du référencement local et mise en ligne.`,
+        description: `Site internet complet de ${offer.pages} : design adapté au métier, mobile, réalisations, avis clients, zone d’intervention, formulaire de devis, bases du référencement local, hébergement standard et nom de domaine .fr inclus la première année, mise en ligne.`,
         url: `${site.domain}/offre/`,
         price: offer.price,
         priceCurrency: 'EUR',
@@ -192,7 +192,7 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
             <Icon name="phone" size={18} class="text-accent" />
             {site.phone}
           </a>
-          <a href="/contact/" class="btn btn-primary whitespace-nowrap">Discuter de mon projet</a>
+          <a href="/contact/" class:list={['btn btn-primary whitespace-nowrap', isCurrent('/contact/') && 'bg-accent-hover ring-2 ring-accent ring-offset-2 ring-offset-ground']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Discuter de mon projet</a>
         </div>
 
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
@@ -204,9 +204,9 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
           </summary>
           <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-ground shadow-sm">
             <ul class="wrap flex flex-col py-3 text-lg">
-              <li><a href="/" class="block py-3" aria-current={path === '/' ? 'page' : undefined}>Accueil</a></li>
-              {nav.map((l) => <li><a href={l.href} class="block py-3" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
-              <li><a href="/contact/" class="block py-3 font-semibold text-accent" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a></li>
+              <li><a href="/" class:list={['block py-3 underline-offset-8', path === '/' && 'font-semibold underline decoration-accent decoration-2']} aria-current={path === '/' ? 'page' : undefined}>Accueil</a></li>
+              {nav.map((l) => <li><a href={l.href} class:list={['block py-3 underline-offset-8', isCurrent(l.href) && 'font-semibold underline decoration-accent decoration-2']} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+              <li><a href="/contact/" class:list={['block py-3 font-semibold text-accent underline-offset-8', isCurrent('/contact/') && 'underline decoration-accent decoration-2']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a></li>
             </ul>
           </nav>
         </details>
@@ -237,6 +237,7 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
           <ul class="mt-4 space-y-2">
             <li><a href="/" class="hover:underline">Accueil</a></li>
             {nav.map((l) => <li><a href={l.href} class="hover:underline">{l.label}</a></li>)}
+            <li><a href="/contact/" class="hover:underline">Contact</a></li>
             <li><a href="/mentions-legales/" class="hover:underline">Mentions légales</a></li>
             <li><a href="/confidentialite/" class="hover:underline">Confidentialité</a></li>
           </ul>
@@ -250,7 +251,7 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
     <!-- Barre d'action mobile : le padding-bottom du body évite qu'elle masque le pied de page. -->
     <nav aria-label="Actions rapides" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] gap-2 border-t border-line bg-ground px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
       <a href={phoneHref(site.phone)} class="btn btn-secondary px-4 text-[0.9375rem] whitespace-nowrap"><Icon name="phone" size={18} />Appeler</a>
-      <a href="/contact/" class="btn btn-primary px-3 text-[0.9375rem] leading-tight">Discuter de mon projet</a>
+      <a href="/contact/" class:list={['btn btn-primary px-3 text-[0.9375rem] leading-tight', isCurrent('/contact/') && 'bg-accent-hover ring-2 ring-accent ring-offset-2 ring-offset-ground']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Discuter de mon projet</a>
     </nav>
   </body>
 </html>

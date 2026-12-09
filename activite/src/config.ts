@@ -63,10 +63,15 @@ export const offer = {
   pages: '5 à 7 pages',
 
   /** Conditions de paiement. Vide = aucun engagement affiché sur le site. */
-  paymentTerms: '',
+  paymentTerms: '50 % à la commande et 50 % à la mise en ligne (soit 745 € à la commande et 745 € à la mise en ligne pour l’offre principale). Règlement par virement bancaire ou PayPal.',
 
-  /** Délai moyen de réalisation. Vide = aucun délai promis sur le site. */
-  typicalDelay: '',
+  /** Délai habituel de réalisation (indicatif, sans promesse de délai ferme). */
+  typicalDelay: '2 à 3 semaines après réception des textes et photos',
+};
+
+export const hosting = {
+  /** Forfait annuel sans maintenance : hébergement standard, domaine .fr et gestion des renouvellements. */
+  renewalPerYear: 149,
 };
 
 export const maintenance = {
@@ -81,6 +86,7 @@ export const maintenance = {
     'Mises à jour techniques et surveillance du site',
     'Petites modifications de contenu (photos, textes, horaires)',
     'Sauvegardes',
+    'Gestion et coût des renouvellements de l’hébergement standard et du nom de domaine .fr',
   ],
 };
 

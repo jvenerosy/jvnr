@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Icon from '../components/Icon.astro';
-import { site, offer, maintenance } from '../config';
+import { site, offer, hosting, maintenance } from '../config';
 import { offerItems, needs, options, euros } from '../data/contenu';
 
 const serviceSchema = {
@@ -25,11 +25,11 @@ const serviceSchema = {
     price: offer.price,
     priceCurrency: 'EUR',
     availability: 'https://schema.org/InStock',
-    description: offer.priceNote,
+    description: `${offer.priceNote}. Hébergement standard et nom de domaine .fr inclus la première année.`,
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Options facultatives',
+    name: 'Options facultatives et renouvellement',
     itemListElement: [
       ...options.map((o) => ({
         '@type': 'Offer',
@@ -57,6 +57,22 @@ const serviceSchema = {
             },
           }]
         : []),
+      {
+        '@type': 'Offer',
+        price: hosting.renewalPerYear,
+        priceCurrency: 'EUR',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: hosting.renewalPerYear,
+          priceCurrency: 'EUR',
+          unitCode: 'ANN',
+        },
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Hébergement standard et domaine .fr (renouvellement annuel, hors maintenance)',
+          description: 'Forfait annuel incluant l’hébergement standard, le nom de domaine .fr et la gestion des renouvellements sans maintenance.',
+        },
+      },
     ],
   },
 };
@@ -64,7 +80,7 @@ const serviceSchema = {
 <Base
   title={`Offre et tarif : site internet artisan à ${euros(offer.price)}`}
   breadcrumb="Offre et tarifs"
-  description={`Site internet pour artisan à ${euros(offer.price)} net : ${offer.pages}, design sur mesure, mobile, chantiers, formulaire de devis, SEO local et mise en ligne.`}
+  description={`Site internet pour artisan à ${euros(offer.price)} net : ${offer.pages}, design sur mesure, mobile, devis, SEO local, hébergement et .fr inclus 1re année.`}
   schema={[serviceSchema]}
 >
   <PageHeader title="Une offre, un prix, tout est écrit" intro="Un site complet pour présenter votre entreprise et recevoir des demandes de devis. Ce qui est compris est listé ci-dessous ; les besoins particuliers font l’objet d’un devis adapté." />
@@ -131,19 +147,21 @@ const serviceSchema = {
           </ul>
         </div>
       )}
+      <p class="mt-6 text-muted">Sans maintenance, le forfait hébergement standard, nom de domaine .fr et gestion des renouvellements coûte <strong class="font-semibold text-ink tabular-nums">{euros(hosting.renewalPerYear)}/an</strong> à partir de la deuxième année. Un domaine plus cher, un hébergement particulier ou un besoin spécifique fait l’objet d’un devis adapté.</p>
     </div>
   </section>
 
   <section class="wrap section grid gap-12 lg:grid-cols-12" aria-labelledby="conditions">
     <div class="lg:col-span-5">
-      <h2 id="conditions">Devis et paiement</h2>
+      <h2 id="conditions">Délai, devis et paiement</h2>
     </div>
     <div class="space-y-5 text-lg lg:col-span-7">
       <p>Chaque projet commence par un devis écrit, qui reprend le contenu exact du site, les options choisies et le prix.</p>
+      {offer.typicalDelay && <p>Délai habituel : {offer.typicalDelay}.</p>}
       {offer.paymentTerms
         ? <p>{offer.paymentTerms}</p>
         : <p class="text-muted">Les conditions de paiement sont précisées dans le devis.</p>}
-      <p class="text-muted">Besoin particulier (site marchand, prise de rendez-vous, nombreuses pages) : devis adapté après un premier échange.</p>
+      <p class="text-muted">Besoin particulier (domaine spécifique, hébergement particulier, site marchand, prise de rendez-vous, nombreuses pages) : devis adapté après un premier échange.</p>
     </div>
   </section>
 

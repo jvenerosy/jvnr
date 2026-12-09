@@ -13,6 +13,8 @@
 ## Offre principale
 
 - Tarif : 1 490 € net (TVA non applicable, art. 293 B du CGI)
+- Paiement : 50 % à la commande et 50 % à la mise en ligne (soit 745 € à la commande et 745 € à la mise en ligne), par virement bancaire ou PayPal
+- Délai habituel : 2 à 3 semaines après réception des textes et photos (délai habituel indicatif)
 - Inclus :
   - Site complet de 5 à 7 pages (accueil, services, réalisations, entreprise, zone d’intervention, formulaire de demande de devis, mentions légales)
   - Design adapté au métier (couleurs, typographie et mise en page sur mesure)
@@ -20,9 +22,11 @@
   - Mise en avant des réalisations en photos avec commune, des avis clients et de la zone d’intervention
   - Formulaire de demande de devis qualifié (type de travaux, commune, délai, budget)
   - Bases du référencement local (titres, descriptions, données structurées, pages métier + secteur)
-  - Mise en ligne sur le nom de domaine et vérifications finales
-- Maintenance (option facultative) : 59 €/mois (mises à jour techniques et surveillance du site, petites modifications de contenu, sauvegardes) — facultative, sans engagement obligatoire.
-- Autres options sur devis (facultatives) : pages supplémentaires, rédaction complète des textes, hébergement, nom de domaine, fonctionnalités spécifiques.
+  - Hébergement standard et nom de domaine .fr inclus la première année (domaine enregistré au nom du client)
+  - Mise en ligne et vérifications finales
+- Maintenance (option facultative) : 59 €/mois (mises à jour techniques et surveillance du site, petites modifications de contenu, sauvegardes, gestion et coût des renouvellements de l’hébergement standard et du nom de domaine .fr) — facultative, sans engagement obligatoire.
+- Renouvellement sans maintenance : 149 €/an (forfait hébergement standard, nom de domaine .fr et gestion des renouvellements à partir de la deuxième année).
+- Autres options sur devis (facultatives) : pages supplémentaires, rédaction complète des textes, domaine plus cher ou hébergement particulier, site marchand ou fonctionnalités spécifiques.
 - Propriété : le nom de domaine est enregistré au nom du client ; conditions de livraison et de propriété précisées dans le devis écrit.
 
 ## Méthode (6 étapes)

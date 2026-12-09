@@ -1,10 +1,10 @@
 // Après `npm run build` : contrôle SEO, GEO (llms.txt) et microdonnées Schema.org JSON-LD sur dist/.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, offer } from '../src/config.ts';
+import { site, offer, hosting, maintenance } from '../src/config.ts';
 import { faq } from '../src/data/contenu.ts';
 import { demos } from '../src/demos.ts';
 import { phoneE164 } from '../src/lib/contact.ts';
@@ -69,10 +69,21 @@ test('SEO de base + Open Graph + Twitter + h1 unique + JSON-LD valide sur chaque
     assert.ok(entities.some((e) => e['@type'] === 'WebSite'), `WebSite manquant : ${page.file}`);
     const biz = entities.find((e) => e['@type'] === 'ProfessionalService') as Record<string, unknown> | undefined;
     assert.ok(biz, `ProfessionalService manquant : ${page.file}`);
+    assert.equal(biz.url, `${site.domain}/`);
     assert.equal(biz.telephone, phoneE164(site.phone));
     assert.equal(biz.email, site.email);
     assert.equal((biz.founder as Record<string, unknown>)?.name, site.fullName);
-    assert.equal((biz.address as Record<string, unknown>)?.streetAddress, site.address);
+    const addr = biz.address as Record<string, unknown> | undefined;
+    assert.equal(addr?.['@type'], 'PostalAddress');
+    assert.equal(addr?.streetAddress, site.address);
+    assert.equal(addr?.postalCode, site.postalCode);
+    assert.equal(addr?.addressLocality, site.city);
+    assert.equal(addr?.addressRegion, 'Île-de-France');
+    assert.equal(addr?.addressCountry, 'FR');
+    assert.ok(Array.isArray(biz.areaServed) && biz.areaServed.length >= 3);
+    const makesOffer = biz.makesOffer as Record<string, unknown> | undefined;
+    assert.equal(makesOffer?.price, offer.price);
+    assert.equal(makesOffer?.priceCurrency, 'EUR');
     assert.ok(Array.isArray(biz.knowsAbout) && biz.knowsAbout.length >= 3);
     assert.ok(typeof biz.priceRange === 'string' && biz.priceRange.length > 0);
 
@@ -91,10 +102,16 @@ test('FAQPage sur accueil alignée sur contenu.ts et Service + Offer sur /offre/
   assert.equal(faqEntity.mainEntity[0].name, faq[0].q);
 
   const offreEntities = extractJsonLd(read('offre/index.html'));
-  const service = offreEntities.find((e) => e['@type'] === 'Service') as { offers?: { price?: number; priceCurrency?: string } } | undefined;
+  const service = offreEntities.find((e) => e['@type'] === 'Service') as {
+    offers?: { price?: number; priceCurrency?: string };
+    hasOfferCatalog?: { itemListElement?: Array<{ price?: number; priceCurrency?: string }> };
+  } | undefined;
   assert.ok(service && service.offers);
   assert.equal(service.offers.price, offer.price);
   assert.equal(service.offers.priceCurrency, 'EUR');
+  const catalogPrices = (service.hasOfferCatalog?.itemListElement ?? []).map((o) => o.price).filter((p) => p !== undefined);
+  assert.ok(catalogPrices.includes(maintenance.pricePerMonth ?? 59), 'maintenance 59 € dans hasOfferCatalog');
+  assert.ok(catalogPrices.includes(hosting.renewalPerYear), 'renouvellement 149 € dans hasOfferCatalog');
 });
 
 test('404.html est en noindex sans canonical', () => {
@@ -111,9 +128,19 @@ test('robots.txt, sitemap.xml et noindex des démos cohérents', () => {
   const sitemap = read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(locs.sort(), INDEXABLE_PAGES.map((p) => p.url).sort());
+  assert.ok(locs.includes(`${site.domain}/exemples/`), '/exemples/ doit figurer dans sitemap.xml');
+  assert.doesNotMatch(read('exemples/index.html'), /noindex/i, '/exemples/ doit rester indexable');
   for (const slug of Object.keys(demos)) {
     assert.ok(!sitemap.includes(`/exemples/${slug}/`), `démo ${slug} ne doit pas figurer dans sitemap.xml`);
-    assert.match(read(`exemples/${slug}/index.html`), /<meta name="robots" content="noindex, follow"/);
+    const demoDir = join(dist, 'exemples', slug);
+    const demoHtmlFiles = readdirSync(demoDir, { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.endsWith('.html'))
+      .map((e) => join(e.parentPath, e.name));
+    assert.ok(demoHtmlFiles.length >= 7, `au moins 7 pages HTML attendues pour démo ${slug} (${demoHtmlFiles.length})`);
+    for (const file of demoHtmlFiles) {
+      const html = readFileSync(file, 'utf8');
+      assert.match(html, /<meta name="robots" content="noindex, follow"\s*\/?>/, `noindex, follow manquant : ${file.slice(dist.length)}`);
+    }
   }
   assert.ok(!sitemap.includes('404'));
 });
@@ -121,7 +148,7 @@ test('robots.txt, sitemap.xml et noindex des démos cohérents', () => {
 test('GEO : llms.txt présent et faits clés en clair dans le HTML statique', () => {
   assert.ok(existsSync(join(dist, 'llms.txt')));
   const llms = read('llms.txt');
-  for (const fact of ['jvnr', site.fullName, site.city, '1 490 €', '59 €/mois', site.phone, site.email, 'https://jvnr.fr/offre/']) {
+  for (const fact of ['jvnr', site.fullName, site.city, '1 490 €', '745 €', '59 €/mois', '149 €/an', '2 à 3 semaines', site.phone, site.email, 'https://jvnr.fr/offre/']) {
     assert.ok(llms.includes(fact), `llms.txt doit mentionner ${fact}`);
   }
   const home = read('index.html');
