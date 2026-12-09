@@ -173,21 +173,27 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
   <body class="pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2">Aller au contenu</a>
 
-    <header class="sticky top-0 z-40 border-b border-line bg-ground/95 backdrop-blur">
-      <div class="wrap flex h-16 items-center justify-between gap-6 lg:h-20">
-        <a href="/" class="flex flex-col leading-none" aria-label={`${site.name}, accueil`}>
+    <header class="sticky top-0 z-40 border-b border-line bg-ground">
+      <div class="wrap flex h-16 items-center justify-between gap-4 lg:h-20 xl:gap-6">
+        <a href="/" class="flex shrink-0 flex-col leading-none" aria-label={`${site.name}, accueil`}>
           <span class="font-display text-[1.75rem] font-extrabold tracking-[-0.04em]">{site.name}</span>
           <span class="mt-1 text-[0.8125rem] text-muted">{site.tagline}</span>
         </a>
 
         <nav aria-label="Navigation principale" class="hidden lg:block">
-          <ul class="flex items-center gap-8 font-medium">
+          <ul class="flex items-center gap-6 whitespace-nowrap font-medium xl:gap-8">
             {nav.map((l) => (
               <li><a href={l.href} class:list={['py-2 underline-offset-8 hover:underline', isCurrent(l.href) && 'underline decoration-accent decoration-2']} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
-        <a href="/contact/" class="btn btn-primary hidden lg:inline-flex">Discuter de mon projet</a>
+        <div class="hidden items-center gap-5 lg:flex">
+          <a href={phoneHref(site.phone)} class="num hidden items-center gap-2 font-semibold whitespace-nowrap hover:underline xl:inline-flex">
+            <Icon name="phone" size={18} class="text-accent" />
+            {site.phone}
+          </a>
+          <a href="/contact/" class="btn btn-primary whitespace-nowrap">Discuter de mon projet</a>
+        </div>
 
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
         <details class="group lg:hidden">
@@ -242,8 +248,8 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
     </footer>
 
     <!-- Barre d'action mobile : le padding-bottom du body évite qu'elle masque le pied de page. -->
-    <nav aria-label="Actions rapides" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] gap-2 border-t border-line bg-ground/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-      <a href="/exemples/" class="btn btn-secondary px-4 text-[0.9375rem]">Voir les exemples</a>
+    <nav aria-label="Actions rapides" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] gap-2 border-t border-line bg-ground px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+      <a href={phoneHref(site.phone)} class="btn btn-secondary px-4 text-[0.9375rem] whitespace-nowrap"><Icon name="phone" size={18} />Appeler</a>
       <a href="/contact/" class="btn btn-primary px-3 text-[0.9375rem] leading-tight">Discuter de mon projet</a>
     </nav>
   </body>

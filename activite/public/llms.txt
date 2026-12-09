@@ -21,7 +21,8 @@
   - Formulaire de demande de devis qualifié (type de travaux, commune, délai, budget)
   - Bases du référencement local (titres, descriptions, données structurées, pages métier + secteur)
   - Mise en ligne sur le nom de domaine et vérifications finales
-- Options sur devis (facultatives) : pages supplémentaires, rédaction complète des textes, maintenance (mises à jour, petites modifications, sauvegardes), hébergement, nom de domaine, fonctionnalités spécifiques.
+- Maintenance (option facultative) : 59 €/mois (mises à jour techniques et surveillance du site, petites modifications de contenu, sauvegardes) — facultative, sans engagement obligatoire.
+- Autres options sur devis (facultatives) : pages supplémentaires, rédaction complète des textes, hébergement, nom de domaine, fonctionnalités spécifiques.
 - Propriété : le nom de domaine est enregistré au nom du client ; conditions de livraison et de propriété précisées dans le devis écrit.
 
 ## Méthode (6 étapes)

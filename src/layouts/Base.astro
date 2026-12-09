@@ -35,7 +35,7 @@ const isCurrent = (href: string) => current.startsWith(href);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <!-- Site de démonstration : ne pas indexer (« noindex » dans content/entreprise.json). -->
-    {company.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {company.noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content={theme.themeColor} />
@@ -44,7 +44,6 @@ const isCurrent = (href: string) => current.startsWith(href);
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <link rel="preconnect" href="https://images.unsplash.com" />
     <!-- JSON-LD : '<' échappé pour qu'un texte saisi ne puisse pas fermer la balise script. -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>

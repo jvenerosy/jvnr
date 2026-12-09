@@ -17,7 +17,7 @@ import { company, services, euros, labels as l, fill, theme } from '../lib/conte
   <!-- Paysage : photo 3:2 et grande étiquette côte à côte (alternés) ; sur mobile, étiquette collée sous la photo -->
   {theme.services === 'photo-bands' && services.map((s, i) => (
     <section id={s.id} class="mx-auto grid max-w-[76rem] scroll-mt-24 pb-14 sm:px-8 sm:pb-20 lg:grid-cols-2" aria-labelledby={`${s.id}-title`}>
-      <img src={s.image.src} alt={s.image.alt} width="1500" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async" class:list={['photo block aspect-[3/2] max-h-[60svh] w-full object-cover lg:aspect-auto lg:h-full lg:max-h-none lg:min-h-[24rem]', i % 2 === 1 && 'lg:order-2']} />
+      <img src={s.image.src} alt={s.image.alt} width="1400" height="933" loading={i ? 'lazy' : 'eager'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" class:list={['photo block aspect-[3/2] max-h-[60svh] w-full object-cover lg:aspect-auto lg:h-full lg:max-h-none lg:min-h-[24rem]', i % 2 === 1 && 'lg:order-2']} />
       <div class="label-panel flex flex-col justify-center px-4 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-10">
         <h2 id={`${s.id}-title`} class="flex items-start gap-3 text-[clamp(1.85rem,3vw,2.5rem)]"><Icon name={s.icon} fallback="sprout" size={30} class="mt-1 text-accent-ink" />{s.title}</h2>
         <p class="mt-4 text-lg text-muted">{s.description}</p>
@@ -35,7 +35,7 @@ import { company, services, euros, labels as l, fill, theme } from '../lib/conte
 
   {theme.services !== 'photo-bands' && services.map((s, i) => (
     <section id={s.id} class="wrap scroll-mt-24 pb-20 sm:pb-28" aria-labelledby={`${s.id}-title`}>
-      <img src={s.image.src} alt={s.image.alt} width="1600" height="686" loading={i ? 'lazy' : 'eager'} decoding="async" class="photo aspect-[4/3] w-full rounded-sm object-cover sm:aspect-[21/9]" />
+      <img src={s.image.src} alt={s.image.alt} width="1400" height="600" loading={i ? 'lazy' : 'eager'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" class="photo aspect-[4/3] w-full rounded-sm object-cover sm:aspect-[21/9]" />
       <div class="grid12 mt-8 gap-y-8">
         <div class="lg:col-span-7">
           <Icon name={s.icon} fallback="hammer" size={32} class="text-num" />

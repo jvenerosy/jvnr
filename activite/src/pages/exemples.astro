@@ -20,29 +20,31 @@ import { site } from '../config';
   <div class="border-t border-line">
     {examples.map((x, i) => (
       <section class:list={['border-b border-line', i % 2 === 0 && 'bg-surface']} aria-labelledby={`ex-${x.id}`}>
-        <div class="wrap section grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
-            <a href={x.url} tabindex="-1" aria-hidden="true" class="block transition-transform hover:-translate-y-1"><Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} eager={i === 0} /></a>
-          </div>
-          <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
-            <h2 id={`ex-${x.id}`}>{x.trade}</h2>
-            <p class="mt-2 text-muted">Site témoin « {x.demoName} », entreprise fictive.</p>
-            <p class="lead mt-6">{x.goal}</p>
-            <dl class="mt-8 space-y-6">
-              <div>
-                <dt class="flex items-center gap-2 font-semibold"><Icon name="users" size={18} class="text-accent" />Client visé</dt>
-                <dd class="mt-1 text-muted">{x.audience}</dd>
-              </div>
-              <div>
-                <dt class="flex items-center gap-2 font-semibold"><Icon name="sparkles" size={18} class="text-accent" />Mis en avant</dt>
-                <dd class="mt-1"><ul class="list-disc space-y-1 pl-5 text-muted">{x.highlights.map((h) => <li>{h}</li>)}</ul></dd>
-              </div>
-              <div>
-                <dt class="flex items-center gap-2 font-semibold"><Icon name="file-text" size={18} class="text-accent" />Demande de devis</dt>
-                <dd class="mt-1 text-muted">{x.quotePath}</dd>
-              </div>
-            </dl>
-            <a href={x.url} class="btn btn-primary mt-9">Ouvrir l’exemple<span class="sr-only"> : {x.trade}</span></a>
+        <div class="wrap section">
+          <div class="group relative grid gap-12 rounded-lg p-3 -m-3 transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 lg:grid-cols-12 lg:items-center">
+            <div class:list={['transition-transform group-hover:-translate-y-1 lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
+              <Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} eager={i === 0} />
+            </div>
+            <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
+              <h2 id={`ex-${x.id}`}>{x.trade}</h2>
+              <p class="mt-2 text-muted">Site témoin « {x.demoName} », entreprise fictive.</p>
+              <p class="lead mt-6">{x.goal}</p>
+              <dl class="mt-8 space-y-6">
+                <div>
+                  <dt class="flex items-center gap-2 font-semibold"><Icon name="users" size={18} class="text-accent" />Client visé</dt>
+                  <dd class="mt-1 text-muted">{x.audience}</dd>
+                </div>
+                <div>
+                  <dt class="flex items-center gap-2 font-semibold"><Icon name="sparkles" size={18} class="text-accent" />Mis en avant</dt>
+                  <dd class="mt-1"><ul class="list-disc space-y-1 pl-5 text-muted">{x.highlights.map((h) => <li>{h}</li>)}</ul></dd>
+                </div>
+                <div>
+                  <dt class="flex items-center gap-2 font-semibold"><Icon name="file-text" size={18} class="text-accent" />Demande de devis</dt>
+                  <dd class="mt-1 text-muted">{x.quotePath}</dd>
+                </div>
+              </dl>
+              <a href={x.url} class="btn btn-primary mt-9 group-hover:bg-accent-hover after:absolute after:inset-0 focus-visible:outline-none">Ouvrir l’exemple<span class="sr-only"> : {x.trade}</span></a>
+            </div>
           </div>
         </div>
       </section>

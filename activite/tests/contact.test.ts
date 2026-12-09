@@ -12,14 +12,41 @@ const valid = {
 
 test('formulaire complet valide', () => assert.deepEqual(validateContact(valid, formOptions), {}));
 
-test('tous les champs vides renvoient une erreur', () => {
-  const empty = Object.fromEntries(Object.keys(valid).map((k) => [k, '']));
-  assert.deepEqual(Object.keys(validateContact(empty, formOptions)).sort(), Object.keys(valid).sort());
+test('formulaire minimal valide avec téléphone seul ou e-mail seul (champs facultatifs vides)', () => {
+  const minimalBase = {
+    name: 'Paul Martin',
+    company: '',
+    phone: '',
+    email: '',
+    city: 'Melun',
+    trade: 'Menuisier',
+    situation: '',
+    description: 'Mon site date de 2012 et ne s’affiche pas bien sur téléphone.',
+    delay: '',
+    budget: '',
+    consent: 'on',
+  };
+  assert.deepEqual(validateContact({ ...minimalBase, phone: '06 12 34 56 78' }, formOptions), {});
+  assert.deepEqual(validateContact({ ...minimalBase, email: 'paul@exemple.fr' }, formOptions), {});
 });
 
-test('espaces seuls = vide ; valeurs hors liste refusées', () => {
-  const e = validateContact({ ...valid, name: '   ', situation: 'x', budget: '10000', email: 'paul@' }, formOptions);
-  assert.deepEqual(Object.keys(e).sort(), ['budget', 'email', 'name', 'situation']);
+test('tous les champs vides renvoient une erreur uniquement sur les champs obligatoires', () => {
+  const empty = Object.fromEntries(Object.keys(valid).map((k) => [k, '']));
+  assert.deepEqual(
+    Object.keys(validateContact(empty, formOptions)).sort(),
+    ['city', 'consent', 'description', 'email', 'name', 'phone', 'trade'],
+  );
+});
+
+test('espaces seuls = vide ; valeurs facultatives invalides et formats invalides refusés', () => {
+  const e = validateContact({ ...valid, name: '   ', situation: 'x', delay: 'demain', budget: '10000', email: 'paul@' }, formOptions);
+  assert.deepEqual(Object.keys(e).sort(), ['budget', 'delay', 'email', 'name', 'situation']);
+
+  const badPhoneOnly = validateContact({ ...valid, phone: '123', email: '' }, formOptions);
+  assert.deepEqual(Object.keys(badPhoneOnly), ['phone']);
+
+  const badEmailOnly = validateContact({ ...valid, phone: '', email: 'pas-un-mail' }, formOptions);
+  assert.deepEqual(Object.keys(badEmailOnly), ['email']);
 });
 
 test('longueurs maximales', () => {

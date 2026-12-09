@@ -14,11 +14,11 @@
   "heroTitle": "Créer et entretenir votre jardin en Seine-et-Marne",
   "heroSubtitle": "Plantations, tonte, taille des haies, terrasses et clôtures : nous travaillons au rythme des saisons, pour des jardins de particuliers.",
   "heroImage": {
-    "src": "https://images.unsplash.com/photo-1776757979931-73fc57866fed?auto=format&fit=crop&w=2000&q=65",
+    "src": "/images/stock/photo-1776757979931-73fc57866fed.webp",
     "alt": "Allée de gravier entre des massifs plantés et une haie taillée, un matin de printemps"
   },
   "aboutImage": {
-    "src": "https://images.unsplash.com/photo-1763844599737-be3850c60cea?auto=format&fit=crop&w=1400&q=65",
+    "src": "/images/stock/photo-1763844599737-be3850c60cea.webp",
     "alt": "Mains qui plantent des graines dans une terre sombre et fraîchement travaillée"
   },
   "beforeAfter": {

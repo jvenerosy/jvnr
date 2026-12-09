@@ -74,7 +74,7 @@ export const maintenance = {
   enabled: true,
 
   /** Prix mensuel en euros ; null = « sur devis ». */
-  pricePerMonth: null as number | null,
+  pricePerMonth: 59 as number | null,
 
   /** Contenu de l'option. */
   includes: [

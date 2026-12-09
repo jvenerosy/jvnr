@@ -92,11 +92,11 @@ const faqSchema = {
       </div>
       <ul class="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
         {examples.map((x) => (
-          <li>
-            <a href={x.url} tabindex="-1" aria-hidden="true" class="block transition-transform hover:-translate-y-1"><Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} /></a>
+          <li class="group relative -m-3 rounded-lg p-3 transition-colors hover:bg-ground/60 focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-surface">
+            <div class="transition-transform group-hover:-translate-y-1"><Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} /></div>
             <h3 class="mt-8 text-2xl">{x.trade}</h3>
             <p class="mt-2 text-muted">{x.goal}</p>
-            <a href={x.url} class="link mt-4 inline-flex min-h-12 items-center">Voir l’exemple<span class="sr-only"> : {x.trade}</span></a>
+            <a href={x.url} class="link mt-4 inline-flex min-h-12 items-center group-hover:decoration-2 after:absolute after:inset-0 focus-visible:outline-none">Voir l’exemple<span class="sr-only"> : {x.trade}</span></a>
           </li>
         ))}
       </ul>
@@ -154,7 +154,7 @@ const faqSchema = {
       <p class="mt-8"><a href="/a-propos/" class="link">En savoir plus sur moi</a></p>
     </div>
     <figure class="lg:col-span-5 lg:col-start-8">
-      <img src="https://images.unsplash.com/photo-1588399944136-efbd34b99d6b?auto=format&fit=crop&w=1000&h=750&q=70" width="1000" height="750" loading="lazy" decoding="async" alt="Truelle chargée de mortier-colle posée sur un carreau en cours de pose" class="w-full rounded-md object-cover" />
+      <img src="/images/stock/photo-1588399944136-efbd34b99d6b.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Truelle chargée de mortier-colle posée sur un carreau en cours de pose" class="aspect-[4/3] w-full rounded-md object-cover" />
       <figcaption class="mt-3 text-sm text-muted">Votre métier se montre par vos chantiers. Le site est là pour les mettre en valeur.</figcaption>
     </figure>
   </section>

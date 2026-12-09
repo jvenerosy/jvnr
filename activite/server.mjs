@@ -119,22 +119,29 @@ export function formatTelegramMessage(fields) {
   const siteHost = new URL(site.domain).host;
   const field = (v) => truncateForHtml(cleanLine(v), TELEGRAM_MAX_FIELD_LENGTH);
   const option = (list, v) => field(labelFor(list, cleanLine(v)));
+  const has = (v) => cleanLine(v).length > 0;
+
+  const contactLines = [
+    `• <b>Nom :</b> ${field(fields.name)}`,
+    has(fields.company) && `• <b>Entreprise :</b> ${field(fields.company)}`,
+    `• <b>Métier :</b> ${field(fields.trade)}`,
+    `• <b>Commune :</b> ${field(fields.city)}`,
+    has(fields.phone) && `• <b>Tél. :</b> ${field(fields.phone)}`,
+    has(fields.email) && `• <b>E-mail :</b> ${field(fields.email)}`,
+  ].filter(Boolean);
+
+  const projectLines = [
+    has(fields.situation) && `• <b>Situation :</b> ${option(formOptions.situations, fields.situation)}`,
+    has(fields.delay) && `• <b>Délai :</b> ${option(formOptions.delays, fields.delay)}`,
+    has(fields.budget) && `• <b>Budget :</b> ${option(formOptions.budgets, fields.budget)}`,
+  ].filter(Boolean);
 
   const prefix = [
     `📩 <b>Nouvelle demande — ${escapeHtml(siteHost)}</b>`,
     '',
     '👤 <b>Contact</b>',
-    `• <b>Nom :</b> ${field(fields.name)}`,
-    `• <b>Entreprise :</b> ${field(fields.company)}`,
-    `• <b>Métier :</b> ${field(fields.trade)}`,
-    `• <b>Commune :</b> ${field(fields.city)}`,
-    `• <b>Tél. :</b> ${field(fields.phone)}`,
-    `• <b>E-mail :</b> ${field(fields.email)}`,
-    '',
-    '📋 <b>Projet</b>',
-    `• <b>Situation :</b> ${option(formOptions.situations, fields.situation)}`,
-    `• <b>Délai :</b> ${option(formOptions.delays, fields.delay)}`,
-    `• <b>Budget :</b> ${option(formOptions.budgets, fields.budget)}`,
+    ...contactLines,
+    ...(projectLines.length ? ['', '📋 <b>Projet</b>', ...projectLines] : []),
     '',
     '💬 <b>Message</b>',
     '<blockquote>',

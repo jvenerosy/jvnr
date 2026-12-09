@@ -11,12 +11,12 @@ const label = 'block font-semibold';
 const err = 'mt-2 text-sm font-medium text-error empty:hidden';
 const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-ink/25 bg-surface px-4 py-3 has-[:checked]:border-ink has-[:checked]:ring-1 has-[:checked]:ring-ink';
 const texts = [
-  ['name', 'Nom et prénom', 'text', 'name', 80],
-  ['company', 'Entreprise', 'text', 'organization', 120],
-  ['phone', 'Téléphone', 'tel', 'tel', 20],
-  ['email', 'Adresse e-mail', 'email', 'email', 254],
-  ['city', 'Commune de l’entreprise', 'text', 'address-level2', 80],
-  ['trade', 'Métier ou activité', 'text', 'off', 80],
+  ['name', 'Nom et prénom', 'text', 'name', 80, true, ''],
+  ['company', 'Entreprise', 'text', 'organization', 120, false, 'facultatif'],
+  ['phone', 'Téléphone', 'tel', 'tel', 20, false, 'ou e-mail'],
+  ['email', 'Adresse e-mail', 'email', 'email', 254, false, 'ou téléphone'],
+  ['city', 'Commune de l’entreprise', 'text', 'address-level2', 80, true, ''],
+  ['trade', 'Métier ou activité', 'text', 'off', 80, true, ''],
 ] as const;
 const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: 'nom@entreprise.fr', trade: 'Ex. : plombier, paysagiste' };
 ---
@@ -36,73 +36,76 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
         </div>
 
         <form id="contact-form" class="space-y-8" novalidate data-endpoint={formEndpoint}>
-          <p class="text-sm text-muted">Tous les champs sont obligatoires.</p>
+          <p class="text-sm text-muted">Les champs marqués <span class="font-semibold text-accent" aria-hidden="true">*</span> sont obligatoires (indiquez au moins un téléphone ou une adresse e-mail).</p>
           <div class="grid gap-8 sm:grid-cols-2">
-            {texts.map(([id, l, type, ac, max]) => (
+            {texts.map(([id, l, type, ac, max, req, note]) => (
               <div>
-                <label for={id} class={label}>{l}</label>
-                <input id={id} name={id} type={type} autocomplete={ac} maxlength={max} placeholder={placeholders[id]} inputmode={type === 'tel' ? 'tel' : type === 'email' ? 'email' : undefined} required aria-describedby={`${id}-error`} class={field} />
-                <p id={`${id}-error`} class={err}></p>
+                <label for={id} class={label}>
+                  {l}{req && <span class="ml-1 text-accent" aria-hidden="true">*</span>}
+                  {note && <span class="ml-1.5 text-sm font-normal text-muted">({note})</span>}
+                </label>
+                <input id={id} name={id} type={type} autocomplete={ac} maxlength={max} placeholder={placeholders[id]} inputmode={type === 'tel' ? 'tel' : type === 'email' ? 'email' : undefined} required={req || undefined} aria-describedby={`${id}-error`} class={field} />
+                <p id={`${id}-error`} class={err} aria-live="polite"></p>
               </div>
             ))}
           </div>
 
           <fieldset aria-describedby="situation-error">
-            <legend class={label}>Situation actuelle</legend>
+            <legend class={label}>Situation actuelle <span class="ml-1 text-sm font-normal text-muted">(facultatif)</span></legend>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
               {o.situations.map((s) => <label class={choice}><input type="radio" name="situation" value={s.value} class="h-5 w-5 accent-accent" />{s.label}</label>)}
             </div>
-            <p id="situation-error" class={err}></p>
+            <p id="situation-error" class={err} aria-live="polite"></p>
           </fieldset>
 
           <div>
-            <label for="description" class={label}>Votre projet</label>
+            <label for="description" class={label}>Votre projet<span class="ml-1 text-accent" aria-hidden="true">*</span></label>
             <p id="description-hint" class="mt-1 text-sm text-muted">Ce que vous faites, vos clients, ce que vous attendez du site. Quelques lignes suffisent.</p>
             <textarea id="description" name="description" rows="5" maxlength="2000" required aria-describedby="description-hint description-error" class={field}></textarea>
-            <p id="description-error" class={err}></p>
+            <p id="description-error" class={err} aria-live="polite"></p>
           </div>
 
           <div class="grid gap-8 sm:grid-cols-2">
             <div>
-              <label for="delay" class={label}>Délai souhaité</label>
-              <select id="delay" name="delay" required aria-describedby="delay-error" class={field}>
+              <label for="delay" class={label}>Délai souhaité <span class="ml-1 text-sm font-normal text-muted">(facultatif)</span></label>
+              <select id="delay" name="delay" aria-describedby="delay-error" class={field}>
                 <option value="">Choisir…</option>
                 {o.delays.map((d) => <option value={d.value}>{d.label}</option>)}
               </select>
-              <p id="delay-error" class={err}></p>
+              <p id="delay-error" class={err} aria-live="polite"></p>
             </div>
             <div>
-              <label for="budget" class={label}>Budget envisagé</label>
-              <select id="budget" name="budget" required aria-describedby="budget-error" class={field}>
+              <label for="budget" class={label}>Budget envisagé <span class="ml-1 text-sm font-normal text-muted">(facultatif)</span></label>
+              <select id="budget" name="budget" aria-describedby="budget-error" class={field}>
                 <option value="">Choisir…</option>
                 {o.budgets.map((b) => <option value={b.value}>{b.label}</option>)}
               </select>
-              <p id="budget-error" class={err}></p>
+              <p id="budget-error" class={err} aria-live="polite"></p>
             </div>
           </div>
 
           <!-- Anti-spam : champ invisible que seuls les robots remplissent. -->
-          <div class="hidden" aria-hidden="true">
+          <div class="hidden" hidden aria-hidden="true">
             <label for="website">Ne pas remplir</label>
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
           <div>
             <label class="flex cursor-pointer items-start gap-3">
-              <input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-accent" aria-describedby="consent-error" />
-              <span>J’accepte que ces informations soient utilisées pour me recontacter au sujet de mon projet. <a href="/confidentialite/" class="link">Politique de confidentialité</a></span>
+              <input type="checkbox" name="consent" required class="mt-1 h-5 w-5 shrink-0 accent-accent" aria-describedby="consent-error" />
+              <span>J’accepte que ces informations soient utilisées pour me recontacter au sujet de mon projet.<span class="ml-1 text-accent" aria-hidden="true">*</span> <a href="/confidentialite/" class="link">Politique de confidentialité</a></span>
             </label>
-            <p id="consent-error" class={err}></p>
+            <p id="consent-error" class={err} aria-live="polite"></p>
           </div>
 
           <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">Envoyer ma demande</button>
-          <p id="send-error" class="hidden text-error" role="alert">L’envoi n’a pas abouti. Réessayez, ou appelez-moi directement.</p>
+          <p id="send-error" class="hidden text-error" role="alert" aria-live="polite">L’envoi n’a pas abouti. Réessayez, ou appelez-moi directement.</p>
         </form>
 
-        <div id="contact-success" class="hidden border-t-2 border-ink pt-8" tabindex="-1" role="status">
+        <div id="contact-success" class="hidden border-t-2 border-ink pt-8" tabindex="-1" role="status" aria-live="polite">
           <h2>Merci pour votre demande</h2>
           <p id="success-text" class="mt-4 text-lg text-muted">Je vous recontacte rapidement pour en parler. Si c’est urgent : <a href={phoneHref(site.phone)} class="link tabular-nums">{site.phone}</a>.</p>
-          <p id="simulated" class="mt-6 hidden rounded-md bg-surface p-4 text-sm text-muted">Envoi simulé : aucun service d’envoi n’est encore branché, rien n’a été transmis.</p>
+          {!formEndpoint && <p id="simulated" class="mt-6 hidden rounded-md bg-surface p-4 text-sm text-muted">Envoi simulé : aucun service d’envoi n’est encore branché, rien n’a été transmis.</p>}
           <a href="/" class="btn btn-secondary mt-8">Retour à l’accueil</a>
         </div>
       </div>
@@ -240,7 +243,7 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
     sendError.classList.add('hidden');
     try {
       const sent = await sendRequest(data);
-      document.querySelector('#simulated')!.classList.toggle('hidden', sent);
+      document.querySelector('#simulated')?.classList.toggle('hidden', sent);
       form.classList.add('hidden');
       success.classList.remove('hidden');
       success.focus();
@@ -263,11 +266,15 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
   // sinon la page se décale au moment où l'on touche le champ suivant et le tap tombe à côté.
   form.addEventListener('input', (ev) => {
     const name = (ev.target as HTMLInputElement).name;
-    const msg = document.getElementById(`${name}-error`);
-    if (!msg?.textContent) return;
+    if (!name) return;
+    const targets = name === 'phone' || name === 'email' ? ['phone', 'email'] : [name];
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
-    if (validateContact(data, options)[name]) return;
-    msg.textContent = '';
-    form.querySelectorAll(`[name=${name}]`).forEach((el) => el.removeAttribute('aria-invalid'));
+    const errors = validateContact(data, options);
+    for (const t of targets) {
+      const msg = document.getElementById(`${t}-error`);
+      if (!msg?.textContent || errors[t]) continue;
+      msg.textContent = '';
+      form.querySelectorAll(`[name=${t}]`).forEach((el) => el.removeAttribute('aria-invalid'));
+    }
   });
 </script>

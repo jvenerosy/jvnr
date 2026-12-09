@@ -179,6 +179,42 @@ describe('server.mjs — API contact + anti-bot + Telegram', () => {
     assert.doesNotMatch(huge, /&[a-z]*…<\/blockquote>/);
   });
 
+  test('soumission allégée (champs facultatifs vides + téléphone seul) acceptée et formatée sans lignes vides', async () => {
+    const srv = await startTestServer();
+    try {
+      const { token } = (await (await fetch(`${srv.baseUrl}/api/contact-token`)).json()) as { token: string };
+      srv.advance(4_000);
+      const res = await fetch(`${srv.baseUrl}/api/contact`, {
+        method: 'POST',
+        headers: { Origin: 'https://jvnr.fr', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Claire Durand',
+          company: '',
+          phone: '06 11 22 33 44',
+          email: '',
+          city: 'Meaux',
+          trade: 'Plombier',
+          situation: '',
+          description: 'Je souhaite créer un premier site simple pour mon activité.',
+          delay: '',
+          budget: '',
+          consent: 'on',
+          website: '',
+          token,
+        }),
+      });
+      assert.equal(res.status, 200);
+      assert.equal(srv.tgCalls.length, 1);
+      const tgBody = JSON.parse(String(srv.tgCalls[0].init.body));
+      assert.match(tgBody.text, /• <b>Nom :<\/b> Claire Durand/);
+      assert.match(tgBody.text, /• <b>Tél\. :<\/b> 06 11 22 33 44/);
+      assert.doesNotMatch(tgBody.text, /Entreprise|E-mail|📋 <b>Projet<\/b>|Situation|Délai|Budget/);
+      assert.match(tgBody.text, /<blockquote>Je souhaite créer un premier site simple pour mon activité\.<\/blockquote>/);
+    } finally {
+      await srv.close();
+    }
+  });
+
   test('honeypot rempli : renvoie 200 silencieusement sans appeler Telegram', async () => {
     const srv = await startTestServer();
     try {

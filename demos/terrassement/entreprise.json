@@ -14,11 +14,11 @@
   "heroTitle": "Terrassement et maçonnerie en Seine-et-Marne",
   "heroSubtitle": "Fouilles, fondations, dalles, murs et aménagements extérieurs, pour les particuliers qui font construire ou agrandir.",
   "heroImage": {
-    "src": "https://images.unsplash.com/photo-1610164989165-0c4701bc4ce2?auto=format&fit=crop&w=2200&q=65",
+    "src": "/images/stock/photo-1610164989165-0c4701bc4ce2.webp",
     "alt": "Terrain décapé avec fouilles ouvertes et ferraillage des fondations, au pied d’un talus boisé"
   },
   "aboutImage": {
-    "src": "https://images.unsplash.com/photo-1673978484192-c84033539240?auto=format&fit=crop&w=1400&q=65",
+    "src": "/images/stock/photo-1673978484192-c84033539240.webp",
     "alt": "Ferraillage d’une dalle posé sur le hérisson, prêt pour le coulage du béton"
   },
   "beforeAfter": {

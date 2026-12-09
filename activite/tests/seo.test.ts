@@ -113,7 +113,7 @@ test('robots.txt, sitemap.xml et noindex des démos cohérents', () => {
   assert.deepEqual(locs.sort(), INDEXABLE_PAGES.map((p) => p.url).sort());
   for (const slug of Object.keys(demos)) {
     assert.ok(!sitemap.includes(`/exemples/${slug}/`), `démo ${slug} ne doit pas figurer dans sitemap.xml`);
-    assert.match(read(`exemples/${slug}/index.html`), /<meta name="robots" content="noindex, nofollow"/);
+    assert.match(read(`exemples/${slug}/index.html`), /<meta name="robots" content="noindex, follow"/);
   }
   assert.ok(!sitemap.includes('404'));
 });
@@ -121,7 +121,7 @@ test('robots.txt, sitemap.xml et noindex des démos cohérents', () => {
 test('GEO : llms.txt présent et faits clés en clair dans le HTML statique', () => {
   assert.ok(existsSync(join(dist, 'llms.txt')));
   const llms = read('llms.txt');
-  for (const fact of ['jvnr', site.fullName, site.city, '1 490 €', site.phone, site.email, 'https://jvnr.fr/offre/']) {
+  for (const fact of ['jvnr', site.fullName, site.city, '1 490 €', '59 €/mois', site.phone, site.email, 'https://jvnr.fr/offre/']) {
     assert.ok(llms.includes(fact), `llms.txt doit mentionner ${fact}`);
   }
   const home = read('index.html');

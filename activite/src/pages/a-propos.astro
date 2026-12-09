@@ -31,7 +31,7 @@ import { site } from '../config';
     <!-- Pas de fausse photo : composition graphique tant que site.photo n'est pas renseignée (src/config.ts). -->
     <div class="lg:col-span-4 lg:col-start-9">
       {site.photo.src
-        ? <img src={site.photo.src} alt={site.photo.alt} width="800" height="1000" class="w-full rounded-md object-cover" />
+        ? <img src={site.photo.src} alt={site.photo.alt} width="800" height="1000" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-md object-cover" />
         : (
           <div class="on-deep flex aspect-[4/5] flex-col justify-between rounded-md bg-deep p-8 text-on-deep" role="img" aria-label={`${site.city}, ${site.department}`}>
             <span class="font-display text-7xl font-bold">{site.firstName.charAt(0)}<span class="text-accent-on-deep">.</span></span>

@@ -13,7 +13,7 @@
       "Paillage des massifs"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=2000&q=65",
+      "src": "/images/stock/photo-1591857177580-dc82b9ac4e1e.webp",
       "alt": "Carrés potagers en bois plantés de salades et de ciboulette"
     },
     "priceFrom": 3500,
@@ -32,7 +32,7 @@
       "Évacuation des déchets verts"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1710492873117-b790ba523fd4?auto=format&fit=crop&w=2000&q=65",
+      "src": "/images/stock/photo-1710492873117-b790ba523fd4.webp",
       "alt": "Mains gantées qui taillent un arbuste au sécateur"
     },
     "priceFrom": 60,
@@ -52,7 +52,7 @@
       "Broyage des branches sur place"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1734079692079-172d8243ebd3?auto=format&fit=crop&w=2000&q=65",
+      "src": "/images/stock/photo-1734079692079-172d8243ebd3.webp",
       "alt": "Jardinier en veste verte qui taille une haie de thuyas au taille-haie"
     },
     "priceFrom": 250,
@@ -71,7 +71,7 @@
       "Pose de portillon"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1656646549633-80ad4bd2ab40?auto=format&fit=crop&w=2000&q=65",
+      "src": "/images/stock/photo-1656646549633-80ad4bd2ab40.webp",
       "alt": "Terrasse en bois avec table et chaises, au pied d’une maison entourée d’arbres"
     },
     "priceFrom": 2800,

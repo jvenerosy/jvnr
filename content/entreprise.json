@@ -14,11 +14,11 @@
   "heroTitle": "Votre rénovation, réalisée avec soin en Seine-et-Marne",
   "heroSubtitle": "Cuisine, salle de bain et rénovation intérieure : découvrez nos réalisations et demandez votre devis en quelques minutes.",
   "heroImage": {
-    "src": "https://images.unsplash.com/photo-1588399944136-efbd34b99d6b?auto=format&fit=crop&w=1400&q=65",
+    "src": "/images/stock/photo-1588399944136-efbd34b99d6b.webp",
     "alt": "Truelle chargée de mortier-colle posée sur un carreau en cours de pose"
   },
   "aboutImage": {
-    "src": "https://images.unsplash.com/photo-1611021061285-16c871740efa?auto=format&fit=crop&w=1400&q=65",
+    "src": "/images/stock/photo-1611021061285-16c871740efa.webp",
     "alt": "Mains d’un menuisier travaillant une pièce de bois au ciseau, copeaux en l’air"
   },
   "beforeAfter": {

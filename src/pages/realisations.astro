@@ -21,7 +21,7 @@ const ratio = (i: number) => (i === 1 ? 'aspect-[3/2] lg:aspect-[4/5]' : lone(i)
     <div class="grid12 gap-y-12">
       {projects.map((p, i) => (
         <article class={span(i)}>
-          <div class="zoom rounded-sm"><img src={p.image.src} alt={p.image.alt} width="1200" height="800" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class={`photo w-full object-cover ${ratio(i)}`} /></div>
+          <div class="zoom rounded-sm"><img src={p.image.src} alt={p.image.alt} width="900" height="600" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" class={`photo w-full object-cover ${ratio(i)}`} /></div>
           <p class="mt-3 text-sm text-muted">{p.service}, {p.city}</p>
           <h2 class="mt-1 font-sans text-xl font-semibold">{p.title}</h2>
           <p class="mt-2 text-muted">{p.description}</p>

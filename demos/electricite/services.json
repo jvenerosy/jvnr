@@ -11,7 +11,7 @@
       "Remise en service après dégât des eaux"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1772338537689-056082f100a9?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1772338537689-056082f100a9.webp",
       "alt": "Main qui fixe une patte métallique au tournevis sur un mur blanc"
     },
     "priceFrom": 90,
@@ -30,7 +30,7 @@
       "Repérage et schéma des circuits"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1576446470246-499c738d1c8e?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1576446470246-499c738d1c8e.webp",
       "alt": "Tableau électrique ouvert, disjoncteurs alignés et peignes de raccordement"
     },
     "priceFrom": 1200,
@@ -48,7 +48,7 @@
       "Éclairage extérieur"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1526116638181-d787e552d669?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1526116638181-d787e552d669.webp",
       "alt": "Rail d’éclairage avec deux spots noirs au plafond"
     },
     "priceFrom": 2500,
@@ -66,7 +66,7 @@
       "Mise en service et essais"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1600490819734-6311c5c6f517?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1600490819734-6311c5c6f517.webp",
       "alt": "Borne de recharge murale noire fixée sur un mur de briques"
     },
     "priceFrom": 1300,

@@ -30,8 +30,8 @@ export const examples: Example[] = [
     highlights: ['Réalisations par type de pièce', 'Services avec prix « à partir de »', 'Étapes du chantier expliquées', 'Communes desservies'],
     quotePath: 'Le visiteur choisit le type de travaux, indique la commune du chantier, son délai et une tranche de budget, avec « Je ne sais pas encore » toujours possible.',
     url: demoPath('renovation'),
-    desktop: '/images/exemples/carnet-bureau.jpg',
-    mobile: '/images/exemples/carnet-mobile.jpg',
+    desktop: '/images/exemples/carnet-bureau.webp',
+    mobile: '/images/exemples/carnet-mobile.webp',
   },
   {
     id: 'terrassement',
@@ -42,8 +42,8 @@ export const examples: Example[] = [
     highlights: ['Quatre métiers présentés comme des couches de chantier', 'Chantiers en lignes avec commune', 'Déroulé vertical du chantier', 'Secteurs en colonnes'],
     quotePath: 'La demande porte sur la commune du terrain et invite à préciser la nature du projet (extension, maison, mur, allée…), la surface et l’accès au terrain.',
     url: demoPath('terrassement'),
-    desktop: '/images/exemples/terrassement-bureau.jpg',
-    mobile: '/images/exemples/terrassement-mobile.jpg',
+    desktop: '/images/exemples/terrassement-bureau.webp',
+    mobile: '/images/exemples/terrassement-mobile.webp',
   },
   {
     id: 'electricite',
@@ -54,8 +54,8 @@ export const examples: Example[] = [
     highlights: ['Prestations en tableau lisible', 'Fiches d’intervention', 'Étapes en liste de contrôle', 'Zone d’intervention en tableau'],
     quotePath: 'Le visiteur indique le type d’intervention et peut signaler une panne urgente ; on lui demande logement ou commerce, année de construction et symptômes.',
     url: demoPath('electricite'),
-    desktop: '/images/exemples/electricite-bureau.jpg',
-    mobile: '/images/exemples/electricite-mobile.jpg',
+    desktop: '/images/exemples/electricite-bureau.webp',
+    mobile: '/images/exemples/electricite-mobile.webp',
   },
   {
     id: 'paysage',
@@ -66,8 +66,8 @@ export const examples: Example[] = [
     highlights: ['Grandes photos de jardins', 'Services en bandes photographiques', 'Réalisations en bandeau défilant', 'Saisons et entretien'],
     quotePath: 'Le délai se choisit à la saison ; la demande invite à décrire le jardin : surface approximative, état actuel, ce qu’il faut planter, tailler ou poser.',
     url: demoPath('paysage'),
-    desktop: '/images/exemples/paysage-bureau.jpg',
-    mobile: '/images/exemples/paysage-mobile.jpg',
+    desktop: '/images/exemples/paysage-bureau.webp',
+    mobile: '/images/exemples/paysage-mobile.webp',
   },
 ];
 
@@ -98,7 +98,6 @@ export const needs = [
 export const options = [
   { icon: 'file-plus', title: 'Pages supplémentaires', text: 'Une page par service, par ville importante ou par type de chantier.' },
   { icon: 'pen-line', title: 'Rédaction des textes', text: 'Je rédige à partir d’un échange avec vous, au lieu de partir de vos notes.' },
-  { icon: 'wrench', title: 'Maintenance', text: 'Mises à jour et petites modifications, sans engagement obligatoire.' },
   { icon: 'server', title: 'Hébergement', text: 'Je peux m’en occuper, ou installer le site chez l’hébergeur de votre choix.' },
   { icon: 'globe', title: 'Nom de domaine', text: 'Réservation ou transfert, à votre nom.' },
   { icon: 'shopping-cart', title: 'Site marchand ou fonctionnalités spécifiques', text: 'Prise de rendez-vous, espace client, catalogue… étudiés au cas par cas.' },

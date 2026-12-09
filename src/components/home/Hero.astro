@@ -21,7 +21,7 @@ const cells = services.slice(0, 4);
       </dl>
     </div>
     <div class="lg:col-start-3">
-      <img src={hero.src} alt={hero.alt} width="1000" height="1250" fetchpriority="high" class="photo aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full lg:min-h-[32rem]" />
+      <img src={hero.src} alt={hero.alt} width="1000" height="1250" loading="eager" fetchpriority="high" decoding="async" class="photo aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full lg:min-h-[32rem]" />
     </div>
   </section>
 </>)}
@@ -30,7 +30,7 @@ const cells = services.slice(0, 4);
   <!-- Paysage : photo bord à bord (≤ 70svh, cadrée bas sans ciel vide), grande étiquette de pépinière
        posée en bas à gauche (collée sous la photo sur mobile). -->
   <section class="relative lg:flex lg:min-h-[min(70svh,42rem)] lg:items-end lg:pt-14">
-    <img src={hero.src} alt={hero.alt} width="1800" height="1200" fetchpriority="high" class="photo block h-[28svh] w-full object-cover object-[center_75%] sm:h-[40svh] lg:absolute lg:inset-x-0 lg:top-0 lg:h-[calc(100%-3rem)]" />
+    <img src={hero.src} alt={hero.alt} width="1400" height="933" loading="eager" fetchpriority="high" decoding="async" class="photo block aspect-[3/2] h-[28svh] w-full object-cover object-[center_75%] sm:h-[40svh] lg:absolute lg:inset-x-0 lg:top-0 lg:aspect-auto lg:h-[calc(100%-3rem)]" />
     <div class="wrap relative">
       <div class="label-panel -mx-4 px-4 py-7 sm:-mx-8 sm:px-8 lg:mx-0 lg:w-7/12 lg:px-12 lg:py-10">
         <h1>{company.heroTitle}</h1>
@@ -70,7 +70,7 @@ const cells = services.slice(0, 4);
     </div>
   </section>
   <div class="wrap pt-10">
-    <img src={hero.src} alt={hero.alt} width="1600" height="900" fetchpriority="high" class="photo aspect-[16/9] max-h-[60svh] w-full object-cover lg:aspect-[21/9]" />
+    <img src={hero.src} alt={hero.alt} width="1400" height="788" loading="eager" fetchpriority="high" decoding="async" class="photo aspect-[16/9] max-h-[60svh] w-full object-cover lg:aspect-[21/9]" />
   </div>
 </>)}
 
@@ -89,7 +89,7 @@ const cells = services.slice(0, 4);
       </div>
     </div>
     <div class="border-t-4 border-ink">
-      <img src={hero.src} alt={hero.alt} width="2100" height="900" fetchpriority="high" class="photo block aspect-[16/9] max-h-[55svh] w-full object-cover lg:aspect-[21/9]" />
+      <img src={hero.src} alt={hero.alt} width="1400" height="600" loading="eager" fetchpriority="high" decoding="async" class="photo block aspect-[16/9] max-h-[55svh] w-full object-cover lg:aspect-[21/9]" />
     </div>
   </section>
 </>)}

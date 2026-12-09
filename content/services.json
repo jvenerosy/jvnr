@@ -12,7 +12,7 @@
       "Peinture et enduits"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1632214531975-b4c9198c01f8?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1632214531975-b4c9198c01f8.webp",
       "alt": "Pièce en cours de rénovation : ossature bois, plaques de plâtre et outils au sol"
     },
     "priceFrom": 5000,
@@ -31,7 +31,7 @@
       "Raccordement de l’électroménager"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1749705304144-6905847ad4a0?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1749705304144-6905847ad4a0.webp",
       "alt": "Cuisine blanche rénovée avec îlot central, crédence en carreaux et suspensions"
     },
     "priceFrom": 8000,
@@ -50,7 +50,7 @@
       "Ventilation et éclairage"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1718894070114-6de0e98449a2?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1718894070114-6de0e98449a2.webp",
       "alt": "Salle de bain carrelée blanc avec vasque posée, robinetterie murale et douche"
     },
     "priceFrom": 7000,
@@ -68,7 +68,7 @@
       "Portes intérieures et habillages"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1756736668479-140dfe2b0fe6?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1756736668479-140dfe2b0fe6.webp",
       "alt": "Menuisier usinant une pièce de bois à la défonceuse sur son établi"
     },
     "priceFrom": 2000,

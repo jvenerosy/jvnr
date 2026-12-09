@@ -5,7 +5,7 @@
     "city": "Brie-Comte-Robert",
     "description": "Remplacement de la baignoire par une grande douche vitrée, nouveau meuble double vasque et faïence claire.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1746264635232-6ad4175c0ece?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1746264635232-6ad4175c0ece.webp",
       "alt": "Salle de bain rénovée avec baignoire îlot et grande douche vitrée"
     }
   },
@@ -15,7 +15,7 @@
     "city": "Fontenay-Trésigny",
     "description": "Ouverture de la cloison, îlot central avec rangements et suspensions au-dessus du plan de travail.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1552155235-a68a6c02d512?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1552155235-a68a6c02d512.webp",
       "alt": "Cuisine ouverte sur le séjour avec îlot de cuisson et parquet"
     }
   },
@@ -25,7 +25,7 @@
     "city": "Tournan-en-Brie",
     "description": "Reprise des murs et plafonds, nouveau sol et éclairage repensé pour une pièce de vie plus lumineuse.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1616486338812-3dadae4b4ace.webp",
       "alt": "Séjour aux tons clairs avec grand canapé d’angle et table basse ronde"
     }
   },
@@ -35,7 +35,7 @@
     "city": "Gretz-Armainvilliers",
     "description": "Placard toute hauteur en bois avec penderies et étagères intégrées dans une chambre parentale.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1558997519-83ea9252edf8.webp",
       "alt": "Placard toute hauteur sur mesure à portes en bois"
     }
   },
@@ -45,7 +45,7 @@
     "city": "Melun",
     "description": "Douche de plain-pied carrelée, meuble vasque en bois et niches de rangement intégrées.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1772563175261-07ab8d463293?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1772563175261-07ab8d463293.webp",
       "alt": "Salle de bain avec meuble vasque en bois, niches et douche carrelée"
     }
   },
@@ -55,7 +55,7 @@
     "city": "Coulommiers",
     "description": "Chantier en cours au rez-de-chaussée : reprise des plafonds, électricité refaite, puis parquet et peintures.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1606383446421-d0f8bdd1e5b4?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1606383446421-d0f8bdd1e5b4.webp",
       "alt": "Rez-de-chaussée en chantier : plafond ouvert, escabeau et protections au sol"
     }
   }

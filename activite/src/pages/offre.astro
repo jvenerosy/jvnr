@@ -29,11 +29,35 @@ const serviceSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Options sur devis',
-    itemListElement: options.map((o) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: o.title, description: o.text },
-    })),
+    name: 'Options facultatives',
+    itemListElement: [
+      ...options.map((o) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: o.title, description: o.text },
+      })),
+      ...(maintenance.enabled
+        ? [{
+            '@type': 'Offer',
+            ...(maintenance.pricePerMonth !== null
+              ? {
+                  price: maintenance.pricePerMonth,
+                  priceCurrency: 'EUR',
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    price: maintenance.pricePerMonth,
+                    priceCurrency: 'EUR',
+                    unitCode: 'MON',
+                  },
+                }
+              : {}),
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Maintenance (en option)',
+              description: maintenance.includes.join(', '),
+            },
+          }]
+        : []),
+    ],
   },
 };
 ---

@@ -11,7 +11,7 @@
       "Évacuation ou régalage des terres"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1759950345011-ee5a96640e00?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1759950345011-ee5a96640e00.webp",
       "alt": "Mini-pelle jaune qui creuse une tranchée dans un terrain herbeux"
     },
     "priceFrom": 2500,
@@ -29,7 +29,7 @@
       "Dalle de garage ou d’abri"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1673978484202-ea21a0750148?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1673978484202-ea21a0750148.webp",
       "alt": "Béton coulé sur le ferraillage d’une dalle"
     },
     "priceFrom": 4500,
@@ -47,7 +47,7 @@
       "Enduits et chaperons"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1586417753090-9058c92b350d?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1586417753090-9058c92b350d.webp",
       "alt": "Mur en pierres maçonnées aux joints apparents"
     },
     "priceFrom": 6000,
@@ -65,7 +65,7 @@
       "Bordures et caniveaux"
     ],
     "image": {
-      "src": "https://images.unsplash.com/photo-1792284085022-e736f9db3d9b?auto=format&fit=crop&w=1400&q=65",
+      "src": "/images/stock/photo-1792284085022-e736f9db3d9b.webp",
       "alt": "Cour pavée à joints engazonnés devant un portail"
     },
     "priceFrom": 3000,

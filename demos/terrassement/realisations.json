@@ -5,7 +5,7 @@
     "city": "Claye-Souilly",
     "description": "Fouilles, semelles filantes, hérisson de 20 cm et dalle armée coulée en une journée.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1640101086894-7d70c3e70179?auto=format&fit=crop&w=1600&q=65",
+      "src": "/images/stock/photo-1640101086894-7d70c3e70179.webp",
       "alt": "Vue de drone d’une dalle en cours de coulage, ouvriers répartis sur le ferraillage"
     }
   },
@@ -15,7 +15,7 @@
     "city": "Coulommiers",
     "description": "Quarante mètres de tranchée pour l’eau et l’électricité, grillage avertisseur et remblai compacté.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1649829725145-d93731589a6e?auto=format&fit=crop&w=1600&q=65",
+      "src": "/images/stock/photo-1649829725145-d93731589a6e.webp",
       "alt": "Vue de drone d’une longue tranchée ouverte dans un terrain"
     }
   },
@@ -25,7 +25,7 @@
     "city": "Serris",
     "description": "Décapage, nivellement de la plateforme et fouilles des fondations, terres régalées sur la parcelle.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1630693916229-c1a3371d16f2?auto=format&fit=crop&w=1600&q=65",
+      "src": "/images/stock/photo-1630693916229-c1a3371d16f2.webp",
       "alt": "Pelle mécanique qui terrasse un champ"
     }
   },
@@ -35,7 +35,7 @@
     "city": "Lagny-sur-Marne",
     "description": "Muret de 25 mètres en pierre sur semelle béton, chaperon et joints à la chaux.",
     "image": {
-      "src": "https://images.unsplash.com/photo-1697497710118-0d5cb5a7094a?auto=format&fit=crop&w=1600&q=65",
+      "src": "/images/stock/photo-1697497710118-0d5cb5a7094a.webp",
       "alt": "Mur en pierres taillées de tailles variées"
     }
   }

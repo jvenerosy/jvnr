@@ -12,8 +12,14 @@ import { site } from '../config';
       Nom commercial : {site.name}<br />
       Entrepreneur individuel : <Todo value={site.fullName} label="nom complet" /><br />
       Adresse : <Todo value={site.address} label="adresse" /> — {site.postalCode} {site.city}<br />
-      SIREN : <Todo value={site.siren} label="SIREN (immatriculation en cours)" /><br />
-      SIRET : <Todo value={site.siret} label="SIRET (immatriculation en cours)" /><br />
+      {(site.siren || site.siret) ? (
+        <>
+          {site.siren && <>SIREN : {site.siren}<br /></>}
+          {site.siret && <>SIRET : {site.siret}<br /></>}
+        </>
+      ) : (
+        <>SIREN / SIRET : immatriculation en cours<br /></>
+      )}
       Téléphone : {site.phone} — E-mail : <a href={`mailto:${site.email}`} class="link">{site.email}</a><br />
       Directeur de la publication : <Todo value={site.fullName} label="nom complet" />
     </p>
