@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site, formEndpoint } from '../config';
+import { formOptions as o } from '../data/contenu';
+import { phoneHref } from '../lib/contact';
+
+const field = 'mt-2 block w-full min-h-12 rounded-md border border-ink/40 bg-surface px-4 py-3 text-base aria-[invalid=true]:border-error aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-error';
+const label = 'block font-semibold';
+const err = 'mt-2 text-sm font-medium text-error empty:hidden';
+const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-ink/25 bg-surface px-4 py-3 has-[:checked]:border-ink has-[:checked]:ring-1 has-[:checked]:ring-ink';
+const texts = [
+  ['name', 'Nom et prénom', 'text', 'name', 80],
+  ['company', 'Entreprise', 'text', 'organization', 120],
+  ['phone', 'Téléphone', 'tel', 'tel', 20],
+  ['email', 'Adresse e-mail', 'email', 'email', 254],
+  ['city', 'Commune de l’entreprise', 'text', 'address-level2', 80],
+  ['trade', 'Métier ou activité', 'text', 'off', 80],
+] as const;
+const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: 'nom@entreprise.fr', trade: 'Ex. : plombier, paysagiste' };
+---
+<Base title="Contact et demande de devis" description={`Parlez de votre projet de site internet avec ${site.firstName}, développeur web à ${site.city} (${site.department}). Formulaire court, réponse personnelle.`}>
+  <PageHeader title="Discutons de votre projet" intro="Quelques questions pour comprendre votre activité et votre besoin. Je vous recontacte personnellement pour en parler, sans engagement." />
+
+  <section class="wrap pb-20 sm:pb-28">
+    <div class="grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div id="form-errors" class="mb-8 hidden rounded-md border border-error bg-surface p-5 text-error" tabindex="-1" role="alert">
+          <h2 class="font-sans text-lg font-semibold">Merci de corriger les points suivants :</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-6"></ul>
+        </div>
+
+        <form id="contact-form" class="space-y-8" novalidate data-endpoint={formEndpoint}>
+          <p class="text-sm text-muted">Tous les champs sont obligatoires.</p>
+          <div class="grid gap-8 sm:grid-cols-2">
+            {texts.map(([id, l, type, ac, max]) => (
+              <div>
+                <label for={id} class={label}>{l}</label>
+                <input id={id} name={id} type={type} autocomplete={ac} maxlength={max} placeholder={placeholders[id]} inputmode={type === 'tel' ? 'tel' : type === 'email' ? 'email' : undefined} required aria-describedby={`${id}-error`} class={field} />
+                <p id={`${id}-error`} class={err}></p>
+              </div>
+            ))}
+          </div>
+
+          <fieldset aria-describedby="situation-error">
+            <legend class={label}>Situation actuelle</legend>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              {o.situations.map((s) => <label class={choice}><input type="radio" name="situation" value={s.value} class="h-5 w-5 accent-accent" />{s.label}</label>)}
+            </div>
+            <p id="situation-error" class={err}></p>
+          </fieldset>
+
+          <div>
+            <label for="description" class={label}>Votre projet</label>
+            <p id="description-hint" class="mt-1 text-sm text-muted">Ce que vous faites, vos clients, ce que vous attendez du site. Quelques lignes suffisent.</p>
+            <textarea id="description" name="description" rows="5" maxlength="2000" required aria-describedby="description-hint description-error" class={field}></textarea>
+            <p id="description-error" class={err}></p>
+          </div>
+
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <label for="delay" class={label}>Délai souhaité</label>
+              <select id="delay" name="delay" required aria-describedby="delay-error" class={field}>
+                <option value="">Choisir…</option>
+                {o.delays.map((d) => <option value={d.value}>{d.label}</option>)}
+              </select>
+              <p id="delay-error" class={err}></p>
+            </div>
+            <div>
+              <label for="budget" class={label}>Budget envisagé</label>
+              <select id="budget" name="budget" required aria-describedby="budget-error" class={field}>
+                <option value="">Choisir…</option>
+                {o.budgets.map((b) => <option value={b.value}>{b.label}</option>)}
+              </select>
+              <p id="budget-error" class={err}></p>
+            </div>
+          </div>
+
+          <!-- Anti-spam : champ invisible que seuls les robots remplissent. -->
+          <div class="hidden" aria-hidden="true">
+            <label for="website">Ne pas remplir</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label class="flex cursor-pointer items-start gap-3">
+              <input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-accent" aria-describedby="consent-error" />
+              <span>J’accepte que ces informations soient utilisées pour me recontacter au sujet de mon projet. <a href="/confidentialite/" class="link">Politique de confidentialité</a></span>
+            </label>
+            <p id="consent-error" class={err}></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">Envoyer ma demande</button>
+          <p id="send-error" class="hidden text-error" role="alert">L’envoi n’a pas abouti. Réessayez, ou appelez-moi directement.</p>
+        </form>
+
+        <div id="contact-success" class="hidden border-t-2 border-ink pt-8" tabindex="-1" role="status">
+          <h2>Merci pour votre demande</h2>
+          <p id="success-text" class="mt-4 text-lg text-muted">Je vous recontacte rapidement pour en parler. Si c’est urgent : <a href={phoneHref(site.phone)} class="link tabular-nums">{site.phone}</a>.</p>
+          <p id="simulated" class="mt-6 hidden rounded-md bg-surface p-4 text-sm text-muted">Envoi simulé : aucun service d’envoi n’est encore branché, rien n’a été transmis.</p>
+          <a href="/" class="btn btn-secondary mt-8">Retour à l’accueil</a>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4" aria-labelledby="direct">
+        <div class="border-t-2 border-ink pt-6 lg:sticky lg:top-28">
+          <h2 id="direct" class="font-sans text-xl font-semibold">Vous préférez appeler ?</h2>
+          <a href={phoneHref(site.phone)} class="mt-4 block font-display text-3xl font-bold tabular-nums hover:underline">{site.phone}</a>
+          <a href={`mailto:${site.email}`} class="link mt-3 inline-block">{site.email}</a>
+          <p class="mt-6 text-muted">Basé à {site.city}, en {site.department}. J’interviens en priorité en {site.area}.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { validateContact, type ContactOptions } from '../lib/contact';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const summary = document.querySelector<HTMLElement>('#form-errors')!;
+  const success = document.querySelector<HTMLElement>('#contact-success')!;
+  const labels: Record<string, string> = {
+    name: 'Nom', company: 'Entreprise', phone: 'Téléphone', email: 'E-mail', city: 'Commune', trade: 'Métier',
+    situation: 'Situation actuelle', description: 'Votre projet', delay: 'Délai', budget: 'Budget', consent: 'Consentement',
+  };
+  const values = (sel: string) => [...form.querySelectorAll<HTMLInputElement | HTMLOptionElement>(sel)].filter((e) => e.value).map((e) => ({ value: e.value, label: '' }));
+  const options: ContactOptions = { situations: values('[name=situation]'), delays: values('#delay option'), budgets: values('#budget option') };
+
+  /**
+   * ENVOI DE LA DEMANDE — point de branchement unique.
+   * L'URL vient de `formEndpoint` dans src/config.ts (webhook, Formspree, n8n, API maison…).
+   * Ajouter son domaine à connect-src dans nginx.conf. Le service doit revalider les champs côté serveur.
+   * Renvoie false si l'envoi est simulé (aucun service branché).
+   */
+  async function sendRequest(data: Record<string, string>): Promise<boolean> {
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) return false; // simulation : rien n'est transmis
+    const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return true;
+  }
+
+  const show = (errors: Record<string, string | undefined>) => {
+    for (const name of Object.keys(labels)) {
+      const msg = errors[name] ?? '';
+      document.getElementById(`${name}-error`)!.textContent = msg;
+      form.querySelectorAll(`[name=${name}]`).forEach((el) => (msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid')));
+    }
+  };
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+    if (data.website) return; // robot : ignoré silencieusement
+    delete data.website;
+    const errors = validateContact(data, options);
+    show(errors);
+    const keys = Object.keys(errors);
+    if (keys.length) {
+      summary.querySelector('ul')!.replaceChildren(...keys.map((k) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${k === 'situation' || k === 'consent' ? `${k}-error` : k}`;
+        a.className = 'underline underline-offset-2';
+        a.textContent = `${labels[k]} : ${errors[k]}`;
+        li.append(a);
+        return li;
+      }));
+      summary.classList.remove('hidden');
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' }); // respecte scroll-padding-top (en-tête collant)
+      return;
+    }
+    summary.classList.add('hidden');
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const sendError = document.querySelector<HTMLElement>('#send-error')!;
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    sendError.classList.add('hidden');
+    try {
+      const sent = await sendRequest(data);
+      document.querySelector('#simulated')!.classList.toggle('hidden', sent);
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+      success.focus();
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma demande';
+      sendError.classList.remove('hidden');
+    }
+  });
+
+  // Le message d'un champ s'efface dès qu'il est corrigé, pendant la saisie (« input ») et non à la sortie du champ :
+  // sinon la page se décale au moment où l'on touche le champ suivant et le tap tombe à côté.
+  form.addEventListener('input', (ev) => {
+    const name = (ev.target as HTMLInputElement).name;
+    const msg = document.getElementById(`${name}-error`);
+    if (!msg?.textContent) return;
+    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+    if (validateContact(data, options)[name]) return;
+    msg.textContent = '';
+    form.querySelectorAll(`[name=${name}]`).forEach((el) => el.removeAttribute('aria-invalid'));
+  });
+</script>

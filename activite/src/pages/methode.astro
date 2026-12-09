@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { offer, site } from '../config';
+import { methodSteps } from '../data/contenu';
+const principles = [
+  { title: 'Un interlocuteur unique', text: `Vous parlez à ${site.firstName} du début à la fin. Pas de commercial, pas de chef de projet intermédiaire.` },
+  { title: 'Sans jargon', text: 'Je vous explique ce que je fais et pourquoi, avec des mots simples. Vous décidez en connaissance de cause.' },
+  { title: 'Des étapes claires', text: 'À chaque étape, vous savez ce que j’attends de vous et ce que vous recevez.' },
+  { title: 'Un site qui évolue', text: 'Ajouter un chantier, un service ou une page doit rester simple, même dans deux ans.' },
+];
+---
+<Base title="Méthode" description={`Comment se déroule la création de votre site internet d’artisan : six étapes claires, un interlocuteur unique à ${site.city}, en ${site.department}, et un langage sans jargon.`}>
+  <PageHeader title="Six étapes, un seul interlocuteur" intro={`Créer un site ne doit pas vous prendre la tête ni vos soirées. Voici comment je travaille, du premier appel à la prise en main.${offer.typicalDelay ? ` Délai habituel : ${offer.typicalDelay}.` : ' Le délai dépend surtout du temps nécessaire pour réunir photos et contenus ; il est fixé ensemble au départ.'}`} />
+
+  <section class="wrap pb-16 sm:pb-24" aria-label="Les étapes">
+    <ol class="border-t-2 border-ink">
+      {methodSteps.map((s, i) => (
+        <li class="grid gap-3 border-b border-line py-8 sm:grid-cols-12 sm:gap-8">
+          <span class="font-display text-4xl font-bold text-accent tabular-nums sm:col-span-2" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="text-2xl sm:col-span-4 sm:text-3xl">{s.title}</h2>
+          <p class="text-lg text-muted sm:col-span-6">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="border-t border-line bg-surface" aria-labelledby="principes">
+    <div class="wrap section">
+      <h2 id="principes">Ce sur quoi vous pouvez compter</h2>
+      <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        {principles.map((p) => (
+          <li class="border-t-2 border-ink pt-5"><h3>{p.title}</h3><p class="mt-2 text-muted">{p.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../config';
+---
+<Base title="Mentions légales" description={`Mentions légales du site ${site.name} : éditeur, hébergeur, propriété intellectuelle.`}>
+  <PageHeader title="Mentions légales" />
+  <div class="wrap prose-legal pb-24">
+    <h2>Éditeur du site</h2>
+    <p>
+      {site.name}<br />
+      Entrepreneur individuel : <Todo value={site.fullName} label="nom complet" /><br />
+      Adresse : <Todo value={site.address} label="adresse" /> — {site.postalCode} {site.city}<br />
+      SIREN : <Todo value={site.siren} label="SIREN (immatriculation en cours)" /><br />
+      SIRET : <Todo value={site.siret} label="SIRET (immatriculation en cours)" /><br />
+      Téléphone : {site.phone} — E-mail : <a href={`mailto:${site.email}`} class="link">{site.email}</a><br />
+      Directeur de la publication : <Todo value={site.fullName} label="nom complet" />
+    </p>
+
+    <h2>Hébergeur</h2>
+    <p>
+      <Todo value={site.host.name} label="nom de l’hébergeur" /><br />
+      <Todo value={site.host.address} label="adresse de l’hébergeur" /><br />
+      <Todo value={site.host.phone} label="téléphone de l’hébergeur" />
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, la mise en page et le code de ce site sont la propriété de l’éditeur, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+    <p>Les polices Bricolage Grotesque et Instrument Sans sont distribuées sous licence SIL Open Font License 1.1. Les photographies de chantiers proviennent d’Unsplash (licence Unsplash). Les captures d’écran montrent des sites témoins créés par l’éditeur pour des entreprises fictives.</p>
+
+    <h2>Données personnelles</h2>
+    <p>Voir la <a href="/confidentialite/" class="link">politique de confidentialité</a>.</p>
+  </div>
+</Base>

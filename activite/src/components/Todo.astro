@@ -1,0 +1,6 @@
+---
+// Valeur de configuration : affichée si renseignée, sinon marque « à compléter » bien visible.
+interface Props { value?: string; label: string }
+const { value, label } = Astro.props;
+---
+{value ? <>{value}</> : <mark class="todo">[{label} : à compléter]</mark>}

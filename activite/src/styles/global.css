@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Polices auto-hébergées, SIL Open Font License 1.1 (public/fonts/OFL-*.txt). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Palette. Contrastes vérifiés (texte ≥ 4.5:1) :
+   ink/ground 14.4 · muted/ground 6.2 · muted/surface 6.7 · accent/ground 5.4 · blanc/accent 6.1
+   on-deep/deep 11 · on-deep-muted/deep 6.7 · accent-on-deep/deep 6.7 */
+:root {
+  --c-ground: #f4f1ea;
+  --c-surface: #fbfaf6;
+  --c-ink: #1d2125;
+  --c-muted: #545a60;
+  --c-line: #d9d3c7;
+  --c-accent: #a3470f;
+  --c-accent-hover: #8f3e0d;
+  --c-deep: #18342d;
+  --c-on-deep: #ece8df;
+  --c-on-deep-muted: #aebbb3;
+  --c-accent-on-deep: #f0a868;
+  --c-error: #9b1c1c;
+}
+
+@theme {
+  --color-ground: var(--c-ground);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-deep: var(--c-deep);
+  --color-on-deep: var(--c-on-deep);
+  --color-on-deep-muted: var(--c-on-deep-muted);
+  --color-accent-on-deep: var(--c-accent-on-deep);
+  --color-error: var(--c-error);
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; scroll-padding-bottom: 6rem; }
+  @media (min-width: 64rem) { html { scroll-padding-bottom: 1rem; } }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { @apply bg-ground text-ink font-sans antialiased; font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  h1 { font-weight: 700; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1; letter-spacing: -0.035em; }
+  h2 { font-weight: 650; font-size: clamp(1.875rem, 3.6vw, 3rem); line-height: 1.06; letter-spacing: -0.025em; }
+  h3 { font-weight: 600; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+  p { max-width: 64ch; }
+  :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+  .on-deep :focus-visible { outline-color: var(--c-accent-on-deep); }
+  img { max-width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[78rem] px-4 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .lead { @apply text-lg text-muted sm:text-xl; line-height: 1.55; }
+  .kicker { @apply text-sm font-semibold uppercase tracking-[0.12em] text-accent; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-semibold transition-colors; }
+  .btn-primary { @apply bg-accent text-white hover:bg-accent-hover; }
+  .btn-secondary { @apply border border-ink/70 text-ink hover:bg-ink hover:text-surface; }
+  .btn-on-deep { @apply bg-accent-on-deep text-ink hover:bg-white; }
+  .link { @apply font-medium text-accent underline decoration-1 underline-offset-4 hover:decoration-2; }
+  .num { font-variant-numeric: tabular-nums; }
+  /* Repère numéroté des étapes : chiffres en display, pas de pastille. */
+  .step-num { @apply font-display text-accent tabular-nums; font-weight: 700; font-size: 1.125rem; }
+  .prose-legal h2 { @apply mt-12 mb-3; font-size: 1.5rem; }
+  .prose-legal p, .prose-legal ul { @apply mb-4 text-muted; }
+  .prose-legal ul { @apply list-disc pl-6; }
+  .todo { @apply rounded-sm bg-[#fdecc8] px-1 text-ink; }
+}

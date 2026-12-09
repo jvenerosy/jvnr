@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Devices from '../components/Devices.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { examples } from '../data/contenu';
+import { site } from '../config';
+---
+<Base
+  title="Exemples de sites pour artisans"
+  description={`Quatre sites témoins pour artisans du bâtiment : rénovation, maçonnerie et terrassement, électricité, paysagisme. Des exemples à ouvrir, créés par ${site.firstName} en ${site.department}.`}
+>
+  <PageHeader
+    title="Des exemples à ouvrir, métier par métier"
+    intro="Ces quatre sites sont des sites témoins : je les ai créés pour montrer le résultat possible. Les entreprises, les textes et les photos de chantiers sont fictifs ou d’illustration. Aucun résultat ni avis client n’y est présenté comme réel."
+  />
+
+  <div class="border-t border-line">
+    {examples.map((x, i) => (
+      <section class:list={['border-b border-line', i % 2 === 0 && 'bg-surface']} aria-labelledby={`ex-${x.id}`}>
+        <div class="wrap section grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
+            <Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} eager={i === 0} />
+          </div>
+          <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
+            <h2 id={`ex-${x.id}`}>{x.trade}</h2>
+            <p class="mt-2 text-muted">Site témoin « {x.demoName} », entreprise fictive.</p>
+            <p class="lead mt-6">{x.goal}</p>
+            <dl class="mt-8 space-y-6">
+              <div>
+                <dt class="font-semibold">Client visé</dt>
+                <dd class="mt-1 text-muted">{x.audience}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold">Mis en avant</dt>
+                <dd class="mt-1"><ul class="list-disc space-y-1 pl-5 text-muted">{x.highlights.map((h) => <li>{h}</li>)}</ul></dd>
+              </div>
+              <div>
+                <dt class="font-semibold">Demande de devis</dt>
+                <dd class="mt-1 text-muted">{x.quotePath}</dd>
+              </div>
+            </dl>
+            <a href={x.url} target="_blank" rel="noopener" class="btn btn-primary mt-9">Ouvrir l’exemple<span class="sr-only"> {x.trade} (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <FinalCta title="Votre métier n’est pas dans la liste ?" text="Menuiserie, plomberie, agencement, couverture… Chaque site est adapté au métier et à la façon dont vos clients vous contactent. Parlons du vôtre." />
+</Base>

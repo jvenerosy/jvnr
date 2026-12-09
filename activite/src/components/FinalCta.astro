@@ -1,0 +1,21 @@
+---
+import { site } from '../config';
+import { phoneHref } from '../lib/contact';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Parlons de votre site',
+  text = 'Un premier échange, sans engagement, pour voir ce qu’un site peut faire pour votre entreprise. Vous m’expliquez votre activité, je vous dis honnêtement ce que je ferais.',
+} = Astro.props;
+---
+<section class="on-deep bg-deep text-on-deep" aria-labelledby="cta-final">
+  <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-8">
+      <h2 id="cta-final" class="text-[clamp(2.25rem,5vw,4.25rem)]">{title}</h2>
+      <p class="mt-6 text-lg text-on-deep-muted">{text}</p>
+    </div>
+    <div class="flex flex-col gap-4 lg:col-span-4 lg:items-end">
+      <a href="/contact/" class="btn btn-on-deep min-h-14 w-full px-8 text-lg sm:w-auto">Discuter de mon projet</a>
+      <p class="text-on-deep-muted">ou appelez le <a href={phoneHref(site.phone)} class="num font-semibold text-on-deep underline underline-offset-4">{site.phone}</a></p>
+    </div>
+  </div>
+</section>

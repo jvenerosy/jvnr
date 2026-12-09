@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site } from '../config';
+---
+<Base title="À propos" description={`${site.firstName}, développeur web indépendant basé à ${site.city} (${site.department}), crée des sites internet pour les artisans et les entreprises du bâtiment en ${site.area}.`}>
+  <PageHeader title={`Je m’appelle ${site.firstName}, je crée des sites pour les artisans`} />
+
+  <section class="wrap grid gap-12 pb-20 sm:pb-28 lg:grid-cols-12">
+    <div class="space-y-6 text-lg lg:col-span-7">
+      <p class="lead">Je suis développeur web indépendant, basé à {site.city}, en {site.department}. J’aide les artisans et les entreprises du bâtiment à mieux présenter leur travail en ligne.</p>
+      <p>Beaucoup d’entreprises du bâtiment travaillent bien et vivent du bouche-à-oreille. Mais la personne à qui l’on vous recommande va presque toujours vérifier sur internet avant d’appeler. Si elle n’y trouve rien, ou un site qui ne vous ressemble plus, elle hésite.</p>
+      <p>Mon travail consiste à construire un site simple et solide : vos chantiers, vos services, votre zone, vos avis, et un moyen évident de vous joindre. Pas d’effets inutiles, pas de jargon.</p>
+      <p>Je travaille en priorité en {site.area}. On peut se rencontrer, ou échanger par téléphone et en visio si c’est plus pratique pour vous.</p>
+      <h2 class="pt-6 text-3xl">Ce que vous pouvez attendre</h2>
+      <ul class="list-disc space-y-2 pl-6 text-muted">
+        <li>Un seul interlocuteur, joignable directement.</li>
+        <li>Des explications claires avant chaque décision.</li>
+        <li>Des engagements écrits dans le devis, rien de plus, rien de moins.</li>
+      </ul>
+      <div class="flex flex-col gap-3 pt-4 sm:flex-row">
+        <a href="/contact/" class="btn btn-primary">Discuter de mon projet</a>
+        <a href="/exemples/" class="btn btn-secondary">Voir les exemples</a>
+      </div>
+    </div>
+    <!-- Pas de fausse photo : composition graphique tant que site.photo n'est pas renseignée (src/config.ts). -->
+    <div class="lg:col-span-4 lg:col-start-9">
+      {site.photo.src
+        ? <img src={site.photo.src} alt={site.photo.alt} width="800" height="1000" class="w-full rounded-md object-cover" />
+        : (
+          <div class="on-deep flex aspect-[4/5] flex-col justify-between rounded-md bg-deep p-8 text-on-deep" role="img" aria-label={`${site.city}, ${site.department}`}>
+            <span class="font-display text-7xl font-bold">{site.firstName.charAt(0)}<span class="text-accent-on-deep">.</span></span>
+            <div>
+              <p class="font-display text-4xl font-bold leading-none">{site.city}</p>
+              <p class="mt-2 text-on-deep-muted">{site.department} · {site.postalCode}</p>
+            </div>
+          </div>
+        )}
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
