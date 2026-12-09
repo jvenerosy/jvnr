@@ -4,8 +4,10 @@
  * Une valeur vide ('' ou null) masque l'élément correspondant sur le site.
  */
 export const site = {
-  /** Nom commercial (en-tête, titres, données structurées). */
-  name: 'Julien — Sites internet pour artisans',
+  /** Marque, toujours en minuscules (logo texte, titres, métadonnées, mentions légales). */
+  name: 'jvnr',
+  /** Accroche affichée sous la marque et dans les titres. */
+  tagline: 'Sites internet pour artisans',
   firstName: 'Julien',
   /** Nom complet : affiché dans les mentions légales. PROVISOIRE : vide tant qu'il n'est pas renseigné. */
   fullName: '',
@@ -20,8 +22,8 @@ export const site = {
   phone: '01 99 00 00 00',
   /** PROVISOIRE : domaine réservé aux exemples (RFC 2606). */
   email: 'contact@exemple.fr',
-  /** PROVISOIRE : nom de domaine définitif (URL canoniques, sitemap, Open Graph). */
-  domain: 'https://www.exemple.fr',
+  /** Nom de domaine (URL canoniques, sitemap, Open Graph). PROVISOIRE : jvnr.fr, à confirmer avant publication. */
+  domain: 'https://jvnr.fr',
 
   /** Immatriculation en cours : laisser vide jusqu'à l'obtention. */
   siren: '',
