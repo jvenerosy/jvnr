@@ -32,7 +32,7 @@ Le build **refuse** un contenu invalide (téléphone, e-mail, prix, image, alt m
 1. Copier le dépôt (« Use this template » sur GitHub ou copie du dossier).
 2. Modifier `content/*.json` ; vider `demoNotice` et passer `noindex` à `false` pour un vrai site.
 3. Couleurs : variables `:root` en haut de `src/styles/global.css` (surtout `--c-ground`, `--c-accent`, `--c-accent-ink`, `--c-band`) ; revérifier les contrastes AA indiqués en commentaire.
-   Polices : Erode (titres) et Switzer (texte), fichiers woff2 auto-hébergés dans `public/fonts/` (licence ITF Free Font License, `public/fonts/LICENSE-ITF-FFL.txt`). La licence interdit de fournir les fichiers à un tiers : pour un site livré à un client, faire télécharger les polices par le client sur fontshare.com, ou remplacer les `@font-face` (les polices système servent de repli).
+   Polices : Source Serif 4 (titres, axes graisse et taille optique) et Hanken Grotesk (texte), woff2 variables auto-hébergés dans `public/fonts/` sous SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`, à garder à côté des fichiers) : redistribuables librement avec chaque copie. Pour en changer : les deux `@font-face` et `--font-serif`/`--font-sans` dans `src/styles/global.css`, plus les deux `preload` de `src/layouts/Base.astro`.
 4. Logo : chemin d'image dans `logo` (`entreprise.json`) ; vide = nom en texte.
 5. Domaine : `site` dans `astro.config.mjs`.
 6. Brancher l'envoi du formulaire : fonction `submitQuote` dans `src/pages/devis.astro` (et domaine du service dans `connect-src` de `nginx.conf`).
@@ -44,14 +44,16 @@ Dans Coolify : nouvelle ressource depuis le dépôt GitHub, build pack **Dockerf
 
 ## Back office client (Pages CMS)
 
-Le client modifie son contenu dans [Pages CMS](https://pagescms.org) : formulaires en français, connexion par e-mail, aucun compte GitHub. Chaque enregistrement crée un commit sur le dépôt et Coolify redéploie le site. Si une saisie est invalide, le build échoue et l'ancienne version reste en ligne.
+Le client modifie son contenu sur [app.pagescms.org](https://app.pagescms.org) (service hébergé, gratuit) : formulaires en français, connexion par e-mail, aucun compte GitHub. Chaque enregistrement crée un commit sur le dépôt et Coolify redéploie le site. Si une saisie est invalide, le build échoue et l'ancienne version reste en ligne.
 Les champs, libellés et règles (téléphone, e-mail, prix, photos + description) sont dans `.pages.yml`. Les photos envoyées vont dans `public/images/`.
 
 Brancher une nouvelle copie du template :
 1. Créer le dépôt du client sur le GitHub du propriétaire (copie de ce template).
-2. Installer la GitHub App de l'instance Pages CMS sur ce dépôt (GitHub → Settings → GitHub Apps → Configure → ajouter le dépôt).
-3. Ouvrir l'instance Pages CMS (connecté avec GitHub), choisir le dépôt et la branche de production : `.pages.yml` est lu automatiquement.
-4. Onglet **Collaborators** → **Invite collaborator** → e-mail du client. Il reçoit une invitation et se connecte avec un code envoyé par e-mail.
+2. Sur app.pagescms.org, se connecter avec le compte GitHub du propriétaire. À la première connexion, installer l'application GitHub « Pages CMS » ; ensuite, ajouter chaque nouveau dépôt client à cette installation (GitHub → Settings → Applications → Pages CMS → Configure → Repository access).
+3. Dans Pages CMS, ouvrir le dépôt et la branche de production : `.pages.yml` est lu automatiquement, vérifier que les six rubriques apparaissent.
+4. **Collaborators** → **Invite collaborator** → adresse e-mail du client. Il reçoit un e-mail d'invitation et se connecte avec cette adresse, sans compte GitHub. Pour retirer l'accès : même écran, supprimer le collaborateur.
 5. Dans Coolify, vérifier que le déploiement automatique sur push est activé pour cette branche.
+
+Limites de l'offre gratuite : pas de rôles fins (un collaborateur peut modifier tout le contenu décrit dans `.pages.yml`) ; l'offre Pro (29 USD/mois par projet) ajoute les rôles. Option : Pages CMS est open source et peut être auto-hébergé sur Coolify si besoin un jour.
 
 À garder en tête : si on ajoute une clé dans `content/*.json`, il faut la décrire dans `.pages.yml` (sinon elle reste conservée mais n'est pas modifiable). Les regex téléphone/e-mail de `.pages.yml` sont vérifiées par `npm test` contre celles du build.
