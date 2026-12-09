@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import Todo from '../components/Todo.astro';
 import { site } from '../config';
 ---
-<Base title="Politique de confidentialité" description={`Comment ${site.name} traite les données envoyées par le formulaire de contact : finalité, durée de conservation, droits.`}>
+<Base title="Politique de confidentialité" breadcrumb="Confidentialité" description={`Comment ${site.name} traite les données envoyées par le formulaire de contact : finalité, durée de conservation, droits.`}>
   <PageHeader title="Politique de confidentialité" />
   <div class="wrap prose-legal pb-24">
     <h2>Responsable du traitement</h2>
@@ -18,7 +18,7 @@ import { site } from '../config';
     <p>Les demandes qui n’aboutissent pas à un projet sont conservées au plus 3 ans après le dernier échange, puis supprimées. Si un projet est engagé, les données nécessaires à la relation commerciale sont conservées pendant la durée légale applicable.</p>
 
     <h2>Destinataires et sous-traitants</h2>
-    <p>Seul l’éditeur du site a accès à vos données. Service d’envoi du formulaire : <Todo value="" label="nom du service d’envoi d’e-mails ou du webhook, s’il y en a un" />.</p>
+    <p>Seul l’éditeur du site a accès à vos données. Lors de l’envoi du formulaire, votre demande est transmise directement à l’éditeur sous forme de notification via l’API de messagerie Telegram (Telegram Messenger Inc.), sans stockage en base de données sur le serveur web ni recours à un service tiers de gestion de formulaires.</p>
 
     <h2>Vos droits</h2>
     <p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur traitement ou en demander la limitation et la portabilité, en écrivant à <a href={`mailto:${site.email}`} class="link">{site.email}</a>. Vous pouvez retirer votre consentement à tout moment. En cas de difficulté, vous pouvez saisir la CNIL (cnil.fr).</p>

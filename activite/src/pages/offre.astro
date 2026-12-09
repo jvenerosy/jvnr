@@ -3,12 +3,45 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Icon from '../components/Icon.astro';
-import { offer, maintenance } from '../config';
+import { site, offer, maintenance } from '../config';
 import { offerItems, needs, options, euros } from '../data/contenu';
+
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${site.domain}/offre/#service`,
+  name: 'Création de site internet pour artisan',
+  serviceType: 'Création de site internet vitrine',
+  description: `Site internet complet de ${offer.pages} pour artisans et entreprises du bâtiment : ${offerItems.map((i) => i.title.toLowerCase()).join(', ')}.`,
+  provider: { '@id': `${site.domain}/#business` },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: site.department },
+    { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+  ],
+  offers: {
+    '@type': 'Offer',
+    '@id': `${site.domain}/offre/#offer`,
+    name: `Site internet artisan (${offer.pages})`,
+    url: `${site.domain}/offre/`,
+    price: offer.price,
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    description: offer.priceNote,
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Options sur devis',
+    itemListElement: options.map((o) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: o.title, description: o.text },
+    })),
+  },
+};
 ---
 <Base
-  title="Offre et tarifs"
-  description={`Site internet pour artisan à ${euros(offer.price)} : ${offer.pages}, design adapté, mobile, réalisations, avis, zone d’intervention, formulaire de devis, référencement local et mise en ligne.`}
+  title={`Offre et tarif : site internet artisan à ${euros(offer.price)}`}
+  breadcrumb="Offre et tarifs"
+  description={`Site internet pour artisan à ${euros(offer.price)} net : ${offer.pages}, design sur mesure, mobile, chantiers, formulaire de devis, SEO local et mise en ligne.`}
+  schema={[serviceSchema]}
 >
   <PageHeader title="Une offre, un prix, tout est écrit" intro="Un site complet pour présenter votre entreprise et recevoir des demandes de devis. Ce qui est compris est listé ci-dessous ; les besoins particuliers font l’objet d’un devis adapté." />
 

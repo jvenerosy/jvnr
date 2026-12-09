@@ -1,37 +1,48 @@
 /**
- * CONFIGURATION UNIQUE DU SITE — à relire avant la mise en ligne.
- * Toute valeur marquée « PROVISOIRE » doit être remplacée.
+ * CONFIGURATION UNIQUE DU SITE
  * Une valeur vide ('' ou null) masque l'élément correspondant sur le site.
  */
 export const site = {
   /** Marque, toujours en minuscules (logo texte, titres, métadonnées, mentions légales). */
   name: 'jvnr',
+
   /** Accroche affichée sous la marque et dans les titres. */
   tagline: 'Sites internet pour artisans',
+
   firstName: 'Julien',
-  /** Nom complet : affiché dans les mentions légales. PROVISOIRE : vide tant qu'il n'est pas renseigné. */
-  fullName: '',
+
+  /** Nom complet affiché dans les mentions légales. */
+  fullName: 'Julien Venerosy',
+
   city: 'Châtres',
   postalCode: '77610',
   department: 'Seine-et-Marne',
   area: 'Seine-et-Marne et Île-de-France',
-  /** Adresse postale de l'éditeur (mentions légales). PROVISOIRE. */
-  address: '',
 
-  /** PROVISOIRE : numéro fictif (plage 01 99 réservée par l'ARCEP aux œuvres de fiction). */
-  phone: '01 99 00 00 00',
-  /** PROVISOIRE : domaine réservé aux exemples (RFC 2606). */
-  email: 'contact@exemple.fr',
-  /** Nom de domaine (URL canoniques, sitemap, Open Graph). PROVISOIRE : jvnr.fr, à confirmer avant publication. */
+  /** Adresse postale de l'éditeur affichée dans les mentions légales. */
+  address: '9 rue des Vergers',
+
+  /** Téléphone professionnel affiché sur le site. */
+  phone: '06 98 16 41 67',
+
+  /** E-mail professionnel affiché sur le site. */
+  email: 'julien.venerosy@gmail.com',
+
+  /** Nom de domaine utilisé pour les URL canoniques, le sitemap et Open Graph. */
   domain: 'https://jvnr.fr',
 
-  /** Immatriculation en cours : laisser vide jusqu'à l'obtention. */
+  /** À renseigner après l'immatriculation de la micro-entreprise. */
   siren: '',
   siret: '',
-  /** Hébergeur (mentions légales) : obligatoire avant publication. PROVISOIRE. */
-  host: { name: '', address: '', phone: '' },
 
-  /** Vraie photo de Julien (À propos) : '/images/julien.jpg' déposée dans public/images/. Vide = composition graphique. */
+  /** Hébergeur affiché dans les mentions légales. */
+  host: {
+    name: 'OVH SAS (OVHcloud)',
+    address: '2 rue Kellermann, 59100 Roubaix, France',
+    phone: '+33 9 72 10 10 07',
+  },
+
+  /** Vraie photo de Julien : '/images/julien.jpg' déposée dans public/images/. Vide = composition graphique. */
   photo: { src: '', alt: '' },
 
   /** Réseaux sociaux : seuls les liens renseignés s'affichent. */
@@ -45,21 +56,27 @@ export const site = {
 export const offer = {
   /** Prix de l'offre principale, en euros. */
   price: 1490,
-  /** Mention fiscale affichée à côté du prix. PROVISOIRE : à confirmer selon le régime (franchise en base de TVA ou non). */
-  priceNote: 'Prix net, TVA non applicable (art. 293 B du CGI) — mention à confirmer',
+
+  /** Mention fiscale affichée à côté du prix. */
+  priceNote: 'Prix net, TVA non applicable (art. 293 B du CGI)',
+
   pages: '5 à 7 pages',
-  /** Conditions de paiement. PROVISOIRE : texte à remplacer, rien n'est affiché comme engagement tant qu'il est vide. */
+
+  /** Conditions de paiement. Vide = aucun engagement affiché sur le site. */
   paymentTerms: '',
-  /** Délai moyen de réalisation. Vide = aucun délai n'est promis sur le site. */
+
+  /** Délai moyen de réalisation. Vide = aucun délai promis sur le site. */
   typicalDelay: '',
 };
 
 export const maintenance = {
   /** Mettre false pour masquer complètement l'option. */
   enabled: true,
-  /** Prix mensuel en euros ; null = « sur devis ». PROVISOIRE. */
+
+  /** Prix mensuel en euros ; null = « sur devis ». */
   pricePerMonth: null as number | null,
-  /** Contenu de l'option. PROVISOIRE : à ajuster. */
+
+  /** Contenu de l'option. */
   includes: [
     'Mises à jour techniques et surveillance du site',
     'Petites modifications de contenu (photos, textes, horaires)',
@@ -67,10 +84,8 @@ export const maintenance = {
   ],
 };
 
-
 /**
- * Formulaire de contact : URL d'un webhook ou d'un service d'envoi (Formspree, n8n, Make, API maison…).
- * Vide = envoi simulé (rien n'est transmis, un message le signale). Penser à ajouter son domaine
- * à connect-src dans nginx.conf.
+ * Formulaire de contact : '/api/contact' est servi par server.mjs (anti-bot + Telegram).
+ * Vide = envoi simulé, rien n'est transmis.
  */
-export const formEndpoint = '';
+export const formEndpoint = '/api/contact';

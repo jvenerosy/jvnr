@@ -8,10 +8,21 @@ import { phoneHref } from '../lib/contact';
 import { examples, offerItems, siteJobs, homeSteps, faq, euros } from '../data/contenu';
 
 const [hero] = examples;
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${site.domain}/#faq`,
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 <Base
   title="Accueil"
-  description={`Création de sites internet pour artisans et entreprises du bâtiment en ${site.area} : réalisations, avis, zone d’intervention et demande de devis. Offre à ${euros(offer.price)}.`}
+  description={`Création de sites internet pour artisans du bâtiment en ${site.area} : chantiers, avis, zone d’intervention et devis. Offre à ${euros(offer.price)}.`}
+  schema={[faqSchema]}
 >
   <!-- Accueil -->
   <section class="wrap grid gap-12 pt-12 pb-16 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-24">

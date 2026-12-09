@@ -1,0 +1,58 @@
+# jvnr
+
+> Création de sites internet vitrines pour artisans et entreprises du bâtiment, par Julien Venerosy, développeur web indépendant basé à Châtres (77610, Seine-et-Marne).
+
+## Activité et zone d’intervention
+
+- Marque : jvnr
+- Interlocuteur unique : Julien Venerosy (développeur web indépendant)
+- Localisation : 9 rue des Vergers, 77610 Châtres, Seine-et-Marne, France
+- Zone d’intervention : Seine-et-Marne (77) et Île-de-France en priorité (échanges possibles par téléphone ou visio)
+- Public visé : artisans et entreprises du bâtiment (rénovation, maçonnerie, terrassement, électricité, paysagisme, plomberie, menuiserie, couverture, etc.)
+
+## Offre principale
+
+- Tarif : 1 490 € net (TVA non applicable, art. 293 B du CGI)
+- Inclus :
+  - Site complet de 5 à 7 pages (accueil, services, réalisations, entreprise, zone d’intervention, formulaire de demande de devis, mentions légales)
+  - Design adapté au métier (couleurs, typographie et mise en page sur mesure)
+  - Conception pensée d’abord pour le téléphone (appel direct, formulaire simple)
+  - Mise en avant des réalisations en photos avec commune, des avis clients et de la zone d’intervention
+  - Formulaire de demande de devis qualifié (type de travaux, commune, délai, budget)
+  - Bases du référencement local (titres, descriptions, données structurées, pages métier + secteur)
+  - Mise en ligne sur le nom de domaine et vérifications finales
+- Options sur devis (facultatives) : pages supplémentaires, rédaction complète des textes, maintenance (mises à jour, petites modifications, sauvegardes), hébergement, nom de domaine, fonctionnalités spécifiques.
+- Propriété : le nom de domaine est enregistré au nom du client ; conditions de livraison et de propriété précisées dans le devis écrit.
+
+## Méthode (6 étapes)
+
+1. Échange de découverte (activité, clients, zone, objectifs)
+2. Choix de la structure et des contenus (photos de chantiers, services, avis)
+3. Création du site (aperçu en ligne privé ordinateur et mobile)
+4. Relecture et ajustements
+5. Mise en ligne sur le nom de domaine
+6. Prise en main (autonomie pour modifier textes et chantiers, ou maintenance en option)
+
+## Pages du site
+
+- [Accueil](https://jvnr.fr/) : présentation de jvnr, problèmes courants, aperçu de l’offre et FAQ
+- [Offre et tarifs](https://jvnr.fr/offre/) : détail complet de l’offre à 1 490 € net, éléments requis et options sur devis
+- [Exemples](https://jvnr.fr/exemples/) : présentation des 4 sites témoins par métier
+- [Méthode](https://jvnr.fr/methode/) : déroulé en 6 étapes et principes de travail
+- [À propos](https://jvnr.fr/a-propos/) : présentation de Julien Venerosy
+- [Contact](https://jvnr.fr/contact/) : formulaire de demande de devis et coordonnées directes
+- [Mentions légales](https://jvnr.fr/mentions-legales/)
+- [Politique de confidentialité](https://jvnr.fr/confidentialite/)
+
+## Sites témoins (entreprises fictives de démonstration)
+
+- [Rénovation généraliste — Atelier Rénovation 77](https://jvnr.fr/exemples/renovation/)
+- [Maçonnerie et terrassement — Brézac Terrassement & Maçonnerie](https://jvnr.fr/exemples/terrassement/)
+- [Électricité — Courtel Électricité](https://jvnr.fr/exemples/electricite/)
+- [Paysagisme — Morvelle Paysage](https://jvnr.fr/exemples/paysage/)
+
+## Contact
+
+- Téléphone : +33 6 98 16 41 67 (06 98 16 41 67)
+- E-mail : julien.venerosy@gmail.com
+- Formulaire : https://jvnr.fr/contact/

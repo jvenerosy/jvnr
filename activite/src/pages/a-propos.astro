@@ -4,7 +4,11 @@ import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { site } from '../config';
 ---
-<Base title="À propos" description={`${site.firstName}, développeur web indépendant basé à ${site.city} (${site.department}), crée des sites internet pour les artisans et les entreprises du bâtiment en ${site.area}.`}>
+<Base
+  title={`${site.fullName || site.firstName}, développeur web pour artisans (${site.postalCode.slice(0, 2)})`}
+  breadcrumb="À propos"
+  description={`${site.fullName || site.firstName}, développeur web indépendant à ${site.city} (${site.postalCode.slice(0, 2)}) : création de sites internet pour artisans et entreprises du bâtiment en ${site.department} et ÎDF.`}
+>
   <PageHeader title={`Je m’appelle ${site.firstName}, je crée des sites pour les artisans`} />
 
   <section class="wrap grid gap-12 pb-20 sm:pb-28 lg:grid-cols-12">

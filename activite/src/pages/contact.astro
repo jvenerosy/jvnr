@@ -20,7 +20,11 @@ const texts = [
 ] as const;
 const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: 'nom@entreprise.fr', trade: 'Ex. : plombier, paysagiste' };
 ---
-<Base title="Contact et demande de devis" description={`Parlez de votre projet de site internet avec ${site.firstName}, développeur web à ${site.city} (${site.department}). Formulaire court, réponse personnelle.`}>
+<Base
+  title={`Contact et devis site internet artisan (${site.postalCode.slice(0, 2)})`}
+  breadcrumb="Contact"
+  description={`Parlez de votre projet de site internet avec ${site.firstName}, développeur web à ${site.city} (${site.department}). Formulaire court, réponse personnelle.`}
+>
   <PageHeader title="Discutons de votre projet" intro="Quelques questions pour comprendre votre activité et votre besoin. Je vous recontacte personnellement pour en parler, sans engagement." />
 
   <section class="wrap pb-20 sm:pb-28">
@@ -128,17 +132,70 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
   const values = (sel: string) => [...form.querySelectorAll<HTMLInputElement | HTMLOptionElement>(sel)].filter((e) => e.value).map((e) => ({ value: e.value, label: '' }));
   const options: ContactOptions = { situations: values('[name=situation]'), delays: values('#delay option'), budgets: values('#budget option') };
 
+  const endpoint = form.dataset.endpoint || '';
+  const tokenEndpoint = endpoint === '/api/contact' ? '/api/contact-token' : '';
+  let formToken = '';
+
+  async function fetchToken(): Promise<string> {
+    if (!tokenEndpoint) return '';
+    try {
+      const res = await fetch(tokenEndpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      if (!res.ok) return '';
+      const json = (await res.json()) as { token?: unknown };
+      formToken = typeof json.token === 'string' ? json.token : '';
+      return formToken;
+    } catch {
+      return '';
+    }
+  }
+
+  if (tokenEndpoint) void fetchToken();
+
+  class SubmitError extends Error {
+    status: number;
+    code?: string;
+    fieldErrors?: Record<string, string>;
+    constructor(message: string, status: number, code?: string, fieldErrors?: Record<string, string>) {
+      super(message);
+      this.status = status;
+      this.code = code;
+      this.fieldErrors = fieldErrors;
+    }
+  }
+
   /**
    * ENVOI DE LA DEMANDE — point de branchement unique.
-   * L'URL vient de `formEndpoint` dans src/config.ts (webhook, Formspree, n8n, API maison…).
-   * Ajouter son domaine à connect-src dans nginx.conf. Le service doit revalider les champs côté serveur.
-   * Renvoie false si l'envoi est simulé (aucun service branché).
+   * L'URL vient de `formEndpoint` dans src/config.ts ('/api/contact' servi par server.mjs).
+   * Renvoie false si l'envoi est simulé (endpoint vide).
    */
   async function sendRequest(data: Record<string, string>): Promise<boolean> {
-    const endpoint = form.dataset.endpoint;
     if (!endpoint) return false; // simulation : rien n'est transmis
-    const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (tokenEndpoint && !formToken) await fetchToken();
+    const payload = tokenEndpoint ? { ...data, token: formToken } : data;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const json = (await res.json().catch(() => null)) as {
+      error?: unknown;
+      code?: unknown;
+      errors?: Record<string, string>;
+    } | null;
+    if (!res.ok) {
+      const code = typeof json?.code === 'string' ? json.code : undefined;
+      if (code === 'token_expired' || code === 'token_reused' || code === 'token_invalid' || res.status >= 500) {
+        formToken = '';
+        void fetchToken();
+      }
+      const fallback =
+        res.status === 429
+          ? 'Trop de demandes envoyées ou envoi trop rapide. Patientez quelques instants ou appelez-moi directement.'
+          : 'L’envoi n’a pas abouti. Réessayez, ou appelez-moi directement.';
+      const message = typeof json?.error === 'string' && json.error ? json.error : fallback;
+      throw new SubmitError(message, res.status, code, json?.errors);
+    }
+    formToken = '';
     return true;
   }
 
@@ -150,29 +207,31 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
     }
   };
 
+  const showSummary = (errors: Record<string, string | undefined>) => {
+    const keys = Object.keys(errors).filter((k) => k in labels && errors[k]);
+    if (!keys.length) return false;
+    summary.querySelector('ul')!.replaceChildren(...keys.map((k) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${k === 'situation' || k === 'consent' ? `${k}-error` : k}`;
+      a.className = 'underline underline-offset-2';
+      a.textContent = `${labels[k]} : ${errors[k]}`;
+      li.append(a);
+      return li;
+    }));
+    summary.classList.remove('hidden');
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: 'start' }); // respecte scroll-padding-top (en-tête collant)
+    return true;
+  };
+
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
-    if (data.website) return; // robot : ignoré silencieusement
-    delete data.website;
+    if (!endpoint && data.website) return; // simulation : robot ignoré silencieusement
     const errors = validateContact(data, options);
     show(errors);
-    const keys = Object.keys(errors);
-    if (keys.length) {
-      summary.querySelector('ul')!.replaceChildren(...keys.map((k) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = `#${k === 'situation' || k === 'consent' ? `${k}-error` : k}`;
-        a.className = 'underline underline-offset-2';
-        a.textContent = `${labels[k]} : ${errors[k]}`;
-        li.append(a);
-        return li;
-      }));
-      summary.classList.remove('hidden');
-      summary.focus({ preventScroll: true });
-      summary.scrollIntoView({ block: 'start' }); // respecte scroll-padding-top (en-tête collant)
-      return;
-    }
+    if (showSummary(errors)) return;
     summary.classList.add('hidden');
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const sendError = document.querySelector<HTMLElement>('#send-error')!;
@@ -185,9 +244,17 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
       form.classList.add('hidden');
       success.classList.remove('hidden');
       success.focus();
-    } catch {
+    } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Envoyer ma demande';
+      if (err instanceof SubmitError && err.fieldErrors) {
+        show(err.fieldErrors);
+        showSummary(err.fieldErrors);
+      }
+      sendError.textContent =
+        err instanceof SubmitError
+          ? err.message
+          : 'L’envoi n’a pas abouti. Réessayez, ou appelez-moi directement.';
       sendError.classList.remove('hidden');
     }
   });

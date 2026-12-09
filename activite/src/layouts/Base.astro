@@ -1,15 +1,40 @@
 ---
 import '../styles/global.css';
 import { site, offer } from '../config';
-import { phoneHref } from '../lib/contact';
+import { phoneE164, phoneHref } from '../lib/contact';
 import Icon from '../components/Icon.astro';
 
-interface Props { title: string; description: string; /** Image Open Graph (chemin local). */ image?: string }
-const { title, description, image = '/images/exemples/carnet-bureau.jpg' } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  /** Image Open Graph (chemin local). */
+  image?: string;
+  /** Texte alternatif de l'image Open Graph. */
+  imageAlt?: string;
+  /** Libellé court dans le fil d'Ariane JSON-LD (par défaut : title). */
+  breadcrumb?: string;
+  /** Entités Schema.org supplémentaires ajoutées au @graph (sans @context). */
+  schema?: Record<string, unknown>[];
+  /** Empêche l'indexation (ex. page 404). */
+  noindex?: boolean;
+}
+
+const DEFAULT_OG_IMAGE = '/images/exemples/carnet-bureau.jpg';
+const {
+  title,
+  description,
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = `Aperçu d’un site internet pour artisan créé par ${site.name}`,
+  breadcrumb,
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
 const path = Astro.url.pathname;
 const fullTitle = path === '/' ? `${site.name} — ${site.tagline} en ${site.area}` : `${title} | ${site.name}`;
 const canonical = new URL(path, Astro.site);
 const ogImage = new URL(image, Astro.site);
+const isDefaultOg = image === DEFAULT_OG_IMAGE;
 
 const nav = [
   { href: '/exemples/', label: 'Exemples' },
@@ -20,20 +45,94 @@ const nav = [
 const isCurrent = (href: string) => path.startsWith(href);
 const social = site.social.filter((s) => s.url);
 
-// Données structurées : uniquement des valeurs de src/config.ts (les champs vides sont omis).
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: site.name,
-  description: 'Création de sites internet pour les artisans et les entreprises du bâtiment.',
-  url: site.domain,
-  telephone: site.phone,
-  email: site.email,
-  address: { '@type': 'PostalAddress', addressLocality: site.city, postalCode: site.postalCode, addressRegion: 'Île-de-France', addressCountry: 'FR' },
-  areaServed: [{ '@type': 'AdministrativeArea', name: 'Seine-et-Marne' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }],
-  makesOffer: { '@type': 'Offer', name: 'Site internet pour artisan', price: offer.price, priceCurrency: 'EUR' },
-  ...(social.length ? { sameAs: social.map((s) => s.url) } : {}),
-};
+// Données structurées Schema.org (@graph) : uniquement des valeurs de src/config.ts et src/data/contenu.ts.
+const graph: Record<string, unknown>[] = [];
+if (!noindex) {
+  graph.push(
+    {
+      '@type': 'WebSite',
+      '@id': `${site.domain}/#website`,
+      url: `${site.domain}/`,
+      name: site.name,
+      alternateName: `${site.name} — ${site.tagline}`,
+      description: `Création de sites internet pour les artisans et les entreprises du bâtiment en ${site.area}.`,
+      inLanguage: 'fr-FR',
+      publisher: { '@id': `${site.domain}/#business` },
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site.domain}/#business`,
+      name: site.name,
+      alternateName: `${site.name} — ${site.tagline}`,
+      description: `Création de sites internet pour les artisans et les entreprises du bâtiment en ${site.area}.`,
+      url: `${site.domain}/`,
+      image: new URL(DEFAULT_OG_IMAGE, Astro.site).href,
+      telephone: phoneE164(site.phone),
+      email: site.email,
+      priceRange: `À partir de ${offer.price} €`,
+      ...(site.fullName ? {
+        founder: {
+          '@type': 'Person',
+          '@id': `${site.domain}/#founder`,
+          name: site.fullName,
+          jobTitle: 'Développeur web indépendant',
+          url: `${site.domain}/a-propos/`,
+        },
+      } : {}),
+      address: {
+        '@type': 'PostalAddress',
+        ...(site.address ? { streetAddress: site.address } : {}),
+        postalCode: site.postalCode,
+        addressLocality: site.city,
+        addressRegion: 'Île-de-France',
+        addressCountry: 'FR',
+      },
+      areaServed: [
+        { '@type': 'City', name: site.city },
+        { '@type': 'AdministrativeArea', name: site.department },
+        { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+      ],
+      knowsAbout: [
+        'Création de sites internet pour artisans',
+        'Sites vitrines pour entreprises du bâtiment',
+        'Référencement local (SEO)',
+        'Conception mobile-first',
+        'Formulaires de demande de devis',
+      ],
+      makesOffer: {
+        '@type': 'Offer',
+        '@id': `${site.domain}/offre/#offer`,
+        name: 'Site internet pour artisan',
+        description: `Site internet complet de ${offer.pages} : design adapté au métier, mobile, réalisations, avis clients, zone d’intervention, formulaire de devis, bases du référencement local et mise en ligne.`,
+        url: `${site.domain}/offre/`,
+        price: offer.price,
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Création de site internet pour artisan',
+          serviceType: 'Création de site internet vitrine',
+        },
+      },
+      ...(social.length ? { sameAs: social.map((s) => s.url) } : {}),
+    },
+  );
+
+  if (path !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical.href}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site.domain}/` },
+        { '@type': 'ListItem', position: 2, name: breadcrumb ?? title, item: canonical.href },
+      ],
+    });
+  }
+
+  graph.push(...schema);
+}
+
+const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': graph } : null;
 ---
 <!doctype html>
 <html lang="fr">
@@ -42,7 +141,9 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex
+      ? <meta name="robots" content="noindex, nofollow" />
+      : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta name="theme-color" content="#18342d" />
@@ -55,11 +156,19 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {isDefaultOg && (
+      <>
+        <meta property="og:image:width" content="1440" />
+        <meta property="og:image:height" content="900" />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body class="pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2">Aller au contenu</a>

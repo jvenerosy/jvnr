@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContact, isFrenchPhone, phoneHref, isEmail } from '../src/lib/contact.ts';
+import { validateContact, isFrenchPhone, phoneE164, phoneHref, isEmail } from '../src/lib/contact.ts';
 import { formOptions } from '../src/data/contenu.ts';
 import { examples } from '../src/data/contenu.ts';
 
@@ -30,6 +30,7 @@ test('longueurs maximales', () => {
 test('téléphones et e-mails', () => {
   for (const ok of ['0612345678', '06.12.34.56.78', '+33 6 12 34 56 78', '0033612345678']) assert.ok(isFrenchPhone(ok), ok);
   for (const ko of ['12345', '+33 0 12 34 56 78', '06 12 34 56 7', 'abc']) assert.ok(!isFrenchPhone(ko), ko);
+  assert.equal(phoneE164('06 98 16 41 67'), '+33698164167');
   assert.equal(phoneHref('01 99 00 00 00'), 'tel:+33199000000');
   assert.ok(isEmail('a@b.fr') && !isEmail('a@b') && !isEmail('a b@c.fr'));
 });

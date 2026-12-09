@@ -1,6 +1,6 @@
 # jvnr — sites internet pour artisans (site de l’activité de Julien)
 
-Site statique Astro + Tailwind (8 pages + 404, sitemap, robots). Brief : `../_agents/main.md`.
+Site statique Astro + Tailwind (8 pages + 404, sitemap, robots, `llms.txt`) servi par un micro-serveur Node 24 sans dépendance (`server.mjs`). Brief : `../_agents/main.md`.
 Projet indépendant du template d’artisan situé à la racine du dépôt.
 
 ```sh
@@ -8,9 +8,11 @@ cd activite
 npm install && (cd .. && npm install)   # le template de la racine sert aux démos
 npm run demos                # construit les 4 sites témoins dans public/exemples/<slug>/
 npm run dev -- --port 4330   # http://localhost:4330 (démos comprises, une fois `npm run demos` lancé)
-npm test                     # formulaire, réécriture des chemins des démos
+npm test                     # formulaire, réécriture des démos, micro-serveur anti-bot/Telegram
 npm run build                # démos + site, statique dans dist/
 npm run test:links           # après le build : aucun lien interne cassé (site + démos)
+npm run test:seo             # après le build : JSON-LD, llms.txt, sitemap, robots
+node server.mjs              # serveur de production local sur http://0.0.0.0:3000
 ```
 
 ## Sites témoins
@@ -26,28 +28,40 @@ Le bandeau de démonstration affiche « ← Retour à jvnr » (`BACK_URL`). Apr�
 
 | Fichier | Contenu |
 |---|---|
-| `src/config.ts` | **configuration unique** : marque (`jvnr`, en minuscules) et accroche, prénom, coordonnées, domaine, SIREN/SIRET, hébergeur, photo, réseaux sociaux, prix de l’offre, mention TVA, conditions de paiement, délai, maintenance (prix, contenu, affichage), URL d’envoi du formulaire |
+| `src/config.ts` | **configuration unique** : marque (`jvnr`, en minuscules) et accroche, prénom, coordonnées, domaine, SIREN/SIRET, hébergeur, photo, réseaux sociaux, prix de l’offre, mention TVA, conditions de paiement, délai, maintenance (prix, contenu, affichage), URL d’envoi du formulaire (`formEndpoint = '/api/contact'`) |
+| `server.mjs` | micro-serveur Node 24 (zéro dépendance) : fichiers statiques de `dist/`, en-têtes de sécurité, `GET /api/contact-token` et `POST /api/contact` (anti-bot + notification Telegram) |
 | `src/demos.ts` | sites témoins : slug → thème du template |
 | `src/data/contenu.ts` | textes : exemples, contenu de l’offre, besoins, options, étapes, FAQ, choix du formulaire |
 | `src/styles/global.css` | palette (variables `:root`, contrastes AA en commentaire) et polices (OFL, `public/fonts/`) |
+| `public/llms.txt` | résumé structuré factuel pour moteurs IA (GEO) |
 | `public/images/exemples/` | captures des sites témoins (1440×900 et 390×844 @2x) |
 
 Une valeur vide dans `src/config.ts` masque l’élément ; dans les pages légales elle s’affiche comme « [… : à compléter] » surligné.
 
-## Formulaire
+## Formulaire et anti-bot (`server.mjs`)
 
-Validation dans `src/lib/contact.ts` (testée). Envoi : `sendRequest()` dans `src/pages/contact.astro`, qui poste le JSON vers `formEndpoint` (`src/config.ts`). Tant que `formEndpoint` est vide, l’envoi est **simulé** et l’écran de confirmation l’indique. Ajouter le domaine du service à `connect-src` dans `nginx.conf`, et revalider côté serveur.
+- Validation partagée dans `src/lib/contact.ts` (client et serveur).
+- `GET /api/contact-token` délivre un jeton signé HMAC-SHA256 à usage unique (`ts.nonce.sig`).
+- `POST /api/contact` applique : vérification stricte d’`Origin`, `Content-Type: application/json`, taille max 16 Ko, honeypot `website` (200 silencieux), jeton signé à usage unique (délai humain ≥ 3 s, TTL 2 h), rate-limiting en mémoire (3 / 15 min et 10 / 24 h par IP, 30 / h global), revalidation serveur complète, puis envoi vers l’API Telegram.
+- Si `formEndpoint` est vidé dans `src/config.ts`, le formulaire passe en mode simulé.
 
-## À remplacer avant publication
+## Reste à compléter (optionnel / après immatriculation)
 
-- `site.phone` (01 99 00 00 00, numéro fictif), `site.email` (contact@exemple.fr), `site.domain` (https://jvnr.fr : domaine du propriétaire, à confirmer avant publication)
-- `site.fullName`, `site.address`, `site.siren`, `site.siret`, `site.host` (hébergeur) : vides
-- `offer.priceNote` : mention TVA à confirmer ; `offer.paymentTerms`, `offer.typicalDelay` : vides
-- `maintenance.pricePerMonth` (null = « Sur devis ») et `maintenance.includes` : provisoires
+- `site.siren`, `site.siret` : à renseigner après immatriculation de la micro-entreprise
 - `site.photo` : vraie photo de Julien (sinon composition graphique)
 - `site.social` : liens vides = masqués
-- Politique de confidentialité : service d’envoi du formulaire, durée de conservation (3 ans proposée) à valider
+- `offer.paymentTerms`, `offer.typicalDelay`, `maintenance.pricePerMonth` : optionnels
 
 ## Déploiement (Coolify)
 
-Build pack **Dockerfile**, Base Directory `/` (racine du dépôt), Dockerfile Location `/activite/Dockerfile`, port **80**. Les tests (dont les liens internes du build complet) bloquent le déploiement s’ils échouent.
+- Build pack : **Dockerfile**
+- Base Directory : `/` (racine du dépôt)
+- Dockerfile Location : `/activite/Dockerfile`
+- Port exposé : **`3000`** (`PORT=3000`, utilisateur non-root `node`, healthcheck `http://127.0.0.1:3000/`)
+- Variables d’environnement à configurer dans Coolify :
+  - `TELEGRAM_BOT_TOKEN` (requis) : jeton du bot Telegram
+  - `TELEGRAM_CHAT_ID` (requis) : identifiant du chat destinataire
+  - `FORM_TOKEN_SECRET` (optionnel) : secret HMAC dédié pour signer les jetons du formulaire (sinon dérivé de `TELEGRAM_BOT_TOKEN`)
+  - `ALLOWED_ORIGIN` (optionnel) : origines supplémentaires autorisées en plus de `https://jvnr.fr` (séparées par des virgules)
+
+Les tests (`npm test`, `npm run test:links`, `npm run test:seo`) bloquent le déploiement s’ils échouent.

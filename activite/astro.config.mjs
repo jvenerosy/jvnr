@@ -22,6 +22,6 @@ export default defineConfig({
   site: site.domain,
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  // Scripts en fichiers séparés (pas inline) pour permettre une CSP stricte (voir nginx.conf).
+  // Scripts en fichiers séparés (pas inline) pour permettre une CSP stricte (voir server.mjs).
   vite: { plugins: [tailwindcss(), demoIndex], build: { assetsInlineLimit: 0 } },
 });

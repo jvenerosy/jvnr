@@ -7,9 +7,10 @@
     "build": "node scripts/build-demos.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test tests/contact.test.ts tests/rewrite.test.ts",
+    "test": "node --test tests/contact.test.ts tests/rewrite.test.ts tests/server.test.ts",
     "demos": "node scripts/build-demos.mjs",
-    "test:links": "node --test tests/links.test.ts"
+    "test:links": "node --test tests/links.test.ts",
+    "test:seo": "node --test tests/seo.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

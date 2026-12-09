@@ -5,9 +5,14 @@ export function isFrenchPhone(v: string): boolean {
   return /^(?:\+33|0033|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, ''));
 }
 
+/** Numéro au format international E.164 (+33612345678) à partir d'un numéro français. */
+export function phoneE164(v: string): string {
+  return `+33${v.replace(/[\s.\-()]/g, '').replace(/^(?:\+33|0033|0)/, '')}`;
+}
+
 /** Lien tel: international à partir d'un numéro français. */
 export function phoneHref(v: string): string {
-  return `tel:+33${v.replace(/[\s.\-()]/g, '').replace(/^(?:\+33|0033|0)/, '')}`;
+  return `tel:${phoneE164(v)}`;
 }
 
 export function isEmail(v: string): boolean {
