@@ -67,16 +67,6 @@ export const maintenance = {
   ],
 };
 
-/**
- * Les quatre sites témoins. PROVISOIRE : URL locales des serveurs de démonstration,
- * à remplacer par les adresses publiques.
- */
-export const demoUrls = {
-  renovation: 'http://localhost:4321/', // THEME=carnet
-  paysage: 'http://localhost:4322/', // THEME=paysage
-  electricite: 'http://localhost:4323/', // THEME=electricite
-  terrassement: 'http://localhost:4324/', // THEME=terrassement
-};
 
 /**
  * Formulaire de contact : URL d'un webhook ou d'un service d'envoi (Formspree, n8n, Make, API maison…).

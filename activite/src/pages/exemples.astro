@@ -20,7 +20,7 @@ import { site } from '../config';
       <section class:list={['border-b border-line', i % 2 === 0 && 'bg-surface']} aria-labelledby={`ex-${x.id}`}>
         <div class="wrap section grid gap-12 lg:grid-cols-12 lg:items-center">
           <div class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
-            <Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} eager={i === 0} />
+            <a href={x.url} tabindex="-1" aria-hidden="true" class="block transition-transform hover:-translate-y-1"><Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} eager={i === 0} /></a>
           </div>
           <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
             <h2 id={`ex-${x.id}`}>{x.trade}</h2>
@@ -40,7 +40,7 @@ import { site } from '../config';
                 <dd class="mt-1 text-muted">{x.quotePath}</dd>
               </div>
             </dl>
-            <a href={x.url} target="_blank" rel="noopener" class="btn btn-primary mt-9">Ouvrir l’exemple<span class="sr-only"> {x.trade} (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+            <a href={x.url} class="btn btn-primary mt-9">Ouvrir l’exemple<span class="sr-only"> : {x.trade}</span></a>
           </div>
         </div>
       </section>

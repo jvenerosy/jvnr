@@ -3,3 +3,7 @@ dist
 .astro
 .git
 _agents
+**/node_modules
+**/dist
+**/.astro
+activite/public/exemples

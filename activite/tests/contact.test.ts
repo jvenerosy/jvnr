@@ -36,5 +36,5 @@ test('téléphones et e-mails', () => {
 
 test('quatre sites témoins, chacun avec URL et captures', () => {
   assert.equal(examples.length, 4);
-  for (const x of examples) assert.ok(/^https?:\/\//.test(x.url) && x.desktop && x.mobile, x.id);
+  for (const x of examples) assert.ok(x.url === `/exemples/${x.id}/` && x.desktop && x.mobile, x.id);
 });

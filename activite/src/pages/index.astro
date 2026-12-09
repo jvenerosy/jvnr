@@ -23,7 +23,7 @@ const [hero] = examples;
       <p class="mt-8 text-muted">{site.firstName}, développeur web à {site.city} ({site.postalCode.slice(0, 2)}). Un seul interlocuteur, du premier appel à la mise en ligne.</p>
     </div>
     <div class="lg:col-span-6">
-      <Devices desktop={hero.desktop} mobile={hero.mobile} name={hero.demoName} eager />
+      <a href={hero.url} tabindex="-1" aria-hidden="true" class="block"><Devices desktop={hero.desktop} mobile={hero.mobile} name={hero.demoName} eager /></a>
       <p class="mt-4 text-sm text-muted">Site témoin « {hero.demoName} », entreprise fictive de rénovation.</p>
     </div>
   </section>
@@ -79,10 +79,10 @@ const [hero] = examples;
       <ul class="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
         {examples.map((x) => (
           <li>
-            <Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} />
+            <a href={x.url} tabindex="-1" aria-hidden="true" class="block transition-transform hover:-translate-y-1"><Devices desktop={x.desktop} mobile={x.mobile} name={x.demoName} /></a>
             <h3 class="mt-8 text-2xl">{x.trade}</h3>
             <p class="mt-2 text-muted">{x.goal}</p>
-            <a href={x.url} class="link mt-4 inline-flex min-h-12 items-center" target="_blank" rel="noopener">Voir l’exemple<span class="sr-only"> {x.trade} (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+            <a href={x.url} class="link mt-4 inline-flex min-h-12 items-center">Voir l’exemple<span class="sr-only"> : {x.trade}</span></a>
           </li>
         ))}
       </ul>

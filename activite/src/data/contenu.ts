@@ -1,12 +1,13 @@
 // Textes du site : exemples, offre, méthode, FAQ, choix du formulaire.
 // Les coordonnées, prix et URL sont dans src/config.ts.
-import { demoUrls, offer } from '../config.ts';
+import { offer } from '../config.ts';
+import { demos, demoPath } from '../demos.ts';
 
 /** 1490 → « 1 490 € » (espace insécable fine, comme en typographie française). */
 export const euros = (n: number) => `${n.toLocaleString('fr-FR')}\u00a0€`;
 
 export type Example = {
-  id: keyof typeof demoUrls;
+  id: keyof typeof demos;
   trade: string;
   /** Nom de l'entreprise fictive du site témoin. */
   demoName: string;
@@ -28,7 +29,7 @@ export const examples: Example[] = [
     audience: 'Propriétaires qui refont une cuisine, une salle de bain ou un appartement entier, et comparent plusieurs entreprises.',
     highlights: ['Réalisations par type de pièce', 'Services avec prix « à partir de »', 'Étapes du chantier expliquées', 'Communes desservies'],
     quotePath: 'Le visiteur choisit le type de travaux, indique la commune du chantier, son délai et une tranche de budget, avec « Je ne sais pas encore » toujours possible.',
-    url: demoUrls.renovation,
+    url: demoPath('renovation'),
     desktop: '/images/exemples/carnet-bureau.jpg',
     mobile: '/images/exemples/carnet-mobile.jpg',
   },
@@ -40,7 +41,7 @@ export const examples: Example[] = [
     audience: 'Particuliers qui construisent ou agrandissent, et constructeurs qui cherchent un sous-traitant fiable.',
     highlights: ['Quatre métiers présentés comme des couches de chantier', 'Chantiers en lignes avec commune', 'Déroulé vertical du chantier', 'Secteurs en colonnes'],
     quotePath: 'La demande porte sur la commune du terrain et invite à préciser la nature du projet (extension, maison, mur, allée…), la surface et l’accès au terrain.',
-    url: demoUrls.terrassement,
+    url: demoPath('terrassement'),
     desktop: '/images/exemples/terrassement-bureau.jpg',
     mobile: '/images/exemples/terrassement-mobile.jpg',
   },
@@ -52,7 +53,7 @@ export const examples: Example[] = [
     audience: 'Particuliers en rénovation ou en mise en sécurité, et petits commerces.',
     highlights: ['Prestations en tableau lisible', 'Fiches d’intervention', 'Étapes en liste de contrôle', 'Zone d’intervention en tableau'],
     quotePath: 'Le visiteur indique le type d’intervention et peut signaler une panne urgente ; on lui demande logement ou commerce, année de construction et symptômes.',
-    url: demoUrls.electricite,
+    url: demoPath('electricite'),
     desktop: '/images/exemples/electricite-bureau.jpg',
     mobile: '/images/exemples/electricite-mobile.jpg',
   },
@@ -64,7 +65,7 @@ export const examples: Example[] = [
     audience: 'Propriétaires de maisons avec jardin, en création ou en entretien régulier.',
     highlights: ['Grandes photos de jardins', 'Services en bandes photographiques', 'Réalisations en bandeau défilant', 'Saisons et entretien'],
     quotePath: 'Le délai se choisit à la saison ; la demande invite à décrire le jardin : surface approximative, état actuel, ce qu’il faut planter, tailler ou poser.',
-    url: demoUrls.paysage,
+    url: demoPath('paysage'),
     desktop: '/images/exemples/paysage-bureau.jpg',
     mobile: '/images/exemples/paysage-mobile.jpg',
   },
