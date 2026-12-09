@@ -80,12 +80,19 @@ test('SEO de base + Open Graph + Twitter + h1 unique + JSON-LD valide sur chaque
     assert.equal(addr?.addressLocality, site.city);
     assert.equal(addr?.addressRegion, 'Île-de-France');
     assert.equal(addr?.addressCountry, 'FR');
-    assert.ok(Array.isArray(biz.areaServed) && biz.areaServed.length >= 3);
+    assert.deepEqual(biz.areaServed, { '@type': 'Country', name: 'France' });
     const makesOffer = biz.makesOffer as Record<string, unknown> | undefined;
     assert.equal(makesOffer?.price, offer.price);
     assert.equal(makesOffer?.priceCurrency, 'EUR');
     assert.ok(Array.isArray(biz.knowsAbout) && biz.knowsAbout.length >= 3);
     assert.ok(typeof biz.priceRange === 'string' && biz.priceRange.length > 0);
+
+    assert.doesNotMatch(title, /\(77\)|Seine-et-Marne|Île-de-France|ÎDF/i, `title ne doit pas limiter au 77/ÎDF : ${page.file}`);
+    assert.doesNotMatch(desc, /\(77\)|en priorité|Île-de-France|ÎDF/i, `description ne doit pas limiter au 77/ÎDF : ${page.file}`);
+    assert.doesNotMatch(html, /en priorité en Seine-et-Marne|en Seine-et-Marne et en Île-de-France/i, `limitation géographique indue : ${page.file}`);
+    if (page.file === 'index.html') {
+      assert.match(title, /partout en France/i, 'title accueil doit mentionner partout en France');
+    }
 
     if (page.file !== 'index.html') {
       const bc = entities.find((e) => e['@type'] === 'BreadcrumbList') as Record<string, unknown> | undefined;
@@ -103,10 +110,12 @@ test('FAQPage sur accueil alignée sur contenu.ts et Service + Offer sur /offre/
 
   const offreEntities = extractJsonLd(read('offre/index.html'));
   const service = offreEntities.find((e) => e['@type'] === 'Service') as {
+    areaServed?: Record<string, unknown>;
     offers?: { price?: number; priceCurrency?: string };
     hasOfferCatalog?: { itemListElement?: Array<{ price?: number; priceCurrency?: string }> };
   } | undefined;
   assert.ok(service && service.offers);
+  assert.deepEqual(service.areaServed, { '@type': 'Country', name: 'France' });
   assert.equal(service.offers.price, offer.price);
   assert.equal(service.offers.priceCurrency, 'EUR');
   const catalogPrices = (service.hasOfferCatalog?.itemListElement ?? []).map((o) => o.price).filter((p) => p !== undefined);
@@ -148,9 +157,10 @@ test('robots.txt, sitemap.xml et noindex des démos cohérents', () => {
 test('GEO : llms.txt présent et faits clés en clair dans le HTML statique', () => {
   assert.ok(existsSync(join(dist, 'llms.txt')));
   const llms = read('llms.txt');
-  for (const fact of ['jvnr', site.fullName, site.city, '1 490 €', '745 €', '59 €/mois', '149 €/an', '2 à 3 semaines', site.phone, site.email, 'https://jvnr.fr/offre/']) {
+  for (const fact of ['jvnr', site.fullName, site.city, 'partout en France', '1 490 €', '745 €', '59 €/mois', '149 €/an', '2 à 3 semaines', site.phone, site.email, 'https://jvnr.fr/offre/']) {
     assert.ok(llms.includes(fact), `llms.txt doit mentionner ${fact}`);
   }
+  assert.doesNotMatch(llms, /en priorité/i, 'llms.txt ne doit plus restreindre en priorité au 77/ÎDF');
   const home = read('index.html');
   for (const fact of ['1\u202f490', site.city, site.phone, site.email]) {
     assert.ok(home.includes(fact) || home.includes(fact.replace('\u202f', ' ')), `accueil doit afficher ${fact}`);

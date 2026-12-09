@@ -21,9 +21,9 @@ const texts = [
 const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: 'nom@entreprise.fr', trade: 'Ex. : plombier, paysagiste' };
 ---
 <Base
-  title={`Contact et devis site internet artisan (${site.postalCode.slice(0, 2)})`}
+  title="Contact et devis site internet artisan"
   breadcrumb="Contact"
-  description={`Parlez de votre projet de site internet avec ${site.firstName}, développeur web à ${site.city} (${site.department}). Formulaire court, réponse personnelle.`}
+  description={`Parlez de votre projet de site internet avec ${site.firstName}, développeur web pour artisans ${site.area}. Formulaire court et réponse personnelle.`}
 >
   <PageHeader title="Discutons de votre projet" intro="Quelques questions pour comprendre votre activité et votre besoin. Je vous recontacte personnellement pour en parler, sans engagement." />
 
@@ -120,7 +120,7 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
           <h2 id="direct" class="font-sans text-xl font-semibold">Vous préférez appeler ?</h2>
           <a href={phoneHref(site.phone)} class="mt-4 flex items-center gap-3 font-display text-3xl font-bold tabular-nums hover:underline"><Icon name="phone" size={26} class="text-accent" />{site.phone}</a>
           <a href={`mailto:${site.email}`} class="link mt-3 inline-flex items-center gap-2"><Icon name="mail" size={18} />{site.email}</a>
-          <p class="mt-6 flex gap-2 text-muted"><Icon name="map-pin" size={18} class="mt-1 text-accent" /><span>Basé à {site.city}, en {site.department}. J’interviens en priorité en {site.area}.</span></p>
+          <p class="mt-6 flex gap-2 text-muted"><Icon name="map-pin" size={18} class="mt-1 text-accent" /><span>Basé à {site.city}, en {site.department}. Je travaille à distance avec des artisans {site.area}.</span></p>
         </div>
       </aside>
     </div>

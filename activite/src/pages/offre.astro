@@ -13,10 +13,7 @@ const serviceSchema = {
   serviceType: 'Création de site internet vitrine',
   description: `Site internet complet de ${offer.pages} pour artisans et entreprises du bâtiment : ${offerItems.map((i) => i.title.toLowerCase()).join(', ')}.`,
   provider: { '@id': `${site.domain}/#business` },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: site.department },
-    { '@type': 'AdministrativeArea', name: 'Île-de-France' },
-  ],
+  areaServed: { '@type': 'Country', name: 'France' },
   offers: {
     '@type': 'Offer',
     '@id': `${site.domain}/offre/#offer`,

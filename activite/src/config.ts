@@ -17,7 +17,7 @@ export const site = {
   city: 'Châtres',
   postalCode: '77610',
   department: 'Seine-et-Marne',
-  area: 'Seine-et-Marne et Île-de-France',
+  area: 'partout en France',
 
   /** Adresse postale de l'éditeur affichée dans les mentions légales. */
   address: '9 rue des Vergers',

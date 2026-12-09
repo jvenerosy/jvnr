@@ -121,7 +121,7 @@ export const homeSteps = [
 
 /** Page Méthode : six étapes. */
 export const methodSteps = [
-  { title: 'Échange de découverte', text: 'Un appel ou un rendez-vous pour comprendre votre activité, vos clients, votre zone et ce qui vous amène du travail aujourd’hui. Je vous dis franchement si un site peut vous aider.' },
+  { title: 'Échange de découverte', text: 'Un premier échange par téléphone, visio ou e-mail pour comprendre votre activité, vos clients, votre zone et ce qui vous amène du travail aujourd’hui. Je vous dis franchement si un site peut vous aider.' },
   { title: 'Choix de la structure et des contenus', text: 'On décide ensemble des pages, des services à mettre en avant et des chantiers à montrer. Je vous donne une liste claire de ce qu’il me faut.' },
   { title: 'Création du site', text: 'Je réalise le design et le site complet. Vous voyez une version en ligne privée, sur ordinateur comme sur téléphone.' },
   { title: 'Relecture et ajustements', text: 'Vous relisez, vous corrigez, vous posez vos questions. On ajuste jusqu’à ce que le site vous ressemble.' },
@@ -143,7 +143,7 @@ export const faq = [
     q: 'Quel est le délai habituel et comment se fait le paiement ?',
     a: `Le délai habituel est de ${offer.typicalDelay}. Le règlement se fait en deux fois : 50 % à la commande et 50 % à la mise en ligne (soit ${euros(offer.price / 2)} à la commande et ${euros(offer.price / 2)} à la mise en ligne pour l’offre principale), par virement bancaire ou PayPal.`,
   },
-  { q: 'Vous travaillez seulement en Seine-et-Marne ?', a: 'Je suis basé à Châtres et je travaille en priorité en Seine-et-Marne et en Île-de-France, ce qui permet de se voir facilement. Les échanges peuvent aussi se faire par téléphone ou en visio.' },
+  { q: 'Vous travaillez seulement en Seine-et-Marne ?', a: 'Non. Je suis basé à Châtres, en Seine-et-Marne, mais j’accompagne des artisans et des entreprises du bâtiment partout en France, à distance. Les échanges se font par e-mail, téléphone ou visio, et vous m’envoyez simplement vos photos et vos textes à distance.' },
 ];
 
 /** Choix du formulaire de contact. */

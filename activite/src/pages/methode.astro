@@ -15,9 +15,14 @@ const principles = [
 <Base
   title="Méthode de création d’un site internet d’artisan"
   breadcrumb="Méthode"
-  description={`Création de votre site internet d’artisan en 6 étapes claires : un interlocuteur unique à ${site.city} (${site.postalCode.slice(0, 2)}), sans jargon, du premier appel à la mise en ligne.`}
+  description={`Votre site d’artisan en 6 étapes, entièrement à distance ${site.area} : un interlocuteur unique, sans jargon, du premier échange à la mise en ligne.`}
 >
-  <PageHeader title="Six étapes, un seul interlocuteur" intro={`Créer un site ne doit pas vous prendre la tête ni vos soirées. Voici comment je travaille, du premier appel à la prise en main.${offer.typicalDelay ? ` Délai habituel : ${offer.typicalDelay}.` : ' Le délai dépend surtout du temps nécessaire pour réunir photos et contenus ; il est fixé ensemble au départ.'}`} />
+  <PageHeader
+    title="Six étapes, un seul interlocuteur"
+    intro={`Créer un site ne doit pas vous prendre la tête ni vos soirées. Voici comment je travaille, du premier appel à la prise en main.${offer.typicalDelay ? ` Délai habituel : ${offer.typicalDelay}.` : ' Le délai dépend surtout du temps nécessaire pour réunir photos et contenus ; il est fixé ensemble au départ.'}`}
+  >
+    <p class="mt-4 text-muted">Tout le projet peut se dérouler entièrement à distance, {site.area} : échange initial, envoi des photos et textes, maquette, retours et mise en ligne.</p>
+  </PageHeader>
 
   <section class="wrap pb-16 sm:pb-24" aria-label="Les étapes">
     <ol class="border-t-2 border-ink">

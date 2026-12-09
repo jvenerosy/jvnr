@@ -5,9 +5,9 @@ import FinalCta from '../components/FinalCta.astro';
 import { site } from '../config';
 ---
 <Base
-  title={`${site.fullName || site.firstName}, développeur web pour artisans (${site.postalCode.slice(0, 2)})`}
+  title={`${site.fullName || site.firstName}, développeur web pour artisans`}
   breadcrumb="À propos"
-  description={`${site.fullName || site.firstName}, développeur web indépendant à ${site.city} (${site.postalCode.slice(0, 2)}) : création de sites internet pour artisans et entreprises du bâtiment en ${site.department} et ÎDF.`}
+  description={`${site.fullName || site.firstName}, développeur web indépendant basé à ${site.city} (${site.department}) : création de sites internet à distance pour artisans ${site.area}.`}
 >
   <PageHeader title={`Je m’appelle ${site.firstName}, je crée des sites pour les artisans`} />
 
@@ -16,7 +16,7 @@ import { site } from '../config';
       <p class="lead">Je suis développeur web indépendant, basé à {site.city}, en {site.department}. J’aide les artisans et les entreprises du bâtiment à mieux présenter leur travail en ligne.</p>
       <p>Beaucoup d’entreprises du bâtiment travaillent bien et vivent du bouche-à-oreille. Mais la personne à qui l’on vous recommande va presque toujours vérifier sur internet avant d’appeler. Si elle n’y trouve rien, ou un site qui ne vous ressemble plus, elle hésite.</p>
       <p>Mon travail consiste à construire un site simple et solide : vos chantiers, vos services, votre zone, vos avis, et un moyen évident de vous joindre. Pas d’effets inutiles, pas de jargon.</p>
-      <p>Je travaille en priorité en {site.area}. On peut se rencontrer, ou échanger par téléphone et en visio si c’est plus pratique pour vous.</p>
+      <p>Basé à {site.city}, je travaille à distance avec des artisans et des entreprises du bâtiment {site.area}. Tous les échanges se font simplement par e-mail, téléphone ou visio, sans déplacement nécessaire.</p>
       <h2 class="pt-6 text-3xl">Ce que vous pouvez attendre</h2>
       <ul class="list-disc space-y-2 pl-6 text-muted">
         <li>Un seul interlocuteur, joignable directement.</li>

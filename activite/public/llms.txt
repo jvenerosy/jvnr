@@ -1,13 +1,13 @@
 # jvnr
 
-> Création de sites internet vitrines pour artisans et entreprises du bâtiment, par Julien Venerosy, développeur web indépendant basé à Châtres (77610, Seine-et-Marne).
+> Création de sites internet vitrines pour artisans et entreprises du bâtiment partout en France (travail à distance), par Julien Venerosy, développeur web indépendant basé à Châtres (77610, Seine-et-Marne).
 
 ## Activité et zone d’intervention
 
 - Marque : jvnr
 - Interlocuteur unique : Julien Venerosy (développeur web indépendant)
 - Localisation : 9 rue des Vergers, 77610 Châtres, Seine-et-Marne, France
-- Zone d’intervention : Seine-et-Marne (77) et Île-de-France en priorité (échanges possibles par téléphone ou visio)
+- Zone d’intervention : partout en France, à distance (échanges par e-mail, téléphone ou visio, sans déplacement nécessaire)
 - Public visé : artisans et entreprises du bâtiment (rénovation, maçonnerie, terrassement, électricité, paysagisme, plomberie, menuiserie, couverture, etc.)
 
 ## Offre principale
@@ -31,7 +31,7 @@
 
 ## Méthode (6 étapes)
 
-1. Échange de découverte (activité, clients, zone, objectifs)
+1. Échange de découverte à distance par téléphone, visio ou e-mail (activité, clients, zone, objectifs)
 2. Choix de la structure et des contenus (photos de chantiers, services, avis)
 3. Création du site (aperçu en ligne privé ordinateur et mobile)
 4. Relecture et ajustements
