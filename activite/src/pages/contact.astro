@@ -13,8 +13,8 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
 const texts = [
   ['name', 'Nom et prénom', 'text', 'name', 80, true, ''],
   ['company', 'Entreprise', 'text', 'organization', 120, false, 'facultatif'],
-  ['phone', 'Téléphone', 'tel', 'tel', 20, false, 'ou e-mail'],
-  ['email', 'Adresse e-mail', 'email', 'email', 254, false, 'ou téléphone'],
+  ['phone', 'Téléphone', 'tel', 'tel', 20, false, ''],
+  ['email', 'Adresse e-mail', 'email', 'email', 254, false, ''],
   ['city', 'Commune de l’entreprise', 'text', 'address-level2', 80, true, ''],
   ['trade', 'Métier ou activité', 'text', 'off', 80, true, ''],
 ] as const;
@@ -36,17 +36,22 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
         </div>
 
         <form id="contact-form" class="space-y-8" novalidate data-endpoint={formEndpoint}>
-          <p class="text-sm text-muted">Les champs marqués <span class="font-semibold text-accent" aria-hidden="true">*</span> sont obligatoires (indiquez au moins un téléphone ou une adresse e-mail).</p>
+          <p class="text-sm text-muted">Les champs marqués <span class="font-semibold text-accent" aria-hidden="true">*</span> sont obligatoires.</p>
           <div class="grid gap-8 sm:grid-cols-2">
             {texts.map(([id, l, type, ac, max, req, note]) => (
-              <div>
-                <label for={id} class={label}>
-                  {l}{req && <span class="ml-1 text-accent" aria-hidden="true">*</span>}
-                  {note && <span class="ml-1.5 text-sm font-normal text-muted">({note})</span>}
-                </label>
-                <input id={id} name={id} type={type} autocomplete={ac} maxlength={max} placeholder={placeholders[id]} inputmode={type === 'tel' ? 'tel' : type === 'email' ? 'email' : undefined} required={req || undefined} aria-describedby={`${id}-error`} class={field} />
-                <p id={`${id}-error`} class={err} aria-live="polite"></p>
-              </div>
+              <>
+                {id === 'phone' && (
+                  <p id="contact-way-hint" class="-mb-5 text-sm text-muted sm:col-span-2">Pour vous répondre — téléphone ou e-mail, au moins un des deux<span class="ml-1 font-semibold text-accent" aria-hidden="true">*</span></p>
+                )}
+                <div>
+                  <label for={id} class={label}>
+                    {l}{req && <span class="ml-1 text-accent" aria-hidden="true">*</span>}
+                    {note && <span class="ml-1.5 text-sm font-normal text-muted">({note})</span>}
+                  </label>
+                  <input id={id} name={id} type={type} autocomplete={ac} maxlength={max} placeholder={placeholders[id]} inputmode={type === 'tel' ? 'tel' : type === 'email' ? 'email' : undefined} required={req || undefined} aria-describedby={id === 'phone' || id === 'email' ? `contact-way-hint ${id}-error` : `${id}-error`} class={field} />
+                  <p id={`${id}-error`} class={err} aria-live="polite"></p>
+                </div>
+              </>
             ))}
           </div>
 
