@@ -59,13 +59,13 @@ const isCurrent = (href: string) => current.startsWith(href);
     )}
 
     <header class="sticky top-0 z-40 border-b border-line bg-ground/95 backdrop-blur">
-      <div class="wrap flex h-16 items-center justify-between gap-6 lg:h-20">
-        <a href="/" class:list={['font-serif font-semibold leading-none', company.name.length > 24 ? 'max-w-[17rem] text-xl leading-tight' : 'text-2xl whitespace-nowrap']} aria-label={`${company.name}, accueil`}>
+      <div class="wrap flex h-16 items-center justify-between gap-4 lg:h-20 xl:gap-6">
+        <a href="/" class:list={['shrink-0 font-serif font-semibold leading-none', company.name.length > 24 ? 'max-w-[15rem] text-lg leading-tight xl:max-w-[17rem] xl:text-xl' : 'text-xl whitespace-nowrap xl:text-2xl']} aria-label={`${company.name}, accueil`}>
           {company.logo ? <img src={company.logo} alt="" class="h-10 w-auto" /> : company.name}
         </a>
 
         <nav aria-label="Navigation principale" class="hidden lg:block">
-          <ul class="flex items-center gap-6 whitespace-nowrap font-medium">
+          <ul class="flex items-center gap-5 whitespace-nowrap font-medium xl:gap-6">
             {nav.map((l) => (
               <li><a href={l.href} class:list={['link-draw py-2', isCurrent(l.href) && 'text-accent-ink']} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
             ))}
@@ -73,7 +73,7 @@ const isCurrent = (href: string) => current.startsWith(href);
         </nav>
 
         <div class="hidden items-center gap-5 lg:flex">
-          <a href={company.phoneHref} class="num inline-flex items-center gap-2 font-semibold whitespace-nowrap"><Icon name="phone" size={18} /><span class="link-draw">{company.phone}</span></a>
+          <a href={company.phoneHref} class="num hidden items-center gap-2 font-semibold whitespace-nowrap xl:inline-flex"><Icon name="phone" size={18} /><span class="link-draw">{company.phone}</span></a>
           <a href="/devis/" class="btn btn-primary whitespace-nowrap">{l.nav.quote}</a>
         </div>
 
