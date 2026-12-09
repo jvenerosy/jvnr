@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { request as httpRequest } from 'node:http';
-import { createApp } from '../server.mjs';
+import { createApp, escapeHtml, formatTelegramMessage } from '../server.mjs';
 
 const VALID_PAYLOAD = {
   name: 'Paul Martin',
@@ -115,14 +115,68 @@ describe('server.mjs — API contact + anti-bot + Telegram', () => {
       assert.equal(srv.tgCalls[0].url, 'https://api.telegram.org/bot123456:TEST_BOT_TOKEN_SECRET/sendMessage');
       const tgBody = JSON.parse(String(srv.tgCalls[0].init.body));
       assert.equal(tgBody.chat_id, '987654321');
-      assert.match(tgBody.text, /Paul Martin/);
-      assert.match(tgBody.text, /Martin Menuiserie/);
-      assert.match(tgBody.text, /Mon site est à refaire/);
-      assert.match(tgBody.text, /Dans 1 à 3 mois/);
-      assert.match(tgBody.text, /L’offre à/);
+      assert.equal(tgBody.parse_mode, 'HTML');
+      assert.deepEqual(tgBody.link_preview_options, { is_disabled: true });
+      assert.equal('disable_web_page_preview' in tgBody, false);
+      assert.match(tgBody.text, /^📩 <b>Nouvelle demande — jvnr\.fr<\/b>/);
+      assert.match(tgBody.text, /👤 <b>Contact<\/b>/);
+      assert.match(tgBody.text, /• <b>Nom :<\/b> Paul Martin/);
+      assert.match(tgBody.text, /• <b>Entreprise :<\/b> Martin Menuiserie/);
+      assert.match(tgBody.text, /📋 <b>Projet<\/b>/);
+      assert.match(tgBody.text, /• <b>Situation :<\/b> Mon site est à refaire/);
+      assert.match(tgBody.text, /• <b>Délai :<\/b> Dans 1 à 3 mois/);
+      assert.match(tgBody.text, /• <b>Budget :<\/b> L’offre à/);
+      assert.match(tgBody.text, /💬 <b>Message<\/b>\n<blockquote>Mon site date de 2012/);
+      assert.ok(tgBody.text.endsWith('</blockquote>'));
     } finally {
       await srv.close();
     }
+  });
+
+  test('échappe strictement &, <, > dans les champs utilisateur et respecte la limite Telegram (4096)', async () => {
+    assert.equal(escapeHtml('A & B <script>alert("x")</script>'), 'A &amp; B &lt;script&gt;alert("x")&lt;/script&gt;');
+
+    const srv = await startTestServer();
+    try {
+      const { token } = (await (await fetch(`${srv.baseUrl}/api/contact-token`)).json()) as { token: string };
+      srv.advance(4_000);
+      const res = await fetch(`${srv.baseUrl}/api/contact`, {
+        method: 'POST',
+        headers: { Origin: 'https://jvnr.fr', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...VALID_PAYLOAD,
+          name: 'Jean <Dupont> & Fils',
+          company: 'A&B <Rénovation>',
+          description: 'Besoin d’un site <pro> & rapide : <b>injection</b> interdit > tout.',
+          token,
+        }),
+      });
+      assert.equal(res.status, 200);
+      assert.equal(srv.tgCalls.length, 1);
+      const tgBody = JSON.parse(String(srv.tgCalls[0].init.body));
+      assert.equal(tgBody.parse_mode, 'HTML');
+      assert.deepEqual(tgBody.link_preview_options, { is_disabled: true });
+      assert.match(tgBody.text, /• <b>Nom :<\/b> Jean &lt;Dupont&gt; &amp; Fils/);
+      assert.match(tgBody.text, /• <b>Entreprise :<\/b> A&amp;B &lt;Rénovation&gt;/);
+      assert.match(
+        tgBody.text,
+        /<blockquote>Besoin d’un site &lt;pro&gt; &amp; rapide : &lt;b&gt;injection&lt;\/b&gt; interdit &gt; tout\.<\/blockquote>/,
+      );
+      assert.doesNotMatch(tgBody.text, /<Dupont>|<Rénovation>|<pro>|<b>injection<\/b>/);
+    } finally {
+      await srv.close();
+    }
+
+    // Repli sur valeur brute (échappée) + troncature propre <= 4096 sans casser </blockquote> ni &amp;
+    const huge = formatTelegramMessage({
+      ...VALID_PAYLOAD,
+      situation: '<custom & situation>',
+      description: 'A & <B> '.repeat(1000),
+    });
+    assert.ok(huge.length <= 4096, `length=${huge.length}`);
+    assert.match(huge, /• <b>Situation :<\/b> &lt;custom &amp; situation&gt;/);
+    assert.ok(huge.endsWith('…</blockquote>'));
+    assert.doesNotMatch(huge, /&[a-z]*…<\/blockquote>/);
   });
 
   test('honeypot rempli : renvoie 200 silencieusement sans appeler Telegram', async () => {

@@ -25,6 +25,8 @@ const MAX_GLOBAL_1H = 30;
 const MAX_TRACKED_IPS = 5_000;
 const MAX_USED_TOKENS = 10_000;
 const TELEGRAM_TIMEOUT_MS = 8_000;
+const TELEGRAM_MAX_LENGTH = 4_096;
+const TELEGRAM_MAX_FIELD_LENGTH = 350;
 
 const CONTACT_FIELDS = [
   'name', 'company', 'phone', 'email', 'city', 'trade',
@@ -94,23 +96,54 @@ function cleanLine(v) {
   return String(v ?? '').replace(/\r\n?/g, '\n').trim();
 }
 
+export function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'));
+}
+
+function truncateForHtml(raw, maxLen) {
+  const escaped = escapeHtml(raw);
+  if (escaped.length <= maxLen) return escaped;
+  if (maxLen <= 0) return '';
+  if (maxLen === 1) return '…';
+  const limit = maxLen - 1;
+  let out = '';
+  for (const ch of raw) {
+    const piece = escapeHtml(ch);
+    if (out.length + piece.length > limit) break;
+    out += piece;
+  }
+  return `${out.trimEnd()}…`;
+}
+
 export function formatTelegramMessage(fields) {
-  return [
-    `Nouvelle demande de devis — ${site.name} (${site.domain})`,
+  const siteHost = new URL(site.domain).host;
+  const field = (v) => truncateForHtml(cleanLine(v), TELEGRAM_MAX_FIELD_LENGTH);
+  const option = (list, v) => field(labelFor(list, cleanLine(v)));
+
+  const prefix = [
+    `📩 <b>Nouvelle demande — ${escapeHtml(siteHost)}</b>`,
     '',
-    `Nom : ${cleanLine(fields.name)}`,
-    `Entreprise : ${cleanLine(fields.company)}`,
-    `Téléphone : ${cleanLine(fields.phone)}`,
-    `E-mail : ${cleanLine(fields.email)}`,
-    `Commune : ${cleanLine(fields.city)}`,
-    `Métier : ${cleanLine(fields.trade)}`,
-    `Situation : ${labelFor(formOptions.situations, cleanLine(fields.situation))}`,
-    `Délai : ${labelFor(formOptions.delays, cleanLine(fields.delay))}`,
-    `Budget : ${labelFor(formOptions.budgets, cleanLine(fields.budget))}`,
+    '👤 <b>Contact</b>',
+    `• <b>Nom :</b> ${field(fields.name)}`,
+    `• <b>Entreprise :</b> ${field(fields.company)}`,
+    `• <b>Métier :</b> ${field(fields.trade)}`,
+    `• <b>Commune :</b> ${field(fields.city)}`,
+    `• <b>Tél. :</b> ${field(fields.phone)}`,
+    `• <b>E-mail :</b> ${field(fields.email)}`,
     '',
-    'Projet :',
-    cleanLine(fields.description),
+    '📋 <b>Projet</b>',
+    `• <b>Situation :</b> ${option(formOptions.situations, fields.situation)}`,
+    `• <b>Délai :</b> ${option(formOptions.delays, fields.delay)}`,
+    `• <b>Budget :</b> ${option(formOptions.budgets, fields.budget)}`,
+    '',
+    '💬 <b>Message</b>',
+    '<blockquote>',
   ].join('\n');
+
+  const suffix = '</blockquote>';
+  const descBudget = Math.max(0, TELEGRAM_MAX_LENGTH - prefix.length - suffix.length);
+  const description = truncateForHtml(cleanLine(fields.description), descBudget);
+  return `${prefix}${description}${suffix}`;
 }
 
 function sendJson(res, status, payload, extraHeaders = {}) {
@@ -346,7 +379,12 @@ export function createApp(options = {}) {
       const tgRes = await fetchImpl(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: 'HTML',
+          link_preview_options: { is_disabled: true },
+        }),
         signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
       });
       if (!tgRes.ok) {
