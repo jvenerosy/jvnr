@@ -1,0 +1,76 @@
+[
+  {
+    "id": "creation",
+    "title": "Création de jardins",
+    "short": "Nous dessinons le jardin avec vous, préparons le sol, puis plantons haies, massifs, arbres et potager.",
+    "description": "Après une visite, nous proposons un plan simple : où planter, quoi semer, où passer. Nous préparons ensuite le sol, apportons la terre végétale si besoin, plantons à la bonne saison et paillons les massifs pour limiter l’arrosage et le désherbage.",
+    "items": [
+      "Relevé du terrain et plan de plantation",
+      "Préparation du sol et apport de terre végétale",
+      "Plantation de haies, massifs et arbres",
+      "Potager en carrés surélevés",
+      "Semis ou placage de gazon",
+      "Paillage des massifs"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=2000&q=65",
+      "alt": "Carrés potagers en bois plantés de salades et de ciboulette"
+    },
+    "priceFrom": 3500
+  },
+  {
+    "id": "entretien",
+    "title": "Entretien au fil des saisons",
+    "short": "Tonte, désherbage, ramassage des feuilles et reprise de pelouse, en passage ponctuel ou en contrat à l’année.",
+    "description": "Nous passons au moment où le jardin en a besoin : tonte au printemps et en été, taille des arbustes après floraison, ramassage des feuilles à l’automne. Une pelouse fatiguée se reprend par scarification et regarnissage plutôt que d’être refaite.",
+    "items": [
+      "Tonte et finition des bordures",
+      "Désherbage manuel des massifs",
+      "Scarification et regarnissage de pelouse",
+      "Ramassage des feuilles",
+      "Évacuation des déchets verts"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1710492873117-b790ba523fd4?auto=format&fit=crop&w=2000&q=65",
+      "alt": "Mains gantées qui taillent un arbuste au sécateur"
+    },
+    "priceFrom": 60
+  },
+  {
+    "id": "taille-elagage",
+    "title": "Taille et élagage",
+    "short": "Taille des haies et des fruitiers, élagage des grands arbres, abattage et dessouchage quand il le faut.",
+    "description": "Une haie se taille une à deux fois par an, hors période de nidification. Les grands arbres sont élagués pour alléger, dégager une toiture ou une ligne, sans les étêter. L’abattage reste le dernier recours et se fait par démontage quand la place manque.",
+    "items": [
+      "Taille de haies",
+      "Taille des arbres fruitiers",
+      "Élagage et réduction de couronne",
+      "Abattage par démontage",
+      "Dessouchage",
+      "Broyage des branches sur place"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1734079692079-172d8243ebd3?auto=format&fit=crop&w=2000&q=65",
+      "alt": "Jardinier en veste verte qui taille une haie de thuyas au taille-haie"
+    },
+    "priceFrom": 250
+  },
+  {
+    "id": "terrasses-clotures",
+    "title": "Terrasses et clôtures",
+    "short": "Terrasses en bois, allées en gravier, bordures, clôtures et portillons pour structurer le jardin.",
+    "description": "Nous posons des terrasses sur plots ou lambourdes, des allées en gravier stabilisé et des bordures pour séparer pelouse et massifs. Les clôtures en grillage rigide ou en bois se posent avec portillon et, si vous le souhaitez, une haie plantée devant.",
+    "items": [
+      "Terrasse en bois ou composite",
+      "Allée en gravier stabilisé",
+      "Bordures de massifs",
+      "Clôture en grillage rigide ou en bois",
+      "Pose de portillon"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1656646549633-80ad4bd2ab40?auto=format&fit=crop&w=2000&q=65",
+      "alt": "Terrasse en bois avec table et chaises, au pied d’une maison entourée d’arbres"
+    },
+    "priceFrom": 2800
+  }
+]

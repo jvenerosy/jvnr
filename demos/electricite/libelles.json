@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "realisations": "Réalisations",
+    "entreprise": "L’entreprise",
+    "zone": "Zone d’intervention",
+    "quote": "Demander un devis",
+    "quoteShort": "Devis",
+    "call": "Appeler"
+  },
+  "accueil": {
+    "metaTitle": "Électricien, dépannage et mise aux normes en Seine-et-Marne",
+    "metaDescription": "{name} : {tagline} en {area}. Demandez votre devis en quelques minutes.",
+    "secondaryButton": "Voir les interventions",
+    "areaLabel": "Zone d’intervention",
+    "phoneLabel": "Téléphone",
+    "servicesTitle": "Ce que comprend chaque intervention",
+    "servicesLink": "Détail des prestations →",
+    "projectsTitle": "Interventions récentes",
+    "projectsLink": "Toutes les interventions →",
+    "stepsTitle": "Déroulement d’une intervention",
+    "commitmentsTitle": "Cinq règles de travail",
+    "zoneTitle": "Zone d’intervention",
+    "zoneLink": "Toute la zone d’intervention →",
+    "zoneSector": "Secteur",
+    "zoneCities": "Communes"
+  },
+  "services": {
+    "metaTitle": "Prestations et prix de départ",
+    "metaDescription": "Dépannage, mise aux normes NF C 15-100, rénovation, éclairage et bornes de recharge en {area}.",
+    "eyebrow": "Prestations",
+    "title": "Prestations et prix de départ",
+    "intro": "Quatre prestations, un prix de départ pour chacune. Le prix final figure sur le devis écrit.",
+    "itemsTitle": "Prestations",
+    "priceFrom": "à partir de",
+    "tableService": "Prestation",
+    "tableItems": "Ce qui est compris"
+  },
+  "realisations": {
+    "metaTitle": "Interventions",
+    "metaDescription": "Interventions de {name} en {area} : tableaux, mises aux normes, éclairage, bornes.",
+    "title": "Interventions récentes",
+    "intro": "Tableaux, mises aux normes, éclairage et bornes de recharge : le type de travaux que nous réalisons.",
+    "cityLabel": "Commune",
+    "typeLabel": "Type",
+    "beforeAfterTitle": "Avant, après",
+    "beforeAfterHint": "Faites glisser le curseur (souris, doigt ou flèches du clavier) pour comparer."
+  },
+  "entreprise": {
+    "metaTitle": "L’entreprise",
+    "metaDescription": "{name}, électricien en {area} : méthode de travail et règles.",
+    "title": "Un électricien, une méthode",
+    "intro": "Nous intervenons en {area} chez des particuliers et des petits commerces.",
+    "quote": "« Une installation électrique se vérifie. Nous laissons un tableau repéré et un schéma, pas seulement une facture. »",
+    "quoteText": "Diagnostic, devis écrit, intervention, essais. Dans cet ordre, à chaque fois.",
+    "stepsTitle": "Déroulement d’une intervention",
+    "commitmentsTitle": "Cinq règles de travail"
+  },
+  "zone": {
+    "metaTitle": "Zone d’intervention : Melun, Sénart, Brie",
+    "metaDescription": "Communes desservies par {name} en {area}.",
+    "title": "Nous intervenons en {area}",
+    "intro": "Communes desservies.",
+    "missingBefore": "Commune absente de la liste ? Appelez le",
+    "missingAfter": ": selon la distance, nous pouvons intervenir."
+  },
+  "cta": {
+    "title": "Une panne, un projet ?",
+    "text": "Décrivez l’installation en deux minutes ou appelez. Devis écrit avant toute intervention.",
+    "phoneLabel": "Téléphone"
+  },
+  "devis": {
+    "metaTitle": "Demande de devis",
+    "metaDescription": "Demande de devis électricité. {name}, {area}.",
+    "title": "Décrivez l’intervention",
+    "intro": "Deux minutes. Nous rappelons pour fixer un passage.",
+    "city": "Commune de l’intervention",
+    "workType": "Type d’intervention",
+    "workTypeOther": "Autre / je ne sais pas",
+    "description": "Description",
+    "descriptionHint": "Logement ou commerce, année de construction, symptômes de la panne ou travaux souhaités…",
+    "delay": "Délai souhaité",
+    "budget": "Budget envisagé",
+    "submit": "Envoyer ma demande",
+    "nextTitle": "Ce qui se passe ensuite",
+    "callPrompt": "Vous préférez appeler ?",
+    "successTitle": "Merci, votre demande est bien envoyée",
+    "successText": "Nous vous rappelons rapidement pour en parler. En cas d’urgence :",
+    "errorCity": "Indiquez la commune de l’intervention.",
+    "errorWorkType": "Choisissez le type d’intervention.",
+    "errorDelay": "Choisissez un délai souhaité.",
+    "errorBudget": "Choisissez une tranche de budget, ou « Je ne sais pas encore ».",
+    "summaryCity": "Commune",
+    "summaryDelay": "Délai",
+    "summaryBudget": "Budget"
+  },
+  "legal": {
+    "photos": "Les photographies proviennent d’Unsplash et sont utilisées selon la licence Unsplash ; elles ne représentent pas des interventions réelles de l’entreprise.",
+    "dataCollected": "Le formulaire de demande de devis recueille : nom, téléphone, adresse e-mail, commune de l’intervention, type d’intervention, description, délai et budget envisagés."
+  }
+}

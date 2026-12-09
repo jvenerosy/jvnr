@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Marne-la-Vallée",
+    "cities": [
+      "Serris",
+      "Chessy",
+      "Bussy-Saint-Georges",
+      "Lagny-sur-Marne",
+      "Montévrain",
+      "Chanteloup-en-Brie"
+    ]
+  },
+  {
+    "name": "Pays de Meaux",
+    "cities": [
+      "Meaux",
+      "Claye-Souilly",
+      "Trilport",
+      "Crégy-lès-Meaux",
+      "Nanteuil-lès-Meaux"
+    ]
+  },
+  {
+    "name": "Brie des Morin",
+    "cities": [
+      "Coulommiers",
+      "Mouroux",
+      "Crécy-la-Chapelle",
+      "La Ferté-sous-Jouarre"
+    ]
+  },
+  {
+    "name": "Centre",
+    "cities": [
+      "Tournan-en-Brie",
+      "Fontenay-Trésigny",
+      "Rozay-en-Brie",
+      "Marles-en-Brie"
+    ]
+  }
+]

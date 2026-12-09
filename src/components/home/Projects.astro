@@ -1,0 +1,41 @@
+---
+// Réalisations en mode « fiches » (électricien) ou « lignes » (terrassement), sur l'accueil
+// (les 3 premières) et sur la page Réalisations (toutes). Les autres thèmes ont leur propre mise en page.
+import { projects, labels as l, theme } from '../../lib/content';
+interface Props { limit?: number; headingLevel?: 'h2' | 'h3' }
+const { limit = projects.length, headingLevel: H = 'h3' } = Astro.props;
+const list = projects.slice(0, limit);
+---
+{theme.projects === 'fiches' && (<>
+  <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    {list.map((p, i) => (
+      <article class="flex flex-col bg-surface">
+        <img src={p.image.src} alt={p.image.alt} width="900" height="600" loading={i < 3 && limit === projects.length ? 'eager' : 'lazy'} decoding="async" class="photo aspect-[3/2] w-full object-cover" />
+        <div class="p-5">
+          <dl class="mono grid grid-cols-[6.5rem_1fr] gap-y-1 border-b border-line pb-3 text-xs">
+            <dt class="uppercase text-muted">{l.realisations.cityLabel}</dt><dd>{p.city}</dd>
+            <dt class="uppercase text-muted">{l.realisations.typeLabel}</dt><dd>{p.service}</dd>
+          </dl>
+          <H class="mt-3 font-sans text-lg font-semibold">{p.title}</H>
+          <p class="mt-2 text-muted">{p.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</>)}
+
+{theme.projects === 'rows' && (<>
+  <ul class="border-t border-line">
+    {list.map((p, i) => (
+      <li class="grid12 gap-y-5 border-b border-line py-10 lg:items-center">
+        <img src={p.image.src} alt={p.image.alt} width="1600" height="900" loading="lazy" decoding="async" class={`photo aspect-[16/9] w-full object-cover lg:col-span-8 ${i % 2 ? 'lg:order-2' : ''}`} />
+        <div class={`lg:col-span-4 ${i % 2 ? 'lg:order-1' : ''}`}>
+          <p class="font-serif text-3xl font-bold leading-none">{p.city}</p>
+          <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-muted">{p.service}</p>
+          <H class="mt-4 font-sans text-xl font-semibold">{p.title}</H>
+          <p class="mt-2 text-muted">{p.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</>)}

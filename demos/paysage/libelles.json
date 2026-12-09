@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "realisations": "Réalisations",
+    "entreprise": "L’entreprise",
+    "zone": "Zone d’intervention",
+    "quote": "Demander un devis",
+    "quoteShort": "Devis",
+    "call": "Appeler"
+  },
+  "accueil": {
+    "metaTitle": "Création et entretien de jardins en Seine-et-Marne",
+    "metaDescription": "{name} : {tagline} en {area}. Demandez votre devis en quelques minutes.",
+    "secondaryButton": "Voir nos jardins",
+    "areaLabel": "Zone d’intervention",
+    "phoneLabel": "Téléphone",
+    "servicesTitle": "Ce que nous faisons au jardin",
+    "servicesLink": "Détail des prestations →",
+    "projectsTitle": "Jardins récents",
+    "projectsLink": "Tous les jardins →",
+    "stepsTitle": "Comment se passe un projet de jardin",
+    "commitmentsTitle": "Nos engagements au jardin",
+    "zoneTitle": "Où nous intervenons",
+    "zoneLink": "Toute la zone d’intervention →",
+    "zoneSector": "Secteur",
+    "zoneCities": "Communes"
+  },
+  "services": {
+    "metaTitle": "Nos travaux au jardin",
+    "metaDescription": "Création de jardins, entretien, taille, élagage, terrasses et clôtures en {area}.",
+    "eyebrow": "Services",
+    "title": "Nos travaux au jardin",
+    "intro": "Du premier plan de plantation à la taille d’hiver, nous suivons le jardin d’une saison à l’autre.",
+    "itemsTitle": "Prestations",
+    "priceFrom": "à partir de",
+    "tableService": "Prestation",
+    "tableItems": "Ce qui est compris"
+  },
+  "realisations": {
+    "metaTitle": "Nos jardins",
+    "metaDescription": "Jardins créés et entretenus par {name} en {area}.",
+    "title": "Des jardins près de chez vous",
+    "intro": "Haies reprises, prairies semées, potagers, allées : voici le type de travaux que nous réalisons.",
+    "cityLabel": "Commune",
+    "typeLabel": "Type",
+    "beforeAfterTitle": "Avant, après",
+    "beforeAfterHint": "Faites glisser le curseur (souris, doigt ou flèches du clavier) pour comparer."
+  },
+  "entreprise": {
+    "metaTitle": "L’entreprise",
+    "metaDescription": "{name}, paysagiste en {area} : notre méthode et nos engagements.",
+    "title": "Un paysagiste local, qui revient voir ses jardins",
+    "intro": "Nous travaillons en {area}, pour des particuliers qui veulent un jardin vivant, simple à entretenir.",
+    "quote": "« Un jardin ne se livre pas comme une cuisine : il pousse. Nous plantons ce qui tiendra chez vous, et nous revenons voir. »",
+    "quoteText": "Des végétaux adaptés au sol et à l’exposition, plantés à la bonne saison, et un suivi après la reprise.",
+    "stepsTitle": "Comment se passe un projet de jardin",
+    "commitmentsTitle": "Nos engagements, en détail"
+  },
+  "zone": {
+    "metaTitle": "Zone d’intervention : Brie et Seine-et-Marne",
+    "metaDescription": "Communes desservies par {name} en {area}.",
+    "title": "Nous intervenons en {area}",
+    "intro": "Voici les communes où nous travaillons le plus souvent.",
+    "missingBefore": "Votre commune n’est pas dans la liste ? Appelez-nous au",
+    "missingAfter": ": si le jardin est à proximité, nous pouvons généralement venir."
+  },
+  "cta": {
+    "title": "Parlez-nous de votre jardin",
+    "text": "Décrivez votre jardin en quelques minutes ou appelez-nous : nous passons le voir et vous remettons un devis détaillé.",
+    "phoneLabel": "Par téléphone"
+  },
+  "devis": {
+    "metaTitle": "Demande de devis",
+    "metaDescription": "Demandez votre devis de jardin en quelques minutes. {name}, {area}.",
+    "title": "Décrivez votre jardin",
+    "intro": "Deux minutes suffisent. Nous vous rappelons pour en parler et passer voir le jardin.",
+    "city": "Commune du jardin",
+    "workType": "Type de travaux",
+    "workTypeOther": "Autre / je ne sais pas",
+    "description": "Description du jardin et des travaux",
+    "descriptionHint": "Surface approximative, état actuel, ce que vous souhaitez planter, tailler ou poser…",
+    "delay": "Délai souhaité",
+    "budget": "Budget envisagé",
+    "submit": "Envoyer ma demande",
+    "nextTitle": "Ce qui se passe ensuite",
+    "callPrompt": "Vous préférez appeler ?",
+    "successTitle": "Merci, votre demande est bien envoyée",
+    "successText": "Nous vous rappelons rapidement pour en parler. En cas d’urgence :",
+    "errorCity": "Indiquez la commune où se situe le jardin.",
+    "errorWorkType": "Choisissez le type de travaux.",
+    "errorDelay": "Choisissez un délai souhaité.",
+    "errorBudget": "Choisissez une tranche de budget, ou « Je ne sais pas encore ».",
+    "summaryCity": "Commune",
+    "summaryDelay": "Délai",
+    "summaryBudget": "Budget"
+  },
+  "legal": {
+    "photos": "Les photographies proviennent d’Unsplash et sont utilisées selon la licence Unsplash ; elles ne représentent pas des jardins réels de l’entreprise.",
+    "dataCollected": "Le formulaire de demande de devis recueille : nom, téléphone, adresse e-mail, commune du jardin, type de travaux, description, délai et budget envisagés."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Visite du jardin",
+      "text": "Nous venons voir le terrain, l’exposition, la nature du sol et ce que vous voulez en faire."
+    },
+    {
+      "title": "Plan et devis",
+      "text": "Vous recevez un plan simple et un devis poste par poste, avec la période conseillée pour les travaux."
+    },
+    {
+      "title": "Travaux de saison",
+      "text": "Nous plantons et taillons au bon moment de l’année, et laissons le jardin propre chaque soir."
+    },
+    {
+      "title": "Suivi",
+      "text": "Nous repassons après la reprise des plantations et proposons un entretien si vous le souhaitez."
+    }
+  ],
+  "commitments": [
+    {
+      "title": "Un devis détaillé",
+      "text": "Chaque poste est chiffré : végétaux, main-d’œuvre, évacuation des déchets verts."
+    },
+    {
+      "title": "La bonne saison",
+      "text": "Nous vous disons quand planter ou tailler, quitte à décaler un chantier de quelques semaines."
+    },
+    {
+      "title": "Des déchets verts évacués",
+      "text": "Branches broyées ou emportées : le jardin est rendu propre."
+    },
+    {
+      "title": "Un interlocuteur",
+      "text": "La même personne suit votre jardin, de la visite à l’entretien."
+    }
+  ]
+}

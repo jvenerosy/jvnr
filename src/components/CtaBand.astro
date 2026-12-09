@@ -1,16 +1,16 @@
 ---
-import { company } from '../lib/content';
-const { title = 'Parlez-nous de votre chantier' } = Astro.props;
+import { company, labels as l } from '../lib/content';
+const { title = l.cta.title } = Astro.props;
 ---
 <section class="on-band bg-band text-on-band" aria-labelledby="cta-title">
   <div class="wrap grid12 section items-end gap-y-8">
     <div class="lg:col-span-7">
       <h2 id="cta-title">{title}</h2>
-      <p class="mt-5 text-on-band-muted">Décrivez vos travaux en quelques minutes ou appelez-nous : nous organisons une visite et vous remettons un devis détaillé.</p>
-      <a href="/devis/" class="btn btn-on-band mt-8">Demander un devis</a>
+      <p class="mt-5 text-on-band-muted">{l.cta.text}</p>
+      <a href="/devis/" class="btn btn-on-band mt-8">{l.nav.quote}</a>
     </div>
     <div class="lg:col-span-5 lg:text-right">
-      <p class="text-sm text-on-band-muted lg:ml-auto">Par téléphone</p>
+      <p class="text-sm text-on-band-muted lg:ml-auto">{l.cta.phoneLabel}</p>
       <a href={company.phoneHref} class="num link-draw font-serif text-[clamp(2rem,4.5vw,3.25rem)] leading-tight whitespace-nowrap">{company.phone}</a>
     </div>
   </div>

@@ -31,7 +31,20 @@ type ContentToCheck = {
   entreprise: { name: string; phone: string; email: string; logo?: string; heroImage: Img; aboutImage: Img; beforeAfter?: { before?: Img; after?: Img } };
   services: { id: string; title: string; priceFrom: unknown; image: Img }[];
   realisations: { title: string; city: string; image: Img }[];
+  libelles?: unknown;
 };
+
+type Labels = { [k: string]: string | Labels };
+/** Libellés : chaque clé du fichier de référence (content/libelles.json) doit exister et être remplie. */
+export function checkLabels(ref: Labels, l: unknown, path = ''): string[] {
+  const errs: string[] = [];
+  for (const [k, v] of Object.entries(ref)) {
+    const got = (l as Labels | undefined)?.[k];
+    if (typeof v === 'string') { if (typeof got !== 'string' || !got.trim()) errs.push(`libelles.json : « ${path}${k} » manquant ou vide.`); }
+    else errs.push(...checkLabels(v, got, `${path}${k}.`));
+  }
+  return errs;
+}
 
 /** L'avant/après ne s'affiche que si les deux photos (de la même pièce) sont renseignées. */
 export function hasBeforeAfter(b?: { before?: Img; after?: Img }): boolean {
@@ -39,7 +52,7 @@ export function hasBeforeAfter(b?: { before?: Img; after?: Img }): boolean {
 }
 
 /** Vérifie les fichiers de /content ; renvoie la liste des erreurs lisibles (vide = OK). */
-export function checkContent(c: ContentToCheck): string[] {
+export function checkContent(c: ContentToCheck, opts: { exactServices?: number; labelsRef?: Labels } = {}): string[] {
   const errs: string[] = [];
   const e = c.entreprise;
   const img = (where: string, i: Img | undefined) => {
@@ -65,6 +78,9 @@ export function checkContent(c: ContentToCheck): string[] {
     if (!isPrice(s.priceFrom ?? null)) errs.push(`${w} : prix invalide (nombre entier en euros, ou null).`);
     img(w, s.image);
   });
+  if (opts.exactServices && c.services.length !== opts.exactServices)
+    errs.push(`services.json : ce modèle de page attend exactement ${opts.exactServices} services (${c.services.length} trouvés).`);
+  if (opts.labelsRef) errs.push(...checkLabels(opts.labelsRef, c.libelles));
   c.realisations.forEach((p, i) => {
     const w = `realisations.json n°${i + 1} (${p.title})`;
     if (!p.title?.trim() || !p.city?.trim()) errs.push(`${w} : titre ou commune manquant.`);

@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "realisations": "Réalisations",
+    "entreprise": "L’entreprise",
+    "zone": "Zone d’intervention",
+    "quote": "Demander un devis",
+    "quoteShort": "Devis",
+    "call": "Appeler"
+  },
+  "accueil": {
+    "metaTitle": "Rénovation intérieure, cuisine et salle de bain en Seine-et-Marne",
+    "metaDescription": "{name} : {tagline} en {area}. Demandez votre devis en quelques minutes.",
+    "secondaryButton": "Voir nos réalisations",
+    "areaLabel": "Zone d’intervention",
+    "phoneLabel": "Téléphone",
+    "servicesTitle": "Ce que nous rénovons",
+    "servicesLink": "Détail des prestations →",
+    "projectsTitle": "Chantiers récents",
+    "projectsLink": "Toutes les réalisations →",
+    "stepsTitle": "Comment se déroule un chantier",
+    "commitmentsTitle": "Nos cinq engagements",
+    "zoneTitle": "Où nous intervenons",
+    "zoneLink": "Toute la zone d’intervention →",
+    "zoneSector": "Secteur",
+    "zoneCities": "Communes"
+  },
+  "services": {
+    "metaTitle": "Nos services de rénovation",
+    "metaDescription": "Rénovation intérieure, cuisine, salle de bain, agencement et menuiserie en {area}.",
+    "eyebrow": "Services",
+    "title": "Nos services de rénovation",
+    "intro": "Que vous rénoviez une pièce ou toute la maison, nous vous accompagnons de la visite jusqu’aux finitions.",
+    "itemsTitle": "Prestations",
+    "priceFrom": "à partir de",
+    "tableService": "Prestation",
+    "tableItems": "Ce qui est compris"
+  },
+  "realisations": {
+    "metaTitle": "Nos réalisations",
+    "metaDescription": "Chantiers de rénovation, cuisine, salle de bain et agencement en {area}.",
+    "title": "Des chantiers près de chez vous",
+    "intro": "Salles de bain, cuisines, pièces de vie et rangements sur mesure : voici le type de projets que nous réalisons.",
+    "cityLabel": "Commune",
+    "typeLabel": "Type",
+    "beforeAfterTitle": "Avant, après",
+    "beforeAfterHint": "Faites glisser le curseur (souris, doigt ou flèches du clavier) pour comparer."
+  },
+  "entreprise": {
+    "metaTitle": "L’entreprise",
+    "metaDescription": "{name}, entreprise locale de rénovation en {area} : notre méthode et nos engagements.",
+    "title": "Une entreprise locale, à taille humaine",
+    "intro": "Nous intervenons en {area} pour des particuliers qui veulent des travaux bien faits, expliqués clairement et suivis de près.",
+    "quote": "« Une rénovation, c’est votre maison qui devient un chantier pendant quelques semaines. Notre rôle est que cela se passe bien. »",
+    "quoteText": "Un planning réaliste, des explications claires et un interlocuteur joignable du premier rendez-vous à la livraison.",
+    "stepsTitle": "Comment se déroule un chantier",
+    "commitmentsTitle": "Nos engagements, en détail"
+  },
+  "zone": {
+    "metaTitle": "Zone d’intervention : Seine-et-Marne et est francilien",
+    "metaDescription": "Communes desservies par {name} en {area}.",
+    "title": "Nous intervenons en {area}",
+    "intro": "Voici les principales communes où nous travaillons.",
+    "missingBefore": "Votre commune n’est pas dans la liste ? Appelez-nous au",
+    "missingAfter": ": si le chantier est à proximité, nous pouvons généralement nous déplacer."
+  },
+  "cta": {
+    "title": "Parlez-nous de votre chantier",
+    "text": "Décrivez vos travaux en quelques minutes ou appelez-nous : nous organisons une visite et vous remettons un devis détaillé.",
+    "phoneLabel": "Par téléphone"
+  },
+  "devis": {
+    "metaTitle": "Demande de devis",
+    "metaDescription": "Demandez votre devis de rénovation en quelques minutes. {name}, {area}.",
+    "title": "Décrivez votre projet",
+    "intro": "Deux minutes suffisent. Nous vous rappelons pour en parler et organiser une visite si besoin.",
+    "city": "Commune du chantier",
+    "workType": "Type de travaux",
+    "workTypeOther": "Autre / je ne sais pas",
+    "description": "Description du projet",
+    "descriptionHint": "Pièces concernées, surface approximative, ce que vous souhaitez changer…",
+    "delay": "Délai souhaité",
+    "budget": "Budget envisagé",
+    "submit": "Envoyer ma demande",
+    "nextTitle": "Ce qui se passe ensuite",
+    "callPrompt": "Vous préférez appeler ?",
+    "successTitle": "Merci, votre demande est bien envoyée",
+    "successText": "Nous vous rappelons rapidement pour en parler. En cas d’urgence :",
+    "errorCity": "Indiquez la commune où se situe le chantier.",
+    "errorWorkType": "Choisissez le type de travaux.",
+    "errorDelay": "Choisissez un délai souhaité.",
+    "errorBudget": "Choisissez une tranche de budget, ou « Je ne sais pas encore ».",
+    "summaryCity": "Commune",
+    "summaryDelay": "Délai",
+    "summaryBudget": "Budget"
+  },
+  "legal": {
+    "photos": "Les photographies proviennent d’Unsplash et sont utilisées selon la licence Unsplash ; elles ne représentent pas des chantiers réels.",
+    "dataCollected": "Le formulaire de demande de devis recueille : nom, téléphone, adresse e-mail, commune du chantier, type de travaux, description, délai et budget envisagés."
+  }
+}

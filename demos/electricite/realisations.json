@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Remplacement d’un tableau de 1980",
+    "service": "Mise aux normes",
+    "city": "Melun",
+    "description": "Ancien tableau à fusibles remplacé, circuits repérés, deux différentiels 30 mA.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1780034766462-e8af5f2c9e22?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Tableau électrique ouvert avec câbles repérés"
+    }
+  },
+  {
+    "title": "Mise aux normes d’une maison",
+    "service": "Mise aux normes",
+    "city": "Savigny-le-Temple",
+    "description": "Mise à la terre refaite, salle de bain reprise, tableau complété.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Disjoncteurs alignés dans un coffret avec câbles de couleur"
+    }
+  },
+  {
+    "title": "Spots encastrés dans un couloir",
+    "service": "Éclairage",
+    "city": "Dammarie-lès-Lys",
+    "description": "Huit spots encastrés sur deux circuits, commande par va-et-vient.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1705909944158-5325de9bb3a7?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Plafond en lames de bois avec spot encastré"
+    }
+  },
+  {
+    "title": "Bornes de recharge en parking",
+    "service": "Borne de recharge",
+    "city": "Combs-la-Ville",
+    "description": "Deux bornes murales sur lignes dédiées, comptage séparé.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1763543037341-acb3594a09d8?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Bornes de recharge murales dans un parking"
+    }
+  },
+  {
+    "title": "Câblage apparent d’un local",
+    "service": "Rénovation",
+    "city": "Moissy-Cramayel",
+    "description": "Câblage en tube IRL sur mur béton, prises et éclairage du local.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1606340671662-27ee685dd111?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Tubes électriques gris posés en apparent sur un mur de béton"
+    }
+  },
+  {
+    "title": "Tableau d’un petit commerce",
+    "service": "Dépannage",
+    "city": "Le Mée-sur-Seine",
+    "description": "Différentiel défectueux remplacé, circuits rééquilibrés.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1780444745115-a58369e913ee?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Disjoncteurs et câbles dans un tableau de commerce"
+    }
+  }
+]

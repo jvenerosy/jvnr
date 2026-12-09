@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { company, services, euros } from '../lib/content';
+import { company, services, euros, labels as l, fill } from '../lib/content';
 ---
-<Base title="Nos services de rénovation" description={`Rénovation intérieure, cuisine, salle de bain, agencement et menuiserie en ${company.area}.`}>
-  <PageHeader eyebrow="Services" title="Nos services de rénovation" intro="Que vous rénoviez une pièce ou toute la maison, nous vous accompagnons de la visite jusqu’aux finitions.">
+<Base title={l.services.metaTitle} description={fill(l.services.metaDescription)}>
+  <PageHeader eyebrow={l.services.eyebrow} title={l.services.title} intro={fill(l.services.intro)}>
     <nav aria-label="Sommaire des services" class="-mx-4 mt-10 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ul class="flex gap-6 border-y border-line py-4 whitespace-nowrap">
         {services.map((s) => <li><a href={`#${s.id}`} class="link-draw inline-block py-2 font-medium">{s.title}</a></li>)}
@@ -22,14 +22,14 @@ import { company, services, euros } from '../lib/content';
           <p class="mt-5 text-lg text-muted">{s.description}</p>
         </div>
         <div class="lg:col-span-5">
-          <h3>Prestations</h3>
+          <h3>{l.services.itemsTitle}</h3>
           <ul class="mt-3 border-t border-line">
             {s.items.map((it) => <li class="border-b border-line py-2.5">{it}</li>)}
           </ul>
           {s.priceFrom != null && (
-            <p class="num mt-6"><span class="text-sm text-muted">À partir de*</span><br /><span class="font-serif text-3xl">{euros(s.priceFrom)}</span></p>
+            <p class="num mt-6"><span class="text-sm text-muted first-letter:uppercase inline-block">{l.services.priceFrom}*</span><br /><span class="font-serif text-3xl">{euros(s.priceFrom)}</span></p>
           )}
-          <a href={`/devis/?type=${s.id}`} class="btn btn-primary mt-6">Demander un devis</a>
+          <a href={`/devis/?type=${s.id}`} class="btn btn-primary mt-6">{l.nav.quote}<span class="sr-only"> : {s.title}</span></a>
         </div>
       </div>
     </section>

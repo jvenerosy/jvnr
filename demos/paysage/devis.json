@@ -1,0 +1,42 @@
+{
+  "delays": [
+    {
+      "value": "urgent",
+      "label": "Dès que possible"
+    },
+    {
+      "value": "saison",
+      "label": "Cette saison"
+    },
+    {
+      "value": "saison-prochaine",
+      "label": "La saison prochaine"
+    },
+    {
+      "value": "plus-tard",
+      "label": "Pas encore décidé"
+    }
+  ],
+  "budgets": [
+    {
+      "value": "moins-1k",
+      "label": "Moins de 1 000 €"
+    },
+    {
+      "value": "1-5k",
+      "label": "De 1 000 à 5 000 €"
+    },
+    {
+      "value": "5-15k",
+      "label": "De 5 000 à 15 000 €"
+    },
+    {
+      "value": "plus-15k",
+      "label": "Plus de 15 000 €"
+    },
+    {
+      "value": "ne-sait-pas",
+      "label": "Je ne sais pas encore"
+    }
+  ]
+}

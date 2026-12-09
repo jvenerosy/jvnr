@@ -1,15 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { company, steps, quoteOptions as o } from '../lib/content';
+import { company, steps, quoteOptions as o, labels, fill } from '../lib/content';
+const l = labels.devis;
+// Messages et libellés du formulaire qui dépendent du métier, lus par le script ci-dessous.
+const formText = JSON.stringify({
+  messages: { city: l.errorCity, workType: l.errorWorkType, delay: l.errorDelay, budget: l.errorBudget },
+  labels: { city: l.summaryCity, workType: l.workType, delay: l.summaryDelay, budget: l.summaryBudget },
+  submit: l.submit,
+});
 
 const field = 'mt-2 block w-full min-h-12 rounded-sm border border-ink/40 bg-surface px-4 py-3 text-base aria-[invalid=true]:border-red-800 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-800';
 const label = 'block font-semibold';
 const err = 'mt-2 text-sm font-medium text-red-800 empty:hidden';
 const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm border border-ink/25 bg-surface px-4 py-3 has-[:checked]:border-ink has-[:checked]:ring-1 has-[:checked]:ring-ink';
 ---
-<Base title="Demande de devis" description={`Demandez votre devis de rénovation en quelques minutes. ${company.name}, ${company.area}.`}>
-  <PageHeader title="Décrivez votre projet" intro="Deux minutes suffisent. Nous vous rappelons pour en parler et organiser une visite si besoin.">
+<Base title={l.metaTitle} description={fill(l.metaDescription)}>
+  <PageHeader title={l.title} intro={fill(l.intro)}>
   </PageHeader>
 
   <section class="wrap pb-20 sm:pb-28">
@@ -20,7 +27,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
         <ul class="mt-3 list-disc space-y-1 pl-6"></ul>
       </div>
 
-      <form id="quote-form" class="space-y-8" novalidate>
+      <form id="quote-form" class="space-y-8" novalidate data-text={formText}>
         <p class="text-sm text-muted">Tous les champs sont obligatoires.</p>
 
         <div class="grid gap-8 sm:grid-cols-2">
@@ -40,12 +47,12 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
             <p id="email-error" class={err}></p>
           </div>
           <div>
-            <label for="city" class={label}>Commune du chantier</label>
+            <label for="city" class={label}>{l.city}</label>
             <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="city-error" class={field} />
             <p id="city-error" class={err}></p>
           </div>
           <div>
-            <label for="workType" class={label}>Type de travaux</label>
+            <label for="workType" class={label}>{l.workType}</label>
             <select id="workType" name="workType" required aria-describedby="workType-error" class={field}>
               <option value="">Choisir…</option>
               {o.workTypes.map((w) => <option value={w.value}>{w.label}</option>)}
@@ -55,14 +62,14 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
         </div>
 
         <div>
-          <label for="description" class={label}>Description du projet</label>
-          <p id="description-hint" class="mt-1 text-sm text-muted">Pièces concernées, surface approximative, ce que vous souhaitez changer…</p>
+          <label for="description" class={label}>{l.description}</label>
+          <p id="description-hint" class="mt-1 text-sm text-muted">{l.descriptionHint}</p>
           <textarea id="description" name="description" rows="5" maxlength="2000" required aria-describedby="description-hint description-error" class={field}></textarea>
           <p id="description-error" class={err}></p>
         </div>
 
         <fieldset aria-describedby="delay-error">
-          <legend class={label}>Délai souhaité</legend>
+          <legend class={label}>{l.delay}</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
             {o.delays.map((d) => <label class={choice}><input type="radio" name="delay" value={d.value} class="h-5 w-5 accent-ink" />{d.label}</label>)}
           </div>
@@ -70,7 +77,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
         </fieldset>
 
         <fieldset aria-describedby="budget-error">
-          <legend class={label}>Budget envisagé</legend>
+          <legend class={label}>{l.budget}</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
             {o.budgets.map((b) => <label class={choice}><input type="radio" name="budget" value={b.value} class="h-5 w-5 accent-ink" />{b.label}</label>)}
           </div>
@@ -91,12 +98,12 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
           <p id="consent-error" class={err}></p>
         </div>
 
-        <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">Envoyer ma demande</button>
+        <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">{l.submit}</button>
       </form>
 
       <div id="quote-success" class="hidden border-t border-ink pt-8" tabindex="-1" role="status">
-        <h2>Merci, votre demande est bien envoyée</h2>
-        <p class="mt-4 text-lg text-muted">Nous vous rappelons rapidement pour en parler. En cas d’urgence : <a href={company.phoneHref} class="link num">{company.phone}</a>.</p>
+        <h2>{l.successTitle}</h2>
+        <p class="mt-4 text-lg text-muted">{l.successText} <a href={company.phoneHref} class="link num">{company.phone}</a>.</p>
         <p class="mt-6 text-sm text-muted">Site de démonstration : aucune donnée n’a réellement été transmise.</p>
         <a href="/" class="btn btn-secondary mt-8">Retour à l’accueil</a>
       </div>
@@ -104,16 +111,16 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
 
     <aside class="lg:col-span-4 lg:pl-8" aria-labelledby="next-title">
       <div class="border-t border-ink pt-6 lg:sticky lg:top-28">
-        <h2 id="next-title" class="font-sans text-xl font-semibold">Ce qui se passe ensuite</h2>
+        <h2 id="next-title" class="font-sans text-xl font-semibold">{l.nextTitle}</h2>
         <ol class="mt-6 space-y-6">
           {steps.slice(0, 2).map((s, i) => (
             <li class="flex gap-4">
-              <span aria-hidden="true" class="num font-serif text-3xl leading-none text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span aria-hidden="true" class="num font-serif text-3xl leading-none text-num">{String(i + 1).padStart(2, '0')}</span>
               <div><h3 class="text-base">{s.title}</h3><p class="mt-1 text-muted">{s.text}</p></div>
             </li>
           ))}
         </ol>
-        <p class="mt-8 border-t border-line pt-6 text-muted">Vous préférez appeler ?</p>
+        <p class="mt-8 border-t border-line pt-6 text-muted">{l.callPrompt}</p>
         <a href={company.phoneHref} class="num link-draw font-serif text-3xl">{company.phone}</a>
       </div>
     </aside>
@@ -122,12 +129,14 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
 </Base>
 
 <script>
-  import { validateQuote, type QuoteOptions } from '../lib/quote';
+  import { validateQuote, type QuoteOptions, type QuoteMessages } from '../lib/quote';
 
   const form = document.querySelector<HTMLFormElement>('#quote-form')!;
   const summary = document.querySelector<HTMLElement>('#form-errors')!;
   const success = document.querySelector<HTMLElement>('#quote-success')!;
-  const labels: Record<string, string> = { name: 'Nom', phone: 'Téléphone', email: 'E-mail', city: 'Commune', workType: 'Type de travaux', description: 'Description', delay: 'Délai', budget: 'Budget', consent: 'Consentement' };
+  // Textes propres au métier (content/libelles.json), passés par l'attribut data-text du formulaire.
+  const text: { messages: QuoteMessages; labels: Record<string, string>; submit: string } = JSON.parse(form.dataset.text!);
+  const labels: Record<string, string> = { name: 'Nom', phone: 'Téléphone', email: 'E-mail', description: 'Description', consent: 'Consentement', ...text.labels };
 
   // Les listes autorisées viennent des options affichées (elles-mêmes issues de /content).
   const values = (sel: string) => [...form.querySelectorAll<HTMLInputElement | HTMLOptionElement>(sel)].filter((e) => e.value).map((e) => ({ value: e.value, label: '' }));
@@ -161,7 +170,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
     ev.preventDefault();
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
     if (data.website) return; // robot : on ignore silencieusement
-    const errors = validateQuote(data, options);
+    const errors = validateQuote(data, options, text.messages);
     show(errors);
     const keys = Object.keys(errors);
     if (keys.length) {
@@ -189,7 +198,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
       success.focus();
     } catch {
       btn.disabled = false;
-      btn.textContent = 'Envoyer ma demande';
+      btn.textContent = text.submit;
       alert(`L’envoi a échoué. Merci de réessayer ou de nous appeler.`);
     }
   });
@@ -200,7 +209,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
     const name = (ev.target as HTMLInputElement).name;
     if (!document.getElementById(`${name}-error`)?.textContent) return;
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
-    const msg = validateQuote(data, options)[name];
+    const msg = validateQuote(data, options, text.messages)[name];
     show({ ...Object.fromEntries(Object.keys(labels).map((k) => [k, document.getElementById(`${k}-error`)!.textContent || undefined])), [name]: msg });
   });
 </script>

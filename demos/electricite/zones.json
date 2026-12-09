@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Melun et Val de Seine",
+    "cities": [
+      "Melun",
+      "Dammarie-lès-Lys",
+      "Le Mée-sur-Seine",
+      "Vaux-le-Pénil",
+      "Saint-Fargeau-Ponthierry",
+      "Boissise-le-Roi"
+    ]
+  },
+  {
+    "name": "Sénart",
+    "cities": [
+      "Savigny-le-Temple",
+      "Combs-la-Ville",
+      "Moissy-Cramayel",
+      "Lieusaint",
+      "Cesson",
+      "Nandy"
+    ]
+  },
+  {
+    "name": "Brie",
+    "cities": [
+      "Brie-Comte-Robert",
+      "Évry-Grégy-sur-Yerres",
+      "Solers",
+      "Coubert"
+    ]
+  }
+]

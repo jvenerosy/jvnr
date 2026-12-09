@@ -1,11 +1,14 @@
 # Image de production : build Astro puis service des fichiers statiques par nginx.
-# Coolify : type de build « Dockerfile », port exposé 80. Aucune variable requise.
+# Coolify : type de build « Dockerfile », port exposé 80.
+# Template : variable de build THEME (carnet par défaut, paysage, electricite, terrassement ; voir README).
 FROM node:24-alpine AS build
+ARG THEME=carnet
+ENV THEME=$THEME
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# Les tests (validation du formulaire et du contenu) bloquent le déploiement s'ils échouent.
+# Les tests (formulaire, contenu et build de chaque thème) bloquent le déploiement s'ils échouent.
 RUN npm test && npm run build
 
 FROM nginx:1.27-alpine

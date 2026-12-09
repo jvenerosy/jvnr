@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { company, nav, services, zones } from '../lib/content';
+import { company, nav, services, zones, labels as l, theme, themeName } from '../lib/content';
 
 interface Props { title: string; description: string; current?: string }
 const { title, description, current = Astro.url.pathname } = Astro.props;
@@ -9,7 +9,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'HomeAndConstructionBusiness',
+  '@type': theme.schemaType,
   name: company.name,
   description: [company.tagline, company.demoNotice].filter(Boolean).join('. '),
   telephone: company.phone,
@@ -24,7 +24,7 @@ const jsonLd = {
 const isCurrent = (href: string) => current.startsWith(href);
 ---
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme={themeName}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,9 +34,8 @@ const isCurrent = (href: string) => current.startsWith(href);
     {company.noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f2eee6" />
-    <link rel="preload" href="/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content={theme.themeColor} />
+    {theme.fonts.map((f) => <link rel="preload" href={`/fonts/${f}`} as="font" type="font/woff2" crossorigin />)}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
@@ -52,7 +51,7 @@ const isCurrent = (href: string) => current.startsWith(href);
 
     <header class="sticky top-0 z-40 border-b border-line bg-ground/95 backdrop-blur">
       <div class="wrap flex h-16 items-center justify-between gap-6 lg:h-20">
-        <a href="/" class="font-serif text-2xl font-semibold leading-none whitespace-nowrap" aria-label={`${company.name}, accueil`}>
+        <a href="/" class:list={['font-serif font-semibold leading-none', company.name.length > 24 ? 'max-w-[17rem] text-xl leading-tight' : 'text-2xl whitespace-nowrap']} aria-label={`${company.name}, accueil`}>
           {company.logo ? <img src={company.logo} alt="" class="h-10 w-auto" /> : company.name}
         </a>
 
@@ -66,7 +65,7 @@ const isCurrent = (href: string) => current.startsWith(href);
 
         <div class="hidden items-center gap-5 lg:flex">
           <a href={company.phoneHref} class="num font-semibold whitespace-nowrap link-draw">{company.phone}</a>
-          <a href="/devis/" class="btn btn-primary whitespace-nowrap">Demander un devis</a>
+          <a href="/devis/" class="btn btn-primary whitespace-nowrap">{l.nav.quote}</a>
         </div>
 
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
@@ -78,9 +77,9 @@ const isCurrent = (href: string) => current.startsWith(href);
           </summary>
           <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-ground">
             <ul class="wrap flex flex-col py-3 text-lg">
-              <li><a href="/" class="block py-3">Accueil</a></li>
+              <li><a href="/" class="block py-3">{l.nav.home}</a></li>
               {nav.map((l) => <li><a href={l.href} class="block py-3" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
-              <li><a href="/devis/" class="block py-3 font-semibold">Demander un devis</a></li>
+              <li><a href="/devis/" class="block py-3 font-semibold">{l.nav.quote}</a></li>
             </ul>
           </nav>
         </details>
@@ -102,7 +101,7 @@ const isCurrent = (href: string) => current.startsWith(href);
           <ul class="mt-4 space-y-2">
             <li><a href={company.phoneHref} class="num link-draw">{company.phone}</a></li>
             <li><a href={`mailto:${company.email}`} class="link-draw">{company.email}</a></li>
-            <li><a href="/devis/" class="link-draw font-semibold text-accent-on-band">Demander un devis</a></li>
+            <li><a href="/devis/" class="link-draw font-semibold text-accent-on-band">{l.nav.quote}</a></li>
           </ul>
         </div>
         <div class="lg:col-span-3">
@@ -123,9 +122,9 @@ const isCurrent = (href: string) => current.startsWith(href);
     <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-line bg-ground/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <a href={company.phoneHref} class="btn btn-secondary">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        Appeler
+        {l.nav.call}
       </a>
-      <a href="/devis/" class="btn btn-primary">Devis</a>
+      <a href="/devis/" class="btn btn-primary">{l.nav.quoteShort}</a>
     </div>
   </body>
 </html>

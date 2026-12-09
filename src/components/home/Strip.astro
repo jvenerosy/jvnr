@@ -1,0 +1,45 @@
+---
+// Paysage : bandeau horizontal des réalisations en scroll-snap CSS, flèches = boutons natifs.
+import { company, projects, labels as l } from '../../lib/content';
+const note = company.demoGalleryNote;
+---
+<!-- Paysage : bandeau horizontal en scroll-snap CSS ; flèches = boutons natifs (script ci-dessous) -->
+  <section class="section pt-8" aria-labelledby="real-title">
+    <div class="wrap flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 id="real-title">{l.accueil.projectsTitle}</h2>
+        {note && <p class="mt-4 text-sm text-muted">{note}</p>}
+      </div>
+      <div class="strip-nav flex gap-3" hidden>
+        <button type="button" data-dir="-1" class="btn btn-secondary px-4" aria-controls="strip"><span aria-hidden="true">←</span> <span class="sr-only">Photos précédentes</span></button>
+        <button type="button" data-dir="1" class="btn btn-secondary px-4" aria-controls="strip"><span aria-hidden="true">→</span> <span class="sr-only">Photos suivantes</span></button>
+      </div>
+    </div>
+    <div id="strip" class="strip wrap mt-10" tabindex="0" role="region" aria-label={l.accueil.projectsTitle}>
+    <ul class="strip-list">
+      {projects.map((p) => (
+        <li>
+          <figure>
+            <img src={p.image.src} alt={p.image.alt} width="800" height="1000" loading="lazy" decoding="async" class="photo aspect-[4/5] w-full object-cover" />
+            <figcaption class="mt-3"><span class="smallcaps block text-sm">{p.city}</span><span class="text-muted">{p.service}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    </div>
+    <div class="wrap mt-6"><a href="/realisations/" class="link">{l.accueil.projectsLink}</a></div>
+  </section>
+
+<script>
+  // Flèches du bandeau (paysage) : défilement d'une largeur de photo ; sans JS, le bandeau reste utilisable.
+  document.querySelectorAll<HTMLElement>('.strip-nav').forEach((nav) => {
+    const strip = document.getElementById('strip')!;
+    nav.hidden = false;
+    nav.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const step = (strip.querySelector('li') as HTMLElement).offsetWidth + 20;
+        strip.scrollBy({ left: Number(b.dataset.dir) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }),
+    );
+  });
+</script>

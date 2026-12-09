@@ -1,5 +1,9 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist"],
+  "compilerOptions": {
+    // Les types du contenu sont ceux de content/ (thème par défaut) ; les démos ont la même forme.
+    "paths": { "@content/*": ["./content/*"] }
+  }
 }

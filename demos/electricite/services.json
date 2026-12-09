@@ -1,0 +1,71 @@
+[
+  {
+    "id": "depannage",
+    "title": "Dépannage",
+    "short": "Recherche de panne, remise en service, remplacement d’appareillage.",
+    "description": "Disjoncteur qui saute, prise qui chauffe, circuit coupé : nous cherchons la cause, la corrigeons et remettons l’installation en service. Le déplacement et la première demi-heure sont compris dans le prix de départ.",
+    "items": [
+      "Diagnostic de panne",
+      "Remplacement de disjoncteur ou d’interrupteur différentiel",
+      "Remplacement de prises et d’interrupteurs",
+      "Remise en service après dégât des eaux"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1772338537689-056082f100a9?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Main qui fixe une patte métallique au tournevis sur un mur blanc"
+    },
+    "priceFrom": 90
+  },
+  {
+    "id": "mise-aux-normes",
+    "title": "Mise aux normes et tableaux",
+    "short": "Mise en conformité NF C 15-100 de l’installation, remplacement du tableau.",
+    "description": "Nous relevons l’installation existante, listons les écarts à la norme NF C 15-100 et les corrigeons par ordre de priorité : protection différentielle, mise à la terre, salle de bain, tableau.",
+    "items": [
+      "Relevé de l’installation existante",
+      "Remplacement du tableau électrique",
+      "Protection différentielle 30 mA",
+      "Mise à la terre et liaison équipotentielle",
+      "Repérage et schéma des circuits"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1576446470246-499c738d1c8e?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Tableau électrique ouvert, disjoncteurs alignés et peignes de raccordement"
+    },
+    "priceFrom": 1200
+  },
+  {
+    "id": "renovation-eclairage",
+    "title": "Rénovation et éclairage",
+    "short": "Réfection complète ou par pièce, spots encastrés, éclairage extérieur.",
+    "description": "Nous refaisons l’installation pièce par pièce ou en totalité : saignées, gaines, câblage, appareillage. L’éclairage est posé en même temps : spots encastrés, rails, appliques, éclairage extérieur.",
+    "items": [
+      "Saignées, gaines et câblage",
+      "Création de circuits",
+      "Spots encastrés et rails",
+      "Éclairage extérieur"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1526116638181-d787e552d669?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Rail d’éclairage avec deux spots noirs au plafond"
+    },
+    "priceFrom": 2500
+  },
+  {
+    "id": "bornes-recharge",
+    "title": "Bornes de recharge",
+    "short": "Borne murale au garage ou sur parking, ligne dédiée depuis le tableau.",
+    "description": "Nous vérifions la puissance disponible, tirons une ligne dédiée protégée au tableau, posons la borne murale et la mettons en service avec vous.",
+    "items": [
+      "Vérification de la puissance disponible",
+      "Ligne dédiée depuis le tableau",
+      "Pose de la borne murale",
+      "Mise en service et essais"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1600490819734-6311c5c6f517?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Borne de recharge murale noire fixée sur un mur de briques"
+    },
+    "priceFrom": 1300
+  }
+]

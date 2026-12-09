@@ -1,0 +1,106 @@
+/* Templates de démonstration : chaque bloc ne s'applique qu'au thème choisi au build
+   (<html data-theme="…">, voir src/lib/theme.ts). Le thème « carnet » utilise les valeurs
+   par défaut de global.css. Les navigateurs ne téléchargent que les polices réellement utilisées.
+   Contrastes AA vérifiés pour chaque paire texte/fond (README, « Contrastes »). */
+
+/* Polices auto-hébergées, SIL Open Font License 1.1 (public/fonts/OFL-*.txt), sous-ensemble latin (Fontsource). */
+@font-face { font-family: "Young Serif"; src: url("/fonts/YoungSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("/fonts/MartianMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hepta Slab"; src: url("/fonts/HeptaSlab-Variable.woff2") format("woff2"); font-weight: 1 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("/fonts/PublicSans-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* ---------- A. Paysagiste (THEME=paysage) ---------- */
+html[data-theme="paysage"] {
+  --c-ground: #f1ecdf;          /* sable */
+  --c-surface: #faf7f0;         /* panneaux étiquette, champs */
+  --c-ink: #17281f;             /* 13.1 sur le fond */
+  --c-muted: #4a5a4f;           /* 6.2 */
+  --c-line: #d3cbb6;            /* décoratif */
+  --c-accent: #e3b53b;          /* jaune colza : aplats seulement, texte --c-ink dessus (8.0) */
+  --c-accent-ink: #6e5310;      /* liens, focus : 6.1 */
+  --c-band: #1e3a2b;
+  --c-on-band: #f1ecdf;         /* 10.5 */
+  --c-on-band-muted: #c9d1c6;   /* 7.9 */
+  --c-accent-on-band: #e3b53b;  /* 6.5 */
+  --c-num: var(--c-accent-ink);
+  --photo-filter: none;
+  --radius-sm: 0;
+  --font-serif: "Young Serif", Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- B. Électricien (THEME=electricite) ---------- */
+html[data-theme="electricite"] {
+  --c-ground: #ecedea;          /* béton clair */
+  --c-surface: #ffffff;
+  --c-ink: #111315;             /* 15.8 */
+  --c-muted: #4a4f55;           /* 7.0 */
+  --c-line: #b9bdb8;            /* grille 1px, décoratif */
+  --c-accent: #e2541b;          /* orange sécurité : aplats et repères, texte --c-ink dessus (4.9) */
+  --c-accent-ink: #a53a10;      /* liens, focus : 5.6 */
+  --c-band: #111315;
+  --c-on-band: #ecedea;         /* 15.8 */
+  --c-on-band-muted: #aeb3b8;   /* 8.8 */
+  --c-accent-on-band: #f07a45;  /* 6.7 */
+  --c-num: var(--c-accent-ink);
+  --photo-filter: saturate(0.82);
+  --radius-sm: 0;
+  --font-serif: "Archivo", ui-sans-serif, system-ui, Arial, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ---------- C. Terrassier-maçon (THEME=terrassement) ---------- */
+html[data-theme="terrassement"] {
+  --c-ground: #e5d6bc;          /* strate 1, sable */
+  --c-surface: #f3eadb;         /* champs du formulaire */
+  --c-ink: #211a15;             /* 12.0 sur le sable */
+  --c-muted: #56493e;           /* 6.1, sur le sable seulement */
+  --c-line: #c7b79c;
+  --c-accent: #7a3a1a;          /* pas d'accent vif : la force vient des aplats de terre */
+  --c-accent-ink: #7a3a1a;      /* 6.0 */
+  --c-band: #2a201a;            /* strate 4, terre */
+  --c-on-band: #efe5d3;         /* 12.7 */
+  --c-on-band-muted: #c8b9a3;   /* 8.3 */
+  --c-accent-on-band: #e39a63;  /* 6.9 */
+  --c-strata-2: #b9ae9c;        /* gravier : texte --c-ink seulement (7.9) */
+  --c-strata-3: #8c4a2b;        /* argile : texte --c-on-band seulement (5.4) */
+  --c-num: var(--c-ink);
+  --photo-filter: none;
+  --radius-sm: 0;
+  --font-serif: "Hepta Slab", Rockwell, Georgia, serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@layer base {
+  [data-theme="paysage"] :is(h1, h2) { font-weight: 400; }
+  [data-theme="paysage"] h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.01em; }
+  [data-theme="paysage"] h2 { letter-spacing: 0; }
+
+  [data-theme="electricite"] :is(h1, h2):not(.font-sans) { font-weight: 800; font-stretch: 66%; text-transform: uppercase; letter-spacing: 0; }
+  [data-theme="electricite"] h1:not(.font-sans) { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.92; }
+  [data-theme="electricite"] h2:not(.font-sans) { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 0.95; }
+
+  [data-theme="terrassement"] :is(h1, h2):not(.font-sans) { font-weight: 800; letter-spacing: -0.01em; }
+  [data-theme="terrassement"] h1:not(.font-sans) { font-size: clamp(2.25rem, 6.5vw, 6rem); line-height: 0.95; overflow-wrap: break-word; hyphens: auto; }
+  [data-theme="terrassement"] h2:not(.font-sans) { line-height: 1; }
+}
+
+@layer components {
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .smallcaps { font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-weight: 700; }
+  /* Panneau étiquette (paysage) : posé sur la photo, angles droits. */
+  .label-panel { background: var(--c-surface); color: var(--c-ink); }
+  /* Bandeau horizontal à défilement natif (paysage) : clavier, molette, doigt ; aucun défilement automatique. */
+  .strip { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 1rem; scrollbar-color: var(--c-ink) transparent; scroll-padding-inline: 1rem; }
+  .strip-list { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 22rem); gap: 1.25rem; }
+  .strip-list > * { scroll-snap-align: start; }
+  /* Strates (terrassement) : sable, gravier, argile, terre. */
+  .strata-1 { background: var(--c-ground); color: var(--c-ink); --s-muted: var(--c-muted); --s-link: var(--c-accent-ink); }
+  .strata-2 { background: var(--c-strata-2); color: var(--c-ink); --s-muted: var(--c-ink); --s-link: var(--c-ink); }
+  .strata-3 { background: var(--c-strata-3); color: var(--c-on-band); --s-muted: var(--c-on-band); --s-link: var(--c-on-band); }
+  .strata-4 { background: var(--c-band); color: var(--c-on-band); --s-muted: var(--c-on-band-muted); --s-link: var(--c-accent-on-band); }
+  :is(.strata-3, .strata-4) :focus-visible { outline-color: var(--c-on-band); }
+  .strata-2 :focus-visible { outline-color: var(--c-ink); }
+}

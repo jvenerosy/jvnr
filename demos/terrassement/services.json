@@ -1,0 +1,70 @@
+[
+  {
+    "id": "terrassement-vrd",
+    "title": "Terrassement et VRD",
+    "short": "Décapage, fouilles et tranchées pour préparer le terrain et raccorder la maison aux réseaux.",
+    "description": "Nous décapons la terre végétale, creusons les fouilles aux cotes du plan et ouvrons les tranchées des réseaux (eau, électricité, assainissement). VRD veut dire voirie et réseaux divers : tout ce qui relie la maison à la rue.",
+    "items": [
+      "Décapage de la terre végétale",
+      "Fouilles en rigole ou en pleine masse",
+      "Tranchées eau, électricité, assainissement",
+      "Évacuation ou régalage des terres"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1759950345011-ee5a96640e00?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Mini-pelle jaune qui creuse une tranchée dans un terrain herbeux"
+    },
+    "priceFrom": 2500
+  },
+  {
+    "id": "fondations-dalles",
+    "title": "Fondations et dalles",
+    "short": "Semelles filantes, hérisson et dalle en béton armé : la base de l’extension ou de la maison.",
+    "description": "Les semelles filantes sont des bandes de béton armé coulées au fond des fouilles, sous les murs. Le hérisson est une couche de cailloux compactés qui draine sous la dalle. Nous ferraillons, coffrons et coulons, puis la dalle est talochée.",
+    "items": [
+      "Semelles filantes",
+      "Hérisson et film polyane",
+      "Ferraillage et coulage de la dalle",
+      "Dalle de garage ou d’abri"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1673978484202-ea21a0750148?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Béton coulé sur le ferraillage d’une dalle"
+    },
+    "priceFrom": 4500
+  },
+  {
+    "id": "maconnerie",
+    "title": "Maçonnerie",
+    "short": "Extensions, murs et murets de clôture, en parpaing ou en pierre.",
+    "description": "Nous montons les murs d’extension en parpaing, les murs de clôture et les murets en pierre. Une ouverture dans un mur porteur se fait avec un linteau dimensionné et un étaiement pendant les travaux.",
+    "items": [
+      "Extension en parpaing",
+      "Murs de clôture et murets en pierre",
+      "Ouverture dans un mur porteur",
+      "Enduits et chaperons"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1586417753090-9058c92b350d?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Mur en pierres maçonnées aux joints apparents"
+    },
+    "priceFrom": 6000
+  },
+  {
+    "id": "amenagements-exterieurs",
+    "title": "Aménagements extérieurs",
+    "short": "Cours, allées, drainage et enrochement pour un terrain propre et sec.",
+    "description": "Le drainage est un tuyau perforé posé dans des graviers qui récupère l’eau autour de la maison. L’enrochement retient un talus avec de gros blocs de pierre. Nous réalisons aussi cours et allées en pavés ou en béton.",
+    "items": [
+      "Cours et allées pavées ou en béton",
+      "Drainage périphérique",
+      "Enrochement de talus",
+      "Bordures et caniveaux"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1792284085022-e736f9db3d9b?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Cour pavée à joints engazonnés devant un portail"
+    },
+    "priceFrom": 3000
+  }
+]

@@ -232,3 +232,128 @@ content:
         fields:
           - { name: label, label: Texte affiché, type: string, required: true }
           - { name: value, label: Code interne, type: string, required: true, pattern: '^[a-z0-9-]+$' }
+
+  - name: libelles
+    label: Textes du site (titres, boutons, formulaire)
+    type: file
+    path: content/libelles.json
+    description: Titres de sections et libellés propres au métier. Tous obligatoires.
+    fields:
+      - name: nav
+        label: Menu et boutons
+        type: object
+        fields:
+          - { name: home, label: "Lien « Accueil » (menu mobile)", type: string, required: true }
+          - { name: services, label: "Lien vers les services", type: string, required: true }
+          - { name: realisations, label: "Lien vers les réalisations", type: string, required: true }
+          - { name: entreprise, label: "Lien vers l’entreprise", type: string, required: true }
+          - { name: zone, label: "Lien vers la zone", type: string, required: true }
+          - { name: quote, label: "Bouton de devis", type: text, required: true }
+          - { name: quoteShort, label: "Bouton de devis court (mobile)", type: string, required: true }
+          - { name: call, label: "Bouton d’appel (mobile)", type: string, required: true }
+      - name: accueil
+        label: Page d’accueil
+        type: object
+        fields:
+          - { name: metaTitle, label: "Titre pour Google (onglet du navigateur)", type: string, required: true }
+          - { name: metaDescription, label: "Description pour Google ({name}, {area} et {tagline} sont remplacés)", type: text, required: true }
+          - { name: secondaryButton, label: "Second bouton du haut de page", type: string, required: true }
+          - { name: areaLabel, label: "Libellé « Zone d’intervention »", type: string, required: true }
+          - { name: phoneLabel, label: "Libellé « Téléphone »", type: string, required: true }
+          - { name: servicesTitle, label: "Titre de la section services", type: string, required: true }
+          - { name: servicesLink, label: "Lien vers le détail des services", type: string, required: true }
+          - { name: projectsTitle, label: "Titre de la section réalisations", type: string, required: true }
+          - { name: projectsLink, label: "Lien vers toutes les réalisations", type: string, required: true }
+          - { name: stepsTitle, label: "Titre des étapes", type: string, required: true }
+          - { name: commitmentsTitle, label: "Titre des engagements", type: string, required: true }
+          - { name: zoneTitle, label: "Titre de la zone", type: string, required: true }
+          - { name: zoneLink, label: "Lien vers la zone", type: string, required: true }
+          - { name: zoneSector, label: "En-tête « Secteur »", type: string, required: true }
+          - { name: zoneCities, label: "En-tête « Communes »", type: string, required: true }
+      - name: services
+        label: Page Services
+        type: object
+        fields:
+          - { name: metaTitle, label: "Titre pour Google (onglet du navigateur)", type: string, required: true }
+          - { name: metaDescription, label: "Description pour Google ({name}, {area} et {tagline} sont remplacés)", type: text, required: true }
+          - { name: eyebrow, label: "Petit surtitre", type: string, required: true }
+          - { name: title, label: "Grand titre", type: string, required: true }
+          - { name: intro, label: "Phrase d’introduction ({area} est remplacé)", type: text, required: true }
+          - { name: itemsTitle, label: "Titre de la liste des prestations", type: string, required: true }
+          - { name: priceFrom, label: "Mention « à partir de »", type: string, required: true }
+          - { name: tableService, label: "En-tête de colonne « Prestation »", type: string, required: true }
+          - { name: tableItems, label: "En-tête de colonne « Ce qui est compris »", type: string, required: true }
+      - name: realisations
+        label: Page Réalisations
+        type: object
+        fields:
+          - { name: metaTitle, label: "Titre pour Google (onglet du navigateur)", type: string, required: true }
+          - { name: metaDescription, label: "Description pour Google ({name}, {area} et {tagline} sont remplacés)", type: text, required: true }
+          - { name: title, label: "Grand titre", type: string, required: true }
+          - { name: intro, label: "Phrase d’introduction ({area} est remplacé)", type: text, required: true }
+          - { name: cityLabel, label: "Libellé « Commune »", type: string, required: true }
+          - { name: typeLabel, label: "Libellé « Type »", type: string, required: true }
+          - { name: beforeAfterTitle, label: "Titre du comparateur avant / après", type: string, required: true }
+          - { name: beforeAfterHint, label: "Aide du comparateur", type: string, required: true }
+      - name: entreprise
+        label: Page L’entreprise
+        type: object
+        fields:
+          - { name: metaTitle, label: "Titre pour Google (onglet du navigateur)", type: string, required: true }
+          - { name: metaDescription, label: "Description pour Google ({name}, {area} et {tagline} sont remplacés)", type: text, required: true }
+          - { name: title, label: "Grand titre", type: string, required: true }
+          - { name: intro, label: "Phrase d’introduction ({area} est remplacé)", type: text, required: true }
+          - { name: quote, label: "Citation", type: text, required: true }
+          - { name: quoteText, label: "Texte sous la citation", type: text, required: true }
+          - { name: stepsTitle, label: "Titre des étapes", type: string, required: true }
+          - { name: commitmentsTitle, label: "Titre des engagements", type: string, required: true }
+      - name: zone
+        label: Page Zone d’intervention
+        type: object
+        fields:
+          - { name: metaTitle, label: "Titre pour Google (onglet du navigateur)", type: string, required: true }
+          - { name: metaDescription, label: "Description pour Google ({name}, {area} et {tagline} sont remplacés)", type: text, required: true }
+          - { name: title, label: "Grand titre", type: string, required: true }
+          - { name: intro, label: "Phrase d’introduction ({area} est remplacé)", type: text, required: true }
+          - { name: missingBefore, label: "Phrase « commune absente », avant le téléphone", type: string, required: true }
+          - { name: missingAfter, label: "Phrase « commune absente », après le téléphone", type: string, required: true }
+      - name: cta
+        label: Bandeau « contact » en bas des pages
+        type: object
+        fields:
+          - { name: title, label: "Titre", type: string, required: true }
+          - { name: text, label: "Texte", type: text, required: true }
+          - { name: phoneLabel, label: "Libellé au-dessus du téléphone", type: string, required: true }
+      - name: devis
+        label: Formulaire de devis
+        type: object
+        fields:
+          - { name: metaTitle, label: "Titre pour Google (onglet du navigateur)", type: string, required: true }
+          - { name: metaDescription, label: "Description pour Google ({name}, {area} et {tagline} sont remplacés)", type: text, required: true }
+          - { name: title, label: "Grand titre", type: string, required: true }
+          - { name: intro, label: "Phrase d’introduction ({area} est remplacé)", type: text, required: true }
+          - { name: city, label: "Champ « commune »", type: string, required: true }
+          - { name: workType, label: "Champ « type de travaux »", type: string, required: true }
+          - { name: workTypeOther, label: "Choix « autre »", type: string, required: true }
+          - { name: description, label: "Champ « description »", type: string, required: true }
+          - { name: descriptionHint, label: "Aide du champ description", type: text, required: true }
+          - { name: delay, label: "Question « délai »", type: string, required: true }
+          - { name: budget, label: "Question « budget »", type: string, required: true }
+          - { name: submit, label: "Bouton d’envoi", type: string, required: true }
+          - { name: nextTitle, label: "Titre « ce qui se passe ensuite »", type: string, required: true }
+          - { name: callPrompt, label: "Phrase avant le téléphone", type: string, required: true }
+          - { name: successTitle, label: "Titre après envoi", type: string, required: true }
+          - { name: successText, label: "Texte après envoi", type: text, required: true }
+          - { name: errorCity, label: "Erreur : commune manquante", type: string, required: true }
+          - { name: errorWorkType, label: "Erreur : type non choisi", type: string, required: true }
+          - { name: errorDelay, label: "Erreur : délai non choisi", type: string, required: true }
+          - { name: errorBudget, label: "Erreur : budget non choisi", type: text, required: true }
+          - { name: summaryCity, label: "Nom court du champ commune (liste d’erreurs)", type: string, required: true }
+          - { name: summaryDelay, label: "Nom court du champ délai (liste d’erreurs)", type: string, required: true }
+          - { name: summaryBudget, label: "Nom court du champ budget (liste d’erreurs)", type: string, required: true }
+      - name: legal
+        label: Pages légales
+        type: object
+        fields:
+          - { name: photos, label: "Mention sur les photos (mentions légales)", type: text, required: true }
+          - { name: dataCollected, label: "Données collectées (confidentialité)", type: text, required: true }

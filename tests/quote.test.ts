@@ -70,3 +70,10 @@ test('avant/après facultatif mais complet', () => {
   assert.equal(checkContent({ ...base, entreprise: { ...base.entreprise, beforeAfter: { before: ok, after: { src: '', alt: '' } } } }).length, 2);
   assert.deepEqual(checkContent({ ...base, entreprise: { ...base.entreprise, beforeAfter: { before: ok, after: ok } } }), []);
 });
+
+test('messages du formulaire adaptés au métier (content/libelles.json)', () => {
+  const e = validateQuote({ ...valid, city: '', workType: '' }, opt, { city: 'Indiquez la commune du terrain.', workType: 'Choisissez le type de projet.' });
+  assert.equal(e.city, 'Indiquez la commune du terrain.');
+  assert.equal(e.workType, 'Choisissez le type de projet.');
+  assert.equal(validateQuote({ ...valid, delay: '' }, opt).delay, 'Choisissez un délai souhaité.');
+});

@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "realisations": "Réalisations",
+    "entreprise": "L’entreprise",
+    "zone": "Zone d’intervention",
+    "quote": "Demander un devis",
+    "quoteShort": "Devis",
+    "call": "Appeler"
+  },
+  "accueil": {
+    "metaTitle": "Terrassement et maçonnerie en Seine-et-Marne",
+    "metaDescription": "{name} : {tagline} en {area}. Demandez votre devis en quelques minutes.",
+    "secondaryButton": "Voir nos réalisations",
+    "areaLabel": "Zone d’intervention",
+    "phoneLabel": "Téléphone",
+    "servicesTitle": "Du terrain nu à la dalle",
+    "servicesLink": "Détail des prestations →",
+    "projectsTitle": "Chantiers récents",
+    "projectsLink": "Toutes les réalisations →",
+    "stepsTitle": "Comment se déroule un chantier",
+    "commitmentsTitle": "Nos engagements sur le chantier",
+    "zoneTitle": "Où nous intervenons",
+    "zoneLink": "Toute la zone d’intervention →",
+    "zoneSector": "Secteur",
+    "zoneCities": "Communes"
+  },
+  "services": {
+    "metaTitle": "Terrassement, fondations, maçonnerie",
+    "metaDescription": "Terrassement, VRD, fondations, dalles, maçonnerie et aménagements extérieurs en {area}.",
+    "eyebrow": "Services",
+    "title": "Terrassement, fondations, maçonnerie",
+    "intro": "Quatre métiers qui se suivent sur un chantier : creuser, fonder, monter, aménager.",
+    "itemsTitle": "Prestations",
+    "priceFrom": "à partir de",
+    "tableService": "Prestation",
+    "tableItems": "Ce qui est compris"
+  },
+  "realisations": {
+    "metaTitle": "Nos réalisations",
+    "metaDescription": "Chantiers de terrassement et de maçonnerie de {name} en {area}.",
+    "title": "Des chantiers près de chez vous",
+    "intro": "Dalles, tranchées, plateformes et murs : voici le type de chantiers que nous réalisons.",
+    "cityLabel": "Commune",
+    "typeLabel": "Type",
+    "beforeAfterTitle": "Avant, après",
+    "beforeAfterHint": "Faites glisser le curseur (souris, doigt ou flèches du clavier) pour comparer."
+  },
+  "entreprise": {
+    "metaTitle": "L’entreprise",
+    "metaDescription": "{name}, terrassement et maçonnerie en {area} : méthode et engagements.",
+    "title": "Une entreprise de terrain",
+    "intro": "Nous travaillons en {area} pour des particuliers qui font construire, agrandir ou aménager.",
+    "quote": "« Ce qu’on ne voit plus une fois la maison finie, c’est ce qui la tient. Nous prenons le temps de bien le faire. »",
+    "quoteText": "Fouilles aux bonnes cotes, ferraillage vérifié avant coulage, terres gérées comme prévu.",
+    "stepsTitle": "Comment se déroule un chantier",
+    "commitmentsTitle": "Nos engagements, en détail"
+  },
+  "zone": {
+    "metaTitle": "Zone d’intervention : nord et centre Seine-et-Marne",
+    "metaDescription": "Communes desservies par {name} en {area}.",
+    "title": "Nous intervenons en {area}",
+    "intro": "Voici les principales communes où nous travaillons.",
+    "missingBefore": "Votre commune n’est pas dans la liste ? Appelez-nous au",
+    "missingAfter": ": selon l’accès et la distance, nous pouvons généralement venir."
+  },
+  "cta": {
+    "title": "Parlez-nous de votre terrain",
+    "text": "Décrivez votre projet en quelques minutes ou appelez-nous : nous venons voir le terrain et vous remettons un devis détaillé.",
+    "phoneLabel": "Par téléphone"
+  },
+  "devis": {
+    "metaTitle": "Demande de devis",
+    "metaDescription": "Demandez votre devis de terrassement ou de maçonnerie. {name}, {area}.",
+    "title": "Décrivez votre projet",
+    "intro": "Deux minutes suffisent. Nous vous rappelons pour en parler et venir voir le terrain.",
+    "city": "Commune du terrain",
+    "workType": "Type de travaux",
+    "workTypeOther": "Autre / je ne sais pas",
+    "description": "Description du projet",
+    "descriptionHint": "Nature du projet (extension, maison, mur, allée…), surface approximative, accès au terrain…",
+    "delay": "Délai souhaité",
+    "budget": "Budget envisagé",
+    "submit": "Envoyer ma demande",
+    "nextTitle": "Ce qui se passe ensuite",
+    "callPrompt": "Vous préférez appeler ?",
+    "successTitle": "Merci, votre demande est bien envoyée",
+    "successText": "Nous vous rappelons rapidement pour en parler. En cas d’urgence :",
+    "errorCity": "Indiquez la commune où se situe le terrain.",
+    "errorWorkType": "Choisissez le type de travaux.",
+    "errorDelay": "Choisissez un délai souhaité.",
+    "errorBudget": "Choisissez une tranche de budget, ou « Je ne sais pas encore ».",
+    "summaryCity": "Commune",
+    "summaryDelay": "Délai",
+    "summaryBudget": "Budget"
+  },
+  "legal": {
+    "photos": "Les photographies proviennent d’Unsplash et sont utilisées selon la licence Unsplash ; elles ne représentent pas des chantiers réels.",
+    "dataCollected": "Le formulaire de demande de devis recueille : nom, téléphone, adresse e-mail, commune du chantier, type de travaux, description, délai et budget envisagés."
+  }
+}

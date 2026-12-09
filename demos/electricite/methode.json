@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "title": "Appel et diagnostic",
+      "text": "Vous décrivez la panne ou le projet. Nous posons les questions utiles et fixons un passage."
+    },
+    {
+      "title": "Devis écrit",
+      "text": "Sur place, nous relevons l’installation et remettons un devis poste par poste."
+    },
+    {
+      "title": "Intervention",
+      "text": "Coupure, travaux, remise sous tension. Les gravats sont évacués le jour même."
+    },
+    {
+      "title": "Essais et remise",
+      "text": "Essais en votre présence, schéma et repérage du tableau remis."
+    }
+  ],
+  "commitments": [
+    {
+      "title": "Prix de départ affichés",
+      "text": "Chaque prestation a un prix de départ visible sur ce site."
+    },
+    {
+      "title": "Devis écrit avant travaux",
+      "text": "Aucun travail engagé sans votre accord sur un devis."
+    },
+    {
+      "title": "Essais en votre présence",
+      "text": "Chaque circuit est testé avant notre départ."
+    },
+    {
+      "title": "Tableau repéré",
+      "text": "Chaque disjoncteur est étiqueté, le schéma vous est remis."
+    },
+    {
+      "title": "Chantier rangé",
+      "text": "Protection des sols, gravats évacués le jour même."
+    }
+  ]
+}

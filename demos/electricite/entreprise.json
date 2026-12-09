@@ -1,0 +1,38 @@
+{
+  "name": "Courtel Électricité",
+  "tagline": "Dépannage, mise aux normes, rénovation électrique et bornes de recharge",
+  "phone": "01 00 00 00 02",
+  "email": "contact@example.fr",
+  "area": "Melun, Sénart et sud Seine-et-Marne",
+  "demoNotice": "Site de démonstration — entreprise fictive",
+  "legal": {
+    "publisher": "[Nom du développeur web, éditeur du site de démonstration]",
+    "publisherContact": "contact@example.fr",
+    "host": "[Nom, adresse et téléphone de l’hébergeur]"
+  },
+  "logo": "",
+  "heroTitle": "Électricité, dépannage et mise aux normes en Seine-et-Marne",
+  "heroSubtitle": "Particuliers et petits commerces. Prix de départ affichés, devis écrit avant toute intervention.",
+  "heroImage": {
+    "src": "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=2000&q=65",
+    "alt": "Mains gantées qui contrôlent un tableau électrique au testeur"
+  },
+  "aboutImage": {
+    "src": "https://images.unsplash.com/photo-1661997490456-b6884819b35e?auto=format&fit=crop&w=1400&q=65",
+    "alt": "Mains d’électricien tenant un outil isolé"
+  },
+  "beforeAfter": {
+    "before": {
+      "src": "",
+      "alt": ""
+    },
+    "after": {
+      "src": "",
+      "alt": ""
+    }
+  },
+  "priceNote": "Prix indicatifs d’exemple (TTC, hors matériel spécifique) : le montant réel figure sur le devis.",
+  "noindex": true,
+  "footerNote": "Photos : Unsplash. Site de démonstration — entreprise fictive.",
+  "demoGalleryNote": "Interventions présentées à titre d’exemple : chantiers fictifs, photos d’illustration."
+}

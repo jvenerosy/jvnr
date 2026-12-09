@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Haie de charmes reprise et taillée",
+    "service": "Taille de haie",
+    "city": "Tournan-en-Brie",
+    "description": "Une haie laissée libre pendant trois ans, ramenée à 1,80 m en deux tailles et regarnie dans les trous.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1784641337536-329644723325?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Haie basse taillée au carré devant une maison en pierre"
+    }
+  },
+  {
+    "title": "Prairie fleurie à la place d’une pelouse",
+    "service": "Création",
+    "city": "Lésigny",
+    "description": "Une partie de la pelouse retournée et semée en prairie de fleurs locales, fauchée une fois par an.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1592290435338-682c400cb6f8?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Prairie fleurie de bleuets et de coquelicots"
+    }
+  },
+  {
+    "title": "Potager en carrés surélevés",
+    "service": "Création",
+    "city": "Brie-Comte-Robert",
+    "description": "Six carrés en bois remplis de terreau et de compost, allées en copeaux entre les carrés.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Carrés potagers en bois plantés de salades"
+    }
+  },
+  {
+    "title": "Allée de gravier sous pergola",
+    "service": "Allées et bordures",
+    "city": "Ozoir-la-Ferrière",
+    "description": "Allée en gravier stabilisé sous une pergola de vigne, bordures acier de chaque côté.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1777297821410-78556bdcd6af?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Allée de gravier sous une pergola couverte de vigne"
+    }
+  },
+  {
+    "title": "Haie de thuyas remise d’aplomb",
+    "service": "Taille de haie",
+    "city": "Pontault-Combault",
+    "description": "Taille des faces et du dessus d’une haie de 40 mètres, déchets broyés et évacués.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1599151893427-e09096e38d6d?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Haie dense taillée droite sous un ciel blanc"
+    }
+  },
+  {
+    "title": "Élagage d’un chêne au-dessus d’une toiture",
+    "service": "Élagage",
+    "city": "Fontenay-Trésigny",
+    "description": "Réduction des branches qui frottaient le toit, travail en grimpe, sans étêter l’arbre.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1626828476637-5bd713ef9f22?auto=format&fit=crop&w=1400&q=65",
+      "alt": "Élagueur encordé dans un grand arbre"
+    }
+  }
+]

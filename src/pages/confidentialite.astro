@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { company } from '../lib/content';
+import { company, labels as l } from '../lib/content';
 ---
 <Base title="Politique de confidentialité" description={`Politique de confidentialité du site ${company.name}.`}>
   <PageHeader title="Politique de confidentialité" />
@@ -10,7 +10,7 @@ import { company } from '../lib/content';
       <p class="border-l-2 border-accent pl-5 !text-ink"><strong>{company.demoNotice}.</strong> Le formulaire de devis simule l’envoi : aucune donnée saisie n’est transmise ni conservée.</p>
     )}
     <h2>Données collectées</h2>
-    <p>Le formulaire de demande de devis recueille : nom, téléphone, adresse e-mail, commune du chantier, type de travaux, description, délai et budget envisagés.</p>
+    <p>{l.legal.dataCollected}</p>
     <h2>Finalité</h2>
     <p>Ces données servent uniquement à vous recontacter au sujet de votre demande et à préparer un devis. Elles ne sont ni vendues ni cédées.</p>
     <h2>Durée de conservation</h2>

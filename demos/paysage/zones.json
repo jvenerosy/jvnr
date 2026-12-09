@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Brie",
+    "cities": [
+      "Brie-Comte-Robert",
+      "Tournan-en-Brie",
+      "Fontenay-Trésigny",
+      "Lésigny",
+      "Chevry-Cossigny",
+      "Gretz-Armainvilliers"
+    ]
+  },
+  {
+    "name": "Val Maubuée et Pontault",
+    "cities": [
+      "Pontault-Combault",
+      "Roissy-en-Brie",
+      "Ozoir-la-Ferrière",
+      "Émerainville",
+      "Croissy-Beaubourg"
+    ]
+  },
+  {
+    "name": "Sénart",
+    "cities": [
+      "Combs-la-Ville",
+      "Moissy-Cramayel",
+      "Lieusaint",
+      "Savigny-le-Temple",
+      "Réau"
+    ]
+  }
+]

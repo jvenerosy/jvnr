@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Les trois autres templates (THEME=paysage, electricite, terrassement) : variables, polices, styles propres. */
+@import "./themes.css";
 
 /* Polices auto-hébergées, SIL Open Font License 1.1 (public/fonts/OFL-*.txt), sous-ensemble latin (fontsource). */
 @font-face {
@@ -32,6 +34,9 @@
   --c-on-band: #e9e4da;
   --c-on-band-muted: #b9b3a8;
   --c-accent-on-band: #e0a872;
+  /* Chiffres décoratifs (numéros d'étapes, de services) : --c-accent si son contraste le permet. */
+  --c-num: var(--c-accent);
+  --photo-filter: sepia(0.08) saturate(0.95);
 }
 
 @theme {
@@ -46,6 +51,7 @@
   --color-on-band: var(--c-on-band);
   --color-on-band-muted: var(--c-on-band-muted);
   --color-accent-on-band: var(--c-accent-on-band);
+  --color-num: var(--c-num);
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --radius-sm: 2px;
@@ -65,7 +71,7 @@
   .on-band :focus-visible { outline-color: var(--c-on-band); }
   img { max-width: 100%; height: auto; }
   /* Même traitement pour toutes les photos : légèrement réchauffées. */
-  .photo { filter: sepia(0.08) saturate(0.95); }
+  .photo { filter: var(--photo-filter); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
