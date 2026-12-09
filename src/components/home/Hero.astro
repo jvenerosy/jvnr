@@ -27,17 +27,19 @@ const cells = services.slice(0, 4);
 </>)}
 
 {theme.hero === 'photo-label' && (<>
-  <!-- Paysage : photo bord à bord, étiquette de pépinière posée en bas à gauche (sous la photo sur mobile) -->
-  <section class="relative">
-    <img src={hero.src} alt={hero.alt} width="1800" height="1200" fetchpriority="high" class="photo block h-[28svh] w-full object-cover sm:h-[45svh] lg:h-[calc(100svh-7.5rem)] lg:min-h-[34rem]" />
-    <div class="wrap lg:absolute lg:inset-x-0 lg:bottom-10">
-      <div class="label-panel -mx-4 px-4 py-8 sm:-mx-8 sm:px-8 lg:mx-0 lg:w-7/12 lg:p-10">
+  <!-- Paysage : photo bord à bord (≤ 70svh, cadrée bas sans ciel vide), grande étiquette de pépinière
+       posée en bas à gauche (collée sous la photo sur mobile). -->
+  <section class="relative lg:flex lg:min-h-[min(70svh,42rem)] lg:items-end lg:pt-14">
+    <img src={hero.src} alt={hero.alt} width="1800" height="1200" fetchpriority="high" class="photo block h-[28svh] w-full object-cover object-[center_75%] sm:h-[40svh] lg:absolute lg:inset-x-0 lg:top-0 lg:h-[calc(100%-3rem)]" />
+    <div class="wrap relative">
+      <div class="label-panel -mx-4 px-4 py-7 sm:-mx-8 sm:px-8 lg:mx-0 lg:w-7/12 lg:px-12 lg:py-10">
         <h1>{company.heroTitle}</h1>
-        <p class="mt-5 text-lg text-muted">{company.heroSubtitle}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <p class="mt-4 text-lg text-muted lg:mt-5 lg:text-xl">{company.heroSubtitle}</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-7">
           <a href="/devis/" class="btn btn-primary">{l.nav.quote}</a>
           <a href="/realisations/" class="btn btn-secondary">{l.accueil.secondaryButton}</a>
         </div>
+        <p class="mt-6 hidden items-center gap-3 border-t border-line pt-5 sm:flex"><Icon name="phone" size={20} class="text-accent-ink" /><span class="text-muted">{l.accueil.phoneLabel}</span><a href={company.phoneHref} class="num link-draw font-serif text-2xl">{company.phone}</a></p>
       </div>
     </div>
   </section>
