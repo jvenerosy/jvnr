@@ -28,10 +28,15 @@ export function isImageSrc(v: string): boolean {
 
 type Img = { src: string; alt: string };
 type ContentToCheck = {
-  entreprise: { name: string; phone: string; email: string; logo?: string; heroImage: Img; aboutImage: Img; beforeAfter: { before: Img; after: Img } };
+  entreprise: { name: string; phone: string; email: string; logo?: string; heroImage: Img; aboutImage: Img; beforeAfter?: { before?: Img; after?: Img } };
   services: { id: string; title: string; priceFrom: unknown; image: Img }[];
   realisations: { title: string; city: string; image: Img }[];
 };
+
+/** L'avant/après ne s'affiche que si les deux photos (de la même pièce) sont renseignées. */
+export function hasBeforeAfter(b?: { before?: Img; after?: Img }): boolean {
+  return Boolean(b?.before?.src?.trim() && b?.after?.src?.trim());
+}
 
 /** Vérifie les fichiers de /content ; renvoie la liste des erreurs lisibles (vide = OK). */
 export function checkContent(c: ContentToCheck): string[] {
@@ -47,8 +52,11 @@ export function checkContent(c: ContentToCheck): string[] {
   if (e.logo && !isImageSrc(e.logo)) errs.push('entreprise.json : logo invalide (https://… ou /images/…).');
   img('entreprise.json heroImage', e.heroImage);
   img('entreprise.json aboutImage', e.aboutImage);
-  img('entreprise.json beforeAfter.before', e.beforeAfter?.before);
-  img('entreprise.json beforeAfter.after', e.beforeAfter?.after);
+  // Avant/après facultatif (masqué si vide) ; s'il est rempli, les deux photos sont exigées.
+  if (hasBeforeAfter(e.beforeAfter) || e.beforeAfter?.before?.src || e.beforeAfter?.after?.src) {
+    img('entreprise.json beforeAfter.before', e.beforeAfter?.before);
+    img('entreprise.json beforeAfter.after', e.beforeAfter?.after);
+  }
   const ids = new Set<string>();
   c.services.forEach((s, i) => {
     const w = `services.json n°${i + 1} (${s.title})`;

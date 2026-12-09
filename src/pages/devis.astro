@@ -1,26 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { company, quoteOptions as o } from '../lib/content';
+import { company, steps, quoteOptions as o } from '../lib/content';
 
-const field = 'mt-2 block w-full min-h-12 rounded-md border border-ink/30 bg-white px-4 py-3 text-base aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-700';
+const field = 'mt-2 block w-full min-h-12 rounded-sm border border-ink/40 bg-surface px-4 py-3 text-base aria-[invalid=true]:border-red-800 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-800';
 const label = 'block font-semibold';
 const err = 'mt-2 text-sm font-medium text-red-800 empty:hidden';
-const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-3 has-[:checked]:border-accent has-[:checked]:bg-accent-soft/60';
+const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm border border-ink/25 bg-surface px-4 py-3 has-[:checked]:border-ink has-[:checked]:ring-1 has-[:checked]:ring-ink';
 ---
 <Base title="Demande de devis" description={`Demandez votre devis de rénovation en quelques minutes. ${company.name}, ${company.area}.`}>
-  <PageHeader eyebrow="Demande de devis" title="Décrivez votre projet" intro="Deux minutes suffisent. Nous vous rappelons pour en parler et organiser une visite si besoin.">
-    <p class="mt-4 text-muted">Vous préférez appeler ? <a href={company.phoneHref} class="font-semibold text-accent underline underline-offset-4">{company.phone}</a></p>
+  <PageHeader title="Décrivez votre projet" intro="Deux minutes suffisent. Nous vous rappelons pour en parler et organiser une visite si besoin.">
   </PageHeader>
 
-  <section class="section">
-    <div class="container-site max-w-3xl">
-      <div id="form-errors" class="mb-8 hidden rounded-lg border border-red-700 bg-red-50 p-5 text-red-900" tabindex="-1" role="alert">
+  <section class="wrap pb-20 sm:pb-28">
+    <div class="grid12 gap-y-12">
+    <div class="lg:col-span-8">
+      <div id="form-errors" class="mb-8 hidden rounded-sm border border-red-800 bg-surface p-5 text-red-900" tabindex="-1" role="alert">
         <h2 class="font-sans text-lg font-semibold">Merci de corriger les points suivants :</h2>
         <ul class="mt-3 list-disc space-y-1 pl-6"></ul>
       </div>
 
-      <form id="quote-form" class="card space-y-8 p-6 sm:p-10" novalidate>
+      <form id="quote-form" class="space-y-8" novalidate>
         <p class="text-sm text-muted">Tous les champs sont obligatoires.</p>
 
         <div class="grid gap-8 sm:grid-cols-2">
@@ -64,7 +64,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
         <fieldset aria-describedby="delay-error">
           <legend class={label}>Délai souhaité</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            {o.delays.map((d) => <label class={choice}><input type="radio" name="delay" value={d.value} class="h-5 w-5 accent-accent" />{d.label}</label>)}
+            {o.delays.map((d) => <label class={choice}><input type="radio" name="delay" value={d.value} class="h-5 w-5 accent-ink" />{d.label}</label>)}
           </div>
           <p id="delay-error" class={err}></p>
         </fieldset>
@@ -72,7 +72,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
         <fieldset aria-describedby="budget-error">
           <legend class={label}>Budget envisagé</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            {o.budgets.map((b) => <label class={choice}><input type="radio" name="budget" value={b.value} class="h-5 w-5 accent-accent" />{b.label}</label>)}
+            {o.budgets.map((b) => <label class={choice}><input type="radio" name="budget" value={b.value} class="h-5 w-5 accent-ink" />{b.label}</label>)}
           </div>
           <p id="budget-error" class={err}></p>
         </fieldset>
@@ -85,8 +85,8 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
 
         <div>
           <label class="flex cursor-pointer items-start gap-3">
-            <input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-accent" aria-describedby="consent-error" />
-            <span>J’accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande. <a href="/confidentialite/" class="text-accent underline underline-offset-4">Politique de confidentialité</a></span>
+            <input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-ink" aria-describedby="consent-error" />
+            <span>J’accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande. <a href="/confidentialite/" class="link">Politique de confidentialité</a></span>
           </label>
           <p id="consent-error" class={err}></p>
         </div>
@@ -94,13 +94,29 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
         <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">Envoyer ma demande</button>
       </form>
 
-      <div id="quote-success" class="card hidden p-8 text-center sm:p-12" tabindex="-1" role="status">
-        <p class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-2xl text-accent-dark" aria-hidden="true">✓</p>
-        <h2 class="mt-6 text-3xl">Merci, votre demande est bien envoyée</h2>
-        <p class="mt-4 text-lg text-muted">Nous vous rappelons rapidement pour en parler. En cas d’urgence : <a href={company.phoneHref} class="font-semibold text-accent underline underline-offset-4">{company.phone}</a>.</p>
+      <div id="quote-success" class="hidden border-t border-ink pt-8" tabindex="-1" role="status">
+        <h2>Merci, votre demande est bien envoyée</h2>
+        <p class="mt-4 text-lg text-muted">Nous vous rappelons rapidement pour en parler. En cas d’urgence : <a href={company.phoneHref} class="link num">{company.phone}</a>.</p>
         <p class="mt-6 text-sm text-muted">Site de démonstration : aucune donnée n’a réellement été transmise.</p>
         <a href="/" class="btn btn-secondary mt-8">Retour à l’accueil</a>
       </div>
+    </div>
+
+    <aside class="lg:col-span-4 lg:pl-8" aria-labelledby="next-title">
+      <div class="border-t border-ink pt-6 lg:sticky lg:top-28">
+        <h2 id="next-title" class="font-sans text-xl font-semibold">Ce qui se passe ensuite</h2>
+        <ol class="mt-6 space-y-6">
+          {steps.slice(0, 2).map((s, i) => (
+            <li class="flex gap-4">
+              <span aria-hidden="true" class="num font-serif text-3xl leading-none text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3 class="text-base">{s.title}</h3><p class="mt-1 text-muted">{s.text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 border-t border-line pt-6 text-muted">Vous préférez appeler ?</p>
+        <a href={company.phoneHref} class="num link-draw font-serif text-3xl">{company.phone}</a>
+      </div>
+    </aside>
     </div>
   </section>
 </Base>
@@ -122,7 +138,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
   if (preset && options.workTypes.some((w) => w.value === preset)) (form.elements.namedItem('workType') as HTMLSelectElement).value = preset;
 
   /**
-   * Envoi de la demande — POINT DE BRANCHEMENT.
+   * Envoi de la demande : POINT DE BRANCHEMENT.
    * Démo : l'envoi est simulé. Pour un vrai client, remplacer le corps par un appel
    * à un service d'e-mail ou un webhook, par exemple :
    *   await fetch('https://exemple-webhook/devis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -153,7 +169,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md borde
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = `#${k === 'delay' || k === 'budget' || k === 'consent' ? `${k}-error` : k}`;
-        a.className = 'underline';
+        a.className = 'underline underline-offset-2';
         a.textContent = `${labels[k]} : ${errors[k]}`; // textContent : pas d'injection HTML
         li.append(a);
         return li;

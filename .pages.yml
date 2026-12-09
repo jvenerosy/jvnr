@@ -90,11 +90,22 @@ content:
         label: Photo de la page « L’entreprise »
         component: photo
       - name: beforeAfter
-        label: Comparateur avant / après (page Réalisations)
+        label: Comparateur avant / après (page Réalisations, facultatif)
         type: object
+        description: Deux photos de la MÊME pièce, prises du même endroit. Laisser vide pour masquer le comparateur.
         fields:
-          - { name: before, label: Photo « avant », component: photo }
-          - { name: after, label: Photo « après », component: photo }
+          - name: before
+            label: Photo « avant »
+            type: object
+            fields:
+              - { name: src, label: Image, type: image }
+              - { name: alt, label: Description de la photo, type: string, options: { maxlength: 160 } }
+          - name: after
+            label: Photo « après »
+            type: object
+            fields:
+              - { name: src, label: Image, type: image }
+              - { name: alt, label: Description de la photo, type: string, options: { maxlength: 160 } }
       - name: priceNote
         label: Note sous les prix
         type: text
@@ -116,6 +127,7 @@ content:
         label: Petite ligne en bas de page
         type: string
       # Réglages réservés au développeur : visibles mais non modifiables par le client.
+      - { name: demoGalleryNote, label: Note au-dessus des réalisations (réglage développeur), type: string, readonly: true }
       - { name: demoNotice, label: Mention « site de démonstration » (réglage développeur), type: string, readonly: true }
       - { name: noindex, label: Masquer le site de Google (réglage développeur), type: boolean, readonly: true }
 

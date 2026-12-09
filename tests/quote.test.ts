@@ -62,3 +62,11 @@ test('les regex du back office (.pages.yml) suivent les règles du build', () =>
   const email = rx('regex-email');
   for (const v of ['a@b.fr', 'marie@', 'a b@c.fr', 'x@y.z']) assert.equal(email.test(v), isEmail(v), v);
 });
+
+test('avant/après facultatif mais complet', () => {
+  const base = { entreprise: json('entreprise.json'), services: json('services.json'), realisations: json('realisations.json') };
+  const ok = { src: '/images/a.jpg', alt: 'Salle de bain avant travaux' };
+  assert.deepEqual(checkContent({ ...base, entreprise: { ...base.entreprise, beforeAfter: undefined } }), []);
+  assert.equal(checkContent({ ...base, entreprise: { ...base.entreprise, beforeAfter: { before: ok, after: { src: '', alt: '' } } } }).length, 2);
+  assert.deepEqual(checkContent({ ...base, entreprise: { ...base.entreprise, beforeAfter: { before: ok, after: ok } } }), []);
+});

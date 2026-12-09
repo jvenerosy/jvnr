@@ -5,20 +5,20 @@ import CtaBand from '../components/CtaBand.astro';
 import { company, zones } from '../lib/content';
 ---
 <Base title="Zone d’intervention : Seine-et-Marne et est francilien" description={`Communes desservies par ${company.name} en ${company.area}.`}>
-  <PageHeader eyebrow="Zone d’intervention" title={`Nous intervenons en ${company.area}`} intro="Voici les principales communes où nous travaillons. Votre commune n’est pas dans la liste ? Contactez-nous : si le chantier est à proximité, nous pouvons généralement nous déplacer." />
+  <PageHeader title={`Nous intervenons en ${company.area}`} intro="Voici les principales communes où nous travaillons.">
+    <p class="mt-3 text-lg text-muted">Votre commune n’est pas dans la liste ? Appelez-nous au <a href={company.phoneHref} class="link num">{company.phone}</a> : si le chantier est à proximité, nous pouvons généralement nous déplacer.</p>
+  </PageHeader>
 
-  <section class="section" aria-label="Communes desservies par secteur">
-    <div class="container-site grid gap-6 sm:grid-cols-2">
-      {zones.map((z, i) => (
-        <section class="card p-6 sm:p-8" aria-labelledby={`z-${i}`}>
-          <h2 id={`z-${i}`} class="text-2xl">{z.name}</h2>
-          <ul class="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 min-[420px]:grid-cols-2">
-            {z.cities.map((c) => <li class="text-muted">{c}</li>)}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </section>
+  <div class="wrap pb-20 sm:pb-28">
+    {zones.map((z, i) => (
+      <section class="grid12 gap-y-4 border-t border-line py-8" aria-labelledby={`z-${i}`}>
+        <h2 id={`z-${i}`} class="font-serif text-2xl lg:col-span-4">{z.name}</h2>
+        <ul class="columns-1 gap-8 min-[420px]:columns-2 md:columns-3 lg:col-span-8">
+          {z.cities.map((c) => <li class="py-1 text-muted">{c}</li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
 
-  <CtaBand title="Votre chantier est dans la zone ?" />
+  <CtaBand />
 </Base>

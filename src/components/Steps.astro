@@ -1,0 +1,15 @@
+---
+// Frise des étapes (accueil et page L'entreprise) : chiffres en Erode reliés par un filet.
+import { steps } from '../lib/content';
+const { headingLevel: H = 'h3' } = Astro.props;
+---
+<ol class="grid gap-0 border-l border-line pl-6 md:grid-cols-4 md:gap-8 md:border-t md:border-l-0 md:pl-0">
+  {steps.map((s, i) => (
+    <li class="relative pb-10 md:pt-8 md:pb-0">
+      <span aria-hidden="true" class="absolute top-1.5 -left-[1.85rem] h-2.5 w-2.5 rounded-full bg-accent md:top-[-0.35rem] md:left-0"></span>
+      <span aria-hidden="true" class="num block font-serif text-5xl leading-none text-accent">{String(i + 1).padStart(2, '0')}</span>
+      <H class="mt-4"><span class="sr-only">Étape {i + 1} : </span>{s.title}</H>
+      <p class="mt-2 text-muted">{s.text}</p>
+    </li>
+  ))}
+</ol>

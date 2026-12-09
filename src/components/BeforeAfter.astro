@@ -1,22 +1,25 @@
 ---
 import { company } from "../lib/content";
+import { hasBeforeAfter } from "../lib/validate";
 const ba = company.beforeAfter;
+// Masqué tant que le client n'a pas fourni deux photos de la même pièce.
+const show = hasBeforeAfter(ba);
 ---
 <!-- Avant/après : un curseur <input type="range"> natif (clavier, lecteurs d'écran) pilote le recadrage de l'image « après ». -->
-<figure class="before-after">
-  <div data-frame class="relative overflow-hidden rounded-lg border border-line bg-sand [--pos:50%]">
-    <img src={ba.before.src} alt={ba.before.alt} width="1200" height="800" loading="lazy" decoding="async" class="block aspect-[3/2] w-full object-cover" />
-    <img src={ba.after.src} alt={ba.after.alt} width="1200" height="800" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover [clip-path:inset(0_0_0_var(--pos))]" />
+{show && (<figure class="before-after">
+  <div data-frame class="relative overflow-hidden rounded-sm bg-line [--pos:50%]">
+    <img src={ba.before.src} alt={ba.before.alt} width="1200" height="800" loading="lazy" decoding="async" class="photo block aspect-[3/2] w-full object-cover" />
+    <img src={ba.after.src} alt={ba.after.alt} width="1200" height="800" loading="lazy" decoding="async" class="photo absolute inset-0 h-full w-full object-cover [clip-path:inset(0_0_0_var(--pos))]" />
     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-[var(--pos)] w-0.5 -translate-x-1/2 bg-white shadow"></div>
-    <span aria-hidden="true" class="absolute top-3 left-3 rounded bg-ink/80 px-2 py-1 text-xs font-semibold text-white">Avant</span>
-    <span aria-hidden="true" class="absolute top-3 right-3 rounded bg-ink/80 px-2 py-1 text-xs font-semibold text-white">Après</span>
+    <span aria-hidden="true" class="absolute top-3 left-3 rounded-sm bg-ink/80 px-2 py-1 text-xs font-semibold text-white">Avant</span>
+    <span aria-hidden="true" class="absolute top-3 right-3 rounded-sm bg-ink/80 px-2 py-1 text-xs font-semibold text-white">Après</span>
   </div>
   <label class="mt-4 block">
     <span class="text-sm font-medium">Faire glisser pour comparer avant et après</span>
-    <input type="range" min="0" max="100" value="50" class="mt-2 h-11 w-full cursor-pointer accent-accent" />
+    <input type="range" min="0" max="100" value="50" class="mt-2 h-11 w-full cursor-pointer accent-accent-ink" />
   </label>
-  <figcaption class="mt-2 text-sm text-muted">Exemple de démonstration : deux photos d’illustration, pas un chantier réel.</figcaption>
-</figure>
+  
+</figure>)}
 <script>
   document.querySelectorAll<HTMLElement>('.before-after').forEach((fig) => {
     const range = fig.querySelector<HTMLInputElement>('input[type=range]')!;

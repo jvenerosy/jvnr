@@ -24,14 +24,15 @@ Tout le contenu est dans `content/` :
 | `methode.json` | étapes du projet et engagements |
 | `devis.json` | choix « délai » et « budget » du formulaire |
 
-Images : une URL `https://…` ou un fichier déposé dans `public/images/` et référencé `/images/nom.jpg`, toujours avec un `alt`.
+Images : une URL `https://…` ou un fichier déposé dans `public/images/` et référencé `/images/nom.jpg`, toujours avec un `alt`. Le comparateur avant/après (`beforeAfter`) reste masqué tant que les deux photos de la même pièce ne sont pas renseignées.
 Le build **refuse** un contenu invalide (téléphone, e-mail, prix, image, alt manquant) avec un message qui indique le fichier et l'entrée.
 
 ## Créer une copie pour un nouveau client
 
 1. Copier le dépôt (« Use this template » sur GitHub ou copie du dossier).
 2. Modifier `content/*.json` ; vider `demoNotice` et passer `noindex` à `false` pour un vrai site.
-3. Couleurs et polices : le bloc `@theme` en haut de `src/styles/global.css` (8 variables).
+3. Couleurs : variables `:root` en haut de `src/styles/global.css` (surtout `--c-ground`, `--c-accent`, `--c-accent-ink`, `--c-band`) ; revérifier les contrastes AA indiqués en commentaire.
+   Polices : Erode (titres) et Switzer (texte), fichiers woff2 auto-hébergés dans `public/fonts/` (licence ITF Free Font License, `public/fonts/LICENSE-ITF-FFL.txt`). La licence interdit de fournir les fichiers à un tiers : pour un site livré à un client, faire télécharger les polices par le client sur fontshare.com, ou remplacer les `@font-face` (les polices système servent de repli).
 4. Logo : chemin d'image dans `logo` (`entreprise.json`) ; vide = nom en texte.
 5. Domaine : `site` dans `astro.config.mjs`.
 6. Brancher l'envoi du formulaire : fonction `submitQuote` dans `src/pages/devis.astro` (et domaine du service dans `connect-src` de `nginx.conf`).

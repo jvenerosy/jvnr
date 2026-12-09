@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { company, nav, services, zones } from '../lib/content';
-import DemoBadge from '../components/DemoBadge.astro';
 
 interface Props { title: string; description: string; current?: string }
 const { title, description, current = Astro.url.pathname } = Astro.props;
@@ -12,7 +11,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   name: company.name,
-  description: `${company.tagline}. ${company.demoNotice}.`,
+  description: [company.tagline, company.demoNotice].filter(Boolean).join('. '),
   telephone: company.phone,
   email: company.email,
   url: Astro.site?.toString(),
@@ -35,7 +34,9 @@ const isCurrent = (href: string) => current.startsWith(href);
     {company.noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f7f4ef" />
+    <meta name="theme-color" content="#f2eee6" />
+    <link rel="preload" href="/fonts/Erode-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
@@ -45,45 +46,41 @@ const isCurrent = (href: string) => current.startsWith(href);
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body class="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
-    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Aller au contenu</a>
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2">Aller au contenu</a>
 
-    {company.demoNotice && (
-      <div class="bg-ink text-center text-xs text-white/85 py-1.5 px-4">
-        {company.demoNotice} — les réalisations, textes et coordonnées sont des exemples.
-      </div>
-    )}
+    {company.demoNotice && <p class="max-w-none bg-band px-4 py-1.5 text-center text-sm text-on-band">{company.demoNotice}</p>}
 
-    <header class="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
-      <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
-        <a href="/" class="font-serif text-xl font-semibold leading-none whitespace-nowrap sm:text-2xl" aria-label={`${company.name}, accueil`}>
+    <header class="sticky top-0 z-40 border-b border-line bg-ground/95 backdrop-blur">
+      <div class="wrap flex h-16 items-center justify-between gap-6 lg:h-20">
+        <a href="/" class="font-serif text-2xl font-semibold leading-none whitespace-nowrap" aria-label={`${company.name}, accueil`}>
           {company.logo ? <img src={company.logo} alt="" class="h-10 w-auto" /> : company.name}
         </a>
 
         <nav aria-label="Navigation principale" class="hidden lg:block">
-          <ul class="flex items-center gap-6 whitespace-nowrap text-[0.95rem] font-medium">
+          <ul class="flex items-center gap-6 whitespace-nowrap font-medium">
             {nav.map((l) => (
-              <li><a href={l.href} class:list={['py-2 hover:text-accent', isCurrent(l.href) && 'text-accent underline underline-offset-8 decoration-2']} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
+              <li><a href={l.href} class:list={['link-draw py-2', isCurrent(l.href) && 'text-accent-ink']} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
 
         <div class="hidden items-center gap-5 lg:flex">
-          <a href={company.phoneHref} class="hidden font-semibold whitespace-nowrap hover:text-accent xl:inline">{company.phone}</a>
+          <a href={company.phoneHref} class="num font-semibold whitespace-nowrap link-draw">{company.phone}</a>
           <a href="/devis/" class="btn btn-primary whitespace-nowrap">Demander un devis</a>
         </div>
 
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
         <details class="group lg:hidden">
-          <summary class="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center gap-2 rounded-md border border-line bg-white px-3 font-medium [&::-webkit-details-marker]:hidden">
+          <summary class="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center gap-2 rounded-sm border border-ink/30 px-3 font-medium [&::-webkit-details-marker]:hidden">
             <span aria-hidden="true" class="text-lg leading-none group-open:hidden">☰</span>
             <span aria-hidden="true" class="hidden text-lg leading-none group-open:inline">✕</span>
             Menu
           </summary>
-          <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-cream shadow-lg">
-            <ul class="container-site flex flex-col py-3 text-lg">
+          <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-ground">
+            <ul class="wrap flex flex-col py-3 text-lg">
               <li><a href="/" class="block py-3">Accueil</a></li>
               {nav.map((l) => <li><a href={l.href} class="block py-3" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
-              <li><a href="/devis/" class="block py-3 font-semibold text-accent">Demander un devis</a></li>
+              <li><a href="/devis/" class="block py-3 font-semibold">Demander un devis</a></li>
             </ul>
           </nav>
         </details>
@@ -94,37 +91,36 @@ const isCurrent = (href: string) => current.startsWith(href);
       <slot />
     </main>
 
-    <footer class="bg-ink text-white/80">
-      <div class="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="lg:col-span-2">
-          <p class="font-serif text-2xl text-white">{company.name}</p>
-          <p class="mt-3 max-w-sm">{company.tagline} en {company.area}.</p>
-          <DemoBadge class="mt-5" />
+    <footer class="on-band bg-band text-on-band">
+      <div class="wrap grid12 gap-y-10 py-14">
+        <div class="lg:col-span-6">
+          <p class="font-serif text-3xl">{company.name}</p>
+          <p class="mt-3 text-on-band-muted">{company.tagline}. {company.area}.</p>
         </div>
-        <div>
-          <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-white">Contact</h2>
+        <div class="lg:col-span-3">
+          <h2 class="font-sans text-base font-semibold">Contact</h2>
           <ul class="mt-4 space-y-2">
-            <li><a href={company.phoneHref} class="hover:text-white underline-offset-4 hover:underline">{company.phone}</a></li>
-            <li><a href={`mailto:${company.email}`} class="hover:text-white underline-offset-4 hover:underline">{company.email}</a></li>
-            <li><a href="/devis/" class="font-semibold text-accent-on-dark hover:underline underline-offset-4">Demander un devis</a></li>
+            <li><a href={company.phoneHref} class="num link-draw">{company.phone}</a></li>
+            <li><a href={`mailto:${company.email}`} class="link-draw">{company.email}</a></li>
+            <li><a href="/devis/" class="link-draw font-semibold text-accent-on-band">Demander un devis</a></li>
           </ul>
         </div>
-        <div>
-          <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-white">Plan du site</h2>
+        <div class="lg:col-span-3">
+          <h2 class="font-sans text-base font-semibold">Plan du site</h2>
           <ul class="mt-4 space-y-2">
-            {nav.map((l) => <li><a href={l.href} class="hover:text-white underline-offset-4 hover:underline">{l.label}</a></li>)}
-            <li><a href="/mentions-legales/" class="hover:text-white underline-offset-4 hover:underline">Mentions légales</a></li>
-            <li><a href="/confidentialite/" class="hover:text-white underline-offset-4 hover:underline">Confidentialité</a></li>
+            {nav.map((l) => <li><a href={l.href} class="link-draw">{l.label}</a></li>)}
+            <li><a href="/mentions-legales/" class="link-draw">Mentions légales</a></li>
+            <li><a href="/confidentialite/" class="link-draw">Confidentialité</a></li>
           </ul>
         </div>
       </div>
-      <div class="border-t border-white/15">
-        <p class="container-site py-5 text-sm text-white/70">{company.footerNote}</p>
+      <div class="border-t border-on-band/20">
+        <p class="wrap py-5 text-sm text-on-band-muted">{company.footerNote}</p>
       </div>
     </footer>
 
     <!-- Barre d'action mobile : le padding-bottom du body évite qu'elle masque le pied de page. -->
-    <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-line bg-cream/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+    <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-line bg-ground/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <a href={company.phoneHref} class="btn btn-secondary">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         Appeler

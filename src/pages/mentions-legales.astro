@@ -5,12 +5,12 @@ import { company } from '../lib/content';
 ---
 <Base title="Mentions légales" description={`Mentions légales du site ${company.name}.`}>
   <PageHeader title="Mentions légales" />
-  <div class="container-site section prose-legal max-w-3xl">
+  <div class="wrap pb-20 prose-legal">
     {company.demoNotice && (
-      <p class="rounded-lg border border-accent/30 bg-accent-soft p-5 !text-ink"><strong>{company.demoNotice}.</strong> {company.name} n’existe pas. Ce site sert d’exemple de réalisation ; les coordonnées, réalisations et textes sont fictifs.</p>
+      <p class="border-l-2 border-accent pl-5 !text-ink"><strong>{company.demoNotice}.</strong> {company.name} n’existe pas. Ce site sert d’exemple de réalisation ; les coordonnées, réalisations et textes sont fictifs.</p>
     )}
     <h2>Éditeur du site</h2>
-    <p>{company.legal.publisher}<br />Contact : <a href={`mailto:${company.legal.publisherContact}`} class="text-accent underline">{company.legal.publisherContact}</a></p>
+    <p>{company.legal.publisher}<br />Contact : <a href={`mailto:${company.legal.publisherContact}`} class="link">{company.legal.publisherContact}</a></p>
     <h2>Hébergement</h2>
     <p>{company.legal.host}</p>
     <h2>Propriété intellectuelle</h2>
