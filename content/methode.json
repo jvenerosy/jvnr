@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "title": "Premier échange",
+      "text": "Vous nous décrivez votre projet par téléphone ou via le formulaire. Nous vous rappelons pour en parler."
+    },
+    {
+      "title": "Visite et devis",
+      "text": "Nous venons voir le chantier, prenons les mesures et vous remettons un devis clair et détaillé."
+    },
+    {
+      "title": "Réalisation des travaux",
+      "text": "Le chantier suit le planning convenu, avec un interlocuteur qui vous tient informé."
+    },
+    {
+      "title": "Finitions et livraison",
+      "text": "Nous vérifions chaque détail avec vous et laissons un chantier propre."
+    }
+  ],
+  "commitments": [
+    {
+      "title": "Devis clair et détaillé",
+      "text": "Chaque poste est décrit et chiffré : vous savez ce qui est prévu et à quel prix."
+    },
+    {
+      "title": "Un interlocuteur identifié",
+      "text": "La même personne suit votre projet du premier rendez-vous à la livraison."
+    },
+    {
+      "title": "Suivi du chantier",
+      "text": "Vous êtes prévenu de l’avancement et de tout imprévu avant qu’une décision soit prise."
+    },
+    {
+      "title": "Chantier propre",
+      "text": "Protection des sols et des meubles, nettoyage en fin de journée et évacuation des gravats."
+    },
+    {
+      "title": "Finitions soignées",
+      "text": "Joints, raccords, peintures : la réception se fait ensemble, point par point."
+    }
+  ]
+}

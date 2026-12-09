@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DemoBadge from '../components/DemoBadge.astro';
+import { company, services, projects, steps, commitments, zones } from '../lib/content';
+const hero = company.heroImage;
+---
+<Base title="Rénovation intérieure, cuisine et salle de bain en Seine-et-Marne" description={`${company.name} : ${company.tagline.toLowerCase()} en ${company.area}. Demandez votre devis en quelques minutes.`}>
+  <!-- Accueil -->
+  <section class="relative isolate overflow-hidden bg-ink text-white">
+    <img src={hero.src} alt={hero.alt} width="1800" height="1100" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-ink/60 sm:bg-gradient-to-r sm:from-ink/85 sm:via-ink/55 sm:to-ink/10"></div>
+    <div class="container-site py-20 sm:py-28 lg:py-36">
+      <div class="max-w-2xl">
+        <DemoBadge />
+        <h1 class="mt-6 text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">{company.heroTitle}</h1>
+        <p class="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl">{company.heroSubtitle}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/devis/" class="btn btn-primary text-lg">Demander un devis</a>
+          <a href="/realisations/" class="btn btn-light text-lg">Voir nos réalisations</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container-site">
+      <p class="eyebrow">Nos savoir-faire</p>
+      <h2 id="services-title" class="h2 mt-3 max-w-2xl">Quatre métiers pour rénover votre intérieur</h2>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s) => (
+          <li class="card group overflow-hidden">
+            <a href={`/services/#${s.id}`} class="flex h-full flex-col">
+              <img src={s.image.src} alt="" width="600" height="450" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+              <span class="flex flex-1 flex-col p-6">
+                <h3 class="text-xl group-hover:text-accent">{s.title}</h3>
+                <span class="mt-3 text-muted leading-relaxed">{s.short}</span>
+                <span class="mt-auto pt-4 font-semibold text-accent">En savoir plus <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Réalisations -->
+  <section class="section border-y border-line bg-sand/50" aria-labelledby="real-title">
+    <div class="container-site">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">Réalisations</p>
+          <h2 id="real-title" class="h2 mt-3">Quelques chantiers près de chez vous</h2>
+        </div>
+        <a href="/realisations/" class="font-semibold text-accent underline-offset-4 hover:underline">Toutes les réalisations <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {projects.slice(0, 3).map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Déroulement -->
+  <section class="section" aria-labelledby="steps-title">
+    <div class="container-site">
+      <p class="eyebrow">Comment ça se passe</p>
+      <h2 id="steps-title" class="h2 mt-3 max-w-2xl">Votre projet en quatre étapes</h2>
+      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => (
+          <li class="card p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft font-serif text-xl text-accent-dark" aria-hidden="true">{i + 1}</span>
+            <h3 class="mt-5 text-xl"><span class="sr-only">Étape {i + 1} : </span>{s.title}</h3>
+            <p class="mt-3 text-muted leading-relaxed">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Confiance : engagements de méthode, sans chiffres ni labels inventés -->
+  <section class="section bg-white border-y border-line" aria-labelledby="trust-title">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+      <div>
+        <p class="eyebrow">Nos engagements</p>
+        <h2 id="trust-title" class="h2 mt-3">Ce sur quoi vous pouvez compter</h2>
+        <p class="mt-5 text-lg text-muted leading-relaxed">Pas de promesses en l’air : une méthode de travail simple, que vous pouvez vérifier à chaque étape du chantier.</p>
+        <a href="/entreprise/" class="mt-6 inline-block font-semibold text-accent underline-offset-4 hover:underline">Découvrir l’entreprise <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {commitments.map((c) => (
+          <li class="border-l-2 border-accent pl-5">
+            <h3 class="font-sans text-lg font-semibold">{c.title}</h3>
+            <p class="mt-2 text-muted leading-relaxed">{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Zone -->
+  <section class="section" aria-labelledby="zone-title">
+    <div class="container-site">
+      <p class="eyebrow">Zone d’intervention</p>
+      <h2 id="zone-title" class="h2 mt-3 max-w-2xl">{company.area}</h2>
+      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Exemples de communes desservies">
+        {zones.flatMap((z) => z.cities).slice(0, 14).map((c) => <li class="rounded-full border border-line bg-white px-4 py-2 text-sm">{c}</li>)}
+      </ul>
+      <a href="/zone-intervention/" class="mt-8 inline-block font-semibold text-accent underline-offset-4 hover:underline">Voir toute la zone d’intervention <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <CtaBand title="Prêt à lancer votre projet ?" />
+</Base>

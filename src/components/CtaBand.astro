@@ -1,0 +1,16 @@
+---
+import { company } from '../lib/content';
+const { title = 'Parlons de votre projet', text = 'Décrivez vos travaux en quelques minutes : nous vous rappelons pour organiser une visite et établir un devis détaillé.' } = Astro.props;
+---
+<section class="bg-ink text-white" aria-labelledby="cta-title">
+  <div class="container-site section flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-2xl">
+      <h2 id="cta-title" class="h2">{title}</h2>
+      <p class="mt-4 text-lg text-white/80">{text}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href="/devis/" class="btn btn-primary text-lg">Demander un devis</a>
+      <a href={company.phoneHref} class="btn btn-light text-lg">Appeler le {company.phone}</a>
+    </div>
+  </div>
+</section>

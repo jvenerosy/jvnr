@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f4ef;
+  --color-sand: #ece6dc;
+  --color-line: #ddd5c8;
+  --color-ink: #262422;
+  --color-muted: #5c5650;
+  --color-accent: #a4471f;
+  --color-accent-dark: #86391a;
+  --color-accent-soft: #f0d9cc;
+  --color-accent-on-dark: #eeb08d;
+  /* shortcut: polices système (aucune requête externe, RGPD simple) ; charger une police web auto-hébergée si le client veut une identité typographique forte. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+@layer base {
+  /* scroll-padding : un élément focalisé ne passe jamais sous l’en-tête collant ni sous la barre mobile. */
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; scroll-padding-bottom: 6rem; }
+  @media (min-width: 48rem) { html { scroll-padding-bottom: 1rem; } }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif text-balance; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  img { max-width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-semibold transition-colors; }
+  .btn-primary { @apply bg-accent text-white hover:bg-accent-dark; }
+  .btn-secondary { @apply border border-ink/25 bg-white text-ink hover:border-ink; }
+  .btn-light { @apply border border-white/70 text-white hover:bg-white hover:text-ink; }
+  .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-accent; }
+  .card { @apply rounded-lg border border-line bg-white shadow-[0_1px_2px_rgb(38_36_34/0.06)]; }
+  .section { @apply py-16 sm:py-24; }
+  .h2 { @apply text-3xl sm:text-4xl leading-tight; }
+  .prose-legal h2 { @apply mt-10 mb-3 text-2xl; }
+  .prose-legal p, .prose-legal ul { @apply mb-4 leading-relaxed text-muted; }
+  .prose-legal ul { @apply list-disc pl-6; }
+}

@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { company, quoteOptions as o } from '../lib/content';
+
+const field = 'mt-2 block w-full min-h-12 rounded-md border border-ink/30 bg-white px-4 py-3 text-base aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-700';
+const label = 'block font-semibold';
+const err = 'mt-2 text-sm font-medium text-red-800 empty:hidden';
+const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-3 has-[:checked]:border-accent has-[:checked]:bg-accent-soft/60';
+---
+<Base title="Demande de devis" description={`Demandez votre devis de rénovation en quelques minutes. ${company.name}, ${company.area}.`}>
+  <PageHeader eyebrow="Demande de devis" title="Décrivez votre projet" intro="Deux minutes suffisent. Nous vous rappelons pour en parler et organiser une visite si besoin.">
+    <p class="mt-4 text-muted">Vous préférez appeler ? <a href={company.phoneHref} class="font-semibold text-accent underline underline-offset-4">{company.phone}</a></p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container-site max-w-3xl">
+      <div id="form-errors" class="mb-8 hidden rounded-lg border border-red-700 bg-red-50 p-5 text-red-900" tabindex="-1" role="alert">
+        <h2 class="font-sans text-lg font-semibold">Merci de corriger les points suivants :</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-6"></ul>
+      </div>
+
+      <form id="quote-form" class="card space-y-8 p-6 sm:p-10" novalidate>
+        <p class="text-sm text-muted">Tous les champs sont obligatoires.</p>
+
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="name" class={label}>Nom et prénom</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error" class={field} />
+            <p id="name-error" class={err}></p>
+          </div>
+          <div>
+            <label for="phone" class={label}>Téléphone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78" required aria-describedby="phone-error" class={field} />
+            <p id="phone-error" class={err}></p>
+          </div>
+          <div>
+            <label for="email" class={label}>Adresse e-mail</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nom@exemple.fr" required aria-describedby="email-error" class={field} />
+            <p id="email-error" class={err}></p>
+          </div>
+          <div>
+            <label for="city" class={label}>Commune du chantier</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="city-error" class={field} />
+            <p id="city-error" class={err}></p>
+          </div>
+          <div>
+            <label for="workType" class={label}>Type de travaux</label>
+            <select id="workType" name="workType" required aria-describedby="workType-error" class={field}>
+              <option value="">Choisir…</option>
+              {o.workTypes.map((w) => <option value={w.value}>{w.label}</option>)}
+            </select>
+            <p id="workType-error" class={err}></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="description" class={label}>Description du projet</label>
+          <p id="description-hint" class="mt-1 text-sm text-muted">Pièces concernées, surface approximative, ce que vous souhaitez changer…</p>
+          <textarea id="description" name="description" rows="5" maxlength="2000" required aria-describedby="description-hint description-error" class={field}></textarea>
+          <p id="description-error" class={err}></p>
+        </div>
+
+        <fieldset aria-describedby="delay-error">
+          <legend class={label}>Délai souhaité</legend>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            {o.delays.map((d) => <label class={choice}><input type="radio" name="delay" value={d.value} class="h-5 w-5 accent-accent" />{d.label}</label>)}
+          </div>
+          <p id="delay-error" class={err}></p>
+        </fieldset>
+
+        <fieldset aria-describedby="budget-error">
+          <legend class={label}>Budget envisagé</legend>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            {o.budgets.map((b) => <label class={choice}><input type="radio" name="budget" value={b.value} class="h-5 w-5 accent-accent" />{b.label}</label>)}
+          </div>
+          <p id="budget-error" class={err}></p>
+        </fieldset>
+
+        <!-- Anti-spam : champ invisible que seuls les robots remplissent. -->
+        <div class="hidden" aria-hidden="true">
+          <label for="website">Ne pas remplir</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="flex cursor-pointer items-start gap-3">
+            <input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-accent" aria-describedby="consent-error" />
+            <span>J’accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande. <a href="/confidentialite/" class="text-accent underline underline-offset-4">Politique de confidentialité</a></span>
+          </label>
+          <p id="consent-error" class={err}></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full text-lg sm:w-auto">Envoyer ma demande</button>
+      </form>
+
+      <div id="quote-success" class="card hidden p-8 text-center sm:p-12" tabindex="-1" role="status">
+        <p class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-2xl text-accent-dark" aria-hidden="true">✓</p>
+        <h2 class="mt-6 text-3xl">Merci, votre demande est bien envoyée</h2>
+        <p class="mt-4 text-lg text-muted">Nous vous rappelons rapidement pour en parler. En cas d’urgence : <a href={company.phoneHref} class="font-semibold text-accent underline underline-offset-4">{company.phone}</a>.</p>
+        <p class="mt-6 text-sm text-muted">Site de démonstration : aucune donnée n’a réellement été transmise.</p>
+        <a href="/" class="btn btn-secondary mt-8">Retour à l’accueil</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { validateQuote, type QuoteOptions } from '../lib/quote';
+
+  const form = document.querySelector<HTMLFormElement>('#quote-form')!;
+  const summary = document.querySelector<HTMLElement>('#form-errors')!;
+  const success = document.querySelector<HTMLElement>('#quote-success')!;
+  const labels: Record<string, string> = { name: 'Nom', phone: 'Téléphone', email: 'E-mail', city: 'Commune', workType: 'Type de travaux', description: 'Description', delay: 'Délai', budget: 'Budget', consent: 'Consentement' };
+
+  // Les listes autorisées viennent des options affichées (elles-mêmes issues de /content).
+  const values = (sel: string) => [...form.querySelectorAll<HTMLInputElement | HTMLOptionElement>(sel)].filter((e) => e.value).map((e) => ({ value: e.value, label: '' }));
+  const options: QuoteOptions = { workTypes: values('#workType option'), delays: values('[name=delay]'), budgets: values('[name=budget]') };
+
+  // Préremplit le type de travaux depuis /devis/?type=cuisine (liens des pages services).
+  const preset = new URLSearchParams(location.search).get('type');
+  if (preset && options.workTypes.some((w) => w.value === preset)) (form.elements.namedItem('workType') as HTMLSelectElement).value = preset;
+
+  /**
+   * Envoi de la demande — POINT DE BRANCHEMENT.
+   * Démo : l'envoi est simulé. Pour un vrai client, remplacer le corps par un appel
+   * à un service d'e-mail ou un webhook, par exemple :
+   *   await fetch('https://exemple-webhook/devis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+   * Le service destinataire doit revalider les champs côté serveur.
+   * Penser à ajouter son domaine à connect-src dans nginx.conf (CSP).
+   */
+  async function submitQuote(_data: Record<string, string>): Promise<void> {
+    await new Promise((r) => setTimeout(r, 600));
+  }
+
+  const show = (errors: Record<string, string | undefined>) => {
+    for (const name of Object.keys(labels)) {
+      const msg = errors[name] ?? '';
+      document.getElementById(`${name}-error`)!.textContent = msg;
+      form.querySelectorAll(`[name=${name}]`).forEach((el) => (msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid')));
+    }
+  };
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+    if (data.website) return; // robot : on ignore silencieusement
+    const errors = validateQuote(data, options);
+    show(errors);
+    const keys = Object.keys(errors);
+    if (keys.length) {
+      summary.querySelector('ul')!.replaceChildren(...keys.map((k) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${k === 'delay' || k === 'budget' || k === 'consent' ? `${k}-error` : k}`;
+        a.className = 'underline';
+        a.textContent = `${labels[k]} : ${errors[k]}`; // textContent : pas d'injection HTML
+        li.append(a);
+        return li;
+      }));
+      summary.classList.remove('hidden');
+      summary.focus();
+      return;
+    }
+    summary.classList.add('hidden');
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    try {
+      await submitQuote(data);
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+      success.focus();
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma demande';
+      alert(`L’envoi a échoué. Merci de réessayer ou de nous appeler.`);
+    }
+  });
+
+  // Revalidation d'un champ en erreur pendant la saisie (« input » et non « change » : au blur,
+  // le changement de hauteur décalerait la page sous le clic suivant et le ferait échouer).
+  form.addEventListener('input', (ev) => {
+    const name = (ev.target as HTMLInputElement).name;
+    if (!document.getElementById(`${name}-error`)?.textContent) return;
+    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+    const msg = validateQuote(data, options)[name];
+    show({ ...Object.fromEntries(Object.keys(labels).map((k) => [k, document.getElementById(`${k}-error`)!.textContent || undefined])), [name]: msg });
+  });
+</script>

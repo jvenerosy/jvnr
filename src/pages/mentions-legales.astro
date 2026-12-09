@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { company } from '../lib/content';
+---
+<Base title="Mentions légales" description={`Mentions légales du site ${company.name}.`}>
+  <PageHeader title="Mentions légales" />
+  <div class="container-site section prose-legal max-w-3xl">
+    {company.demoNotice && (
+      <p class="rounded-lg border border-accent/30 bg-accent-soft p-5 !text-ink"><strong>{company.demoNotice}.</strong> {company.name} n’existe pas. Ce site sert d’exemple de réalisation ; les coordonnées, réalisations et textes sont fictifs.</p>
+    )}
+    <h2>Éditeur du site</h2>
+    <p>{company.legal.publisher}<br />Contact : <a href={`mailto:${company.legal.publisherContact}`} class="text-accent underline">{company.legal.publisherContact}</a></p>
+    <h2>Hébergement</h2>
+    <p>{company.legal.host}</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes et la mise en page sont la propriété de l’éditeur. Les photographies proviennent d’Unsplash et sont utilisées selon la licence Unsplash ; elles ne représentent pas des chantiers réels.</p>
+    <h2>Responsabilité</h2>
+    <p>Les informations de ce site sont fournies à titre d’exemple et ne constituent pas une offre commerciale.</p>
+  </div>
+</Base>

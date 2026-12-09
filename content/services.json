@@ -1,0 +1,73 @@
+[
+  {
+    "id": "renovation-interieure",
+    "title": "Rénovation intérieure",
+    "short": "Sols, murs, plafonds, électricité et peinture pour redonner vie à une pièce ou à toute une maison.",
+    "description": "Nous reprenons vos pièces de A à Z : dépose de l’existant, préparation des supports, revêtements et finitions. Un seul interlocuteur coordonne les différents corps de métier pour que le chantier avance dans l’ordre.",
+    "items": [
+      "Dépose et préparation des supports",
+      "Pose de parquet, carrelage et sols souples",
+      "Cloisons, doublages et faux plafonds",
+      "Mise en conformité électrique",
+      "Peinture et enduits"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&h=800&q=70",
+      "alt": "Salon rénové avec fauteuils en cuir, mur de cadres et plantes vertes"
+    },
+    "priceFrom": 5000
+  },
+  {
+    "id": "cuisine",
+    "title": "Cuisine",
+    "short": "Une cuisine pensée pour votre façon de cuisiner, de la conception à la pose des finitions.",
+    "description": "Nous étudions avec vous l’implantation, les rangements et les circulations, puis nous réalisons les travaux : plomberie, électricité, pose des meubles, du plan de travail et de la crédence.",
+    "items": [
+      "Relevé de cotes et plan d’implantation",
+      "Ouverture sur le séjour (selon faisabilité)",
+      "Plomberie et électricité dédiées",
+      "Pose de meubles, plan de travail et crédence",
+      "Raccordement de l’électroménager"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&h=800&q=70",
+      "alt": "Cuisine blanche moderne avec plan de travail en pierre et électroménager encastré"
+    },
+    "priceFrom": 8000
+  },
+  {
+    "id": "salle-de-bain",
+    "title": "Salle de bain",
+    "short": "Douche à l’italienne, baignoire, meuble vasque : une salle de bain pratique et facile à entretenir.",
+    "description": "De la dépose complète au dernier joint, nous traitons l’étanchéité avec soin et choisissons avec vous des matériaux adaptés à l’usage quotidien.",
+    "items": [
+      "Dépose de l’ancienne salle de bain",
+      "Douche à l’italienne et receveurs extra-plats",
+      "Étanchéité sous carrelage",
+      "Faïence, carrelage et meubles vasque",
+      "Ventilation et éclairage"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&h=800&q=70",
+      "alt": "Salle de bain claire avec baignoire îlot, vasque posée et plante verte"
+    },
+    "priceFrom": 7000
+  },
+  {
+    "id": "agencement-menuiserie",
+    "title": "Agencement et menuiserie",
+    "short": "Dressings, placards, bibliothèques et rangements sur mesure qui exploitent chaque centimètre.",
+    "description": "Sous un escalier, sous les combles ou dans une entrée, nous concevons des rangements adaptés à vos volumes et à votre quotidien, avec des matériaux durables.",
+    "items": [
+      "Dressings et placards sur mesure",
+      "Bibliothèques et meubles intégrés",
+      "Aménagement sous escalier et sous combles",
+      "Portes intérieures et habillages"
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&h=800&q=70",
+      "alt": "Meuble de rangement sur mesure en bois clair avec étagères ouvertes"
+    },
+    "priceFrom": 2000
+  }
+]

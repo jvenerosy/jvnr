@@ -1,0 +1,37 @@
+{
+  "name": "Atelier Rénovation 77",
+  "tagline": "Rénovation intérieure, cuisine, salle de bain et agencement",
+  "phone": "01 00 00 00 00",
+  "email": "contact@example.fr",
+  "area": "Seine-et-Marne et est de l’Île-de-France",
+  "demoNotice": "Site de démonstration — entreprise fictive",
+  "legal": {
+    "publisher": "[Nom du développeur web — éditeur du site de démonstration]",
+    "publisherContact": "contact@example.fr",
+    "host": "[Nom, adresse et téléphone de l’hébergeur]"
+  },
+  "logo": "",
+  "heroTitle": "Votre rénovation, réalisée avec soin en Seine-et-Marne",
+  "heroSubtitle": "Cuisine, salle de bain et rénovation intérieure : découvrez nos réalisations et demandez votre devis en quelques minutes.",
+  "heroImage": {
+    "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&h=1100&q=70",
+    "alt": "Séjour lumineux rénové avec canapé clair, parquet et cuisine ouverte en arrière-plan"
+  },
+  "aboutImage": {
+    "src": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&h=900&q=70",
+    "alt": "Perceuse-visseuse posée sur un sol en cours de rénovation"
+  },
+  "beforeAfter": {
+    "before": {
+      "src": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1200&h=800&q=70",
+      "alt": "Avant : pièce vide aux murs blancs et parquet nu"
+    },
+    "after": {
+      "src": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&h=800&q=70",
+      "alt": "Après : pièce aménagée avec fauteuil jaune, lampe et cadre mural"
+    }
+  },
+  "priceNote": "Prix indicatifs d’exemple (TTC, hors fournitures spécifiques) : le montant réel dépend du chantier et figure sur le devis.",
+  "noindex": true,
+  "footerNote": "Photos : Unsplash. Site de démonstration — entreprise fictive."
+}

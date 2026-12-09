@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { company, zones } from '../lib/content';
+---
+<Base title="Zone d’intervention : Seine-et-Marne et est francilien" description={`Communes desservies par ${company.name} en ${company.area}.`}>
+  <PageHeader eyebrow="Zone d’intervention" title={`Nous intervenons en ${company.area}`} intro="Voici les principales communes où nous travaillons. Votre commune n’est pas dans la liste ? Contactez-nous : si le chantier est à proximité, nous pouvons généralement nous déplacer." />
+
+  <section class="section" aria-label="Communes desservies par secteur">
+    <div class="container-site grid gap-6 sm:grid-cols-2">
+      {zones.map((z, i) => (
+        <section class="card p-6 sm:p-8" aria-labelledby={`z-${i}`}>
+          <h2 id={`z-${i}`} class="text-2xl">{z.name}</h2>
+          <ul class="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 min-[420px]:grid-cols-2">
+            {z.cities.map((c) => <li class="text-muted">{c}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Votre chantier est dans la zone ?" />
+</Base>

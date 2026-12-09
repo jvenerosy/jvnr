@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { company } from '../lib/content';
+---
+<Base title="Politique de confidentialité" description={`Politique de confidentialité du site ${company.name}.`}>
+  <PageHeader title="Politique de confidentialité" />
+  <div class="container-site section prose-legal max-w-3xl">
+    {company.demoNotice && (
+      <p class="rounded-lg border border-accent/30 bg-accent-soft p-5 !text-ink"><strong>{company.demoNotice}.</strong> Le formulaire de devis simule l’envoi : aucune donnée saisie n’est transmise ni conservée.</p>
+    )}
+    <h2>Données collectées</h2>
+    <p>Le formulaire de demande de devis recueille : nom, téléphone, adresse e-mail, commune du chantier, type de travaux, description, délai et budget envisagés.</p>
+    <h2>Finalité</h2>
+    <p>Ces données servent uniquement à vous recontacter au sujet de votre demande et à préparer un devis. Elles ne sont ni vendues ni cédées.</p>
+    <h2>Durée de conservation</h2>
+    <p>Pour un site en production : les demandes sans suite sont supprimées au plus tard trois ans après le dernier contact.</p>
+    <h2>Cookies et mesure d’audience</h2>
+    <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les photos sont chargées depuis Unsplash, qui reçoit à cette occasion votre adresse IP.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à <a href={`mailto:${company.email}`} class="text-accent underline">{company.email}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+  </div>
+</Base>

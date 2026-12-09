@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Brie et centre Seine-et-Marne",
+    "cities": [
+      "Brie-Comte-Robert",
+      "Tournan-en-Brie",
+      "Fontenay-Trésigny",
+      "Gretz-Armainvilliers",
+      "Ozoir-la-Ferrière",
+      "Lésigny",
+      "Chevry-Cossigny",
+      "Nangis"
+    ]
+  },
+  {
+    "name": "Melun et sud",
+    "cities": [
+      "Melun",
+      "Dammarie-les-Lys",
+      "Le Mée-sur-Seine",
+      "Savigny-le-Temple",
+      "Combs-la-Ville",
+      "Moissy-Cramayel"
+    ]
+  },
+  {
+    "name": "Nord et est Seine-et-Marne",
+    "cities": [
+      "Coulommiers",
+      "Meaux",
+      "Lagny-sur-Marne",
+      "Serris",
+      "Bussy-Saint-Georges",
+      "Chelles",
+      "Torcy",
+      "Provins"
+    ]
+  },
+  {
+    "name": "Est de l’Île-de-France",
+    "cities": [
+      "Pontault-Combault",
+      "Roissy-en-Brie",
+      "Noisy-le-Grand",
+      "Champigny-sur-Marne",
+      "Villiers-sur-Marne",
+      "Boissy-Saint-Léger"
+    ]
+  }
+]

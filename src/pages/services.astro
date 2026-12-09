@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { company, services, euros } from '../lib/content';
+---
+<Base title="Nos services de rénovation" description={`Rénovation intérieure, cuisine, salle de bain, agencement et menuiserie en ${company.area}.`}>
+  <PageHeader eyebrow="Services" title="Nos services de rénovation" intro="Que vous rénoviez une pièce ou toute la maison, nous vous accompagnons de la visite jusqu’aux finitions." />
+
+  {services.map((s, i) => (
+    <section id={s.id} class:list={['section scroll-mt-24', i % 2 && 'bg-white border-y border-line']} aria-labelledby={`${s.id}-title`}>
+      <div class="container-site grid gap-10 lg:grid-cols-2 lg:items-center">
+        <img src={s.image.src} alt={s.image.alt} width="1200" height="800" loading={i ? 'lazy' : 'eager'} decoding="async" class:list={['aspect-[3/2] w-full rounded-lg object-cover', i % 2 && 'lg:order-2']} />
+        <div>
+          <h2 id={`${s.id}-title`} class="h2">{s.title}</h2>
+          <p class="mt-5 text-lg leading-relaxed text-muted">{s.description}</p>
+          <h3 class="mt-8 font-sans text-sm font-semibold uppercase tracking-widest">Prestations</h3>
+          <ul class="mt-4 space-y-2">
+            {s.items.map((it) => (
+              <li class="flex gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>{it}</li>
+            ))}
+          </ul>
+          {s.priceFrom !== null && (
+            <p class="mt-6"><span class="font-semibold">À partir de {euros(s.priceFrom)}</span> <span class="text-sm text-muted">— prix indicatif*</span></p>
+          )}
+          <a href={`/devis/?type=${s.id}`} class="btn btn-primary mt-8">Demander un devis {s.title.toLowerCase()}</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {company.priceNote && <p class="container-site pb-12 text-sm text-muted">* {company.priceNote}</p>}
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Rénovation complète d’une salle de bain",
+    "service": "Salle de bain",
+    "city": "Brie-Comte-Robert",
+    "description": "Remplacement de la baignoire par une grande douche vitrée, nouveau meuble double vasque et faïence claire.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&h=650&q=70",
+      "alt": "Salle de bain avec douche vitrée, meuble vasque gris et grand miroir"
+    }
+  },
+  {
+    "title": "Cuisine ouverte sur le séjour",
+    "service": "Cuisine",
+    "city": "Fontenay-Trésigny",
+    "description": "Ouverture de la cloison, îlot central avec rangements et suspensions au-dessus du plan de travail.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=900&h=650&q=70",
+      "alt": "Cuisine blanche ouverte avec îlot central, tabourets et suspensions"
+    }
+  },
+  {
+    "title": "Rénovation d’un séjour",
+    "service": "Rénovation intérieure",
+    "city": "Tournan-en-Brie",
+    "description": "Reprise des murs et plafonds, nouveau sol et éclairage repensé pour une pièce de vie plus lumineuse.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&h=650&q=70",
+      "alt": "Séjour aux tons clairs avec grand canapé d’angle et table basse ronde"
+    }
+  },
+  {
+    "title": "Dressing sur mesure",
+    "service": "Agencement et menuiserie",
+    "city": "Gretz-Armainvilliers",
+    "description": "Placard toute hauteur en bois avec penderies et étagères intégrées dans une chambre parentale.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&h=650&q=70",
+      "alt": "Grand placard sur mesure à portes en bois dans une pièce aux murs blancs"
+    }
+  },
+  {
+    "title": "Salle de bain avec douche à l’italienne",
+    "service": "Salle de bain",
+    "city": "Melun",
+    "description": "Douche de plain-pied, vasque suspendue et rangements intégrés dans une petite salle de bain lumineuse.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&h=650&q=70",
+      "alt": "Petite salle de bain blanche avec vasque suspendue, niche murale et plante"
+    }
+  },
+  {
+    "title": "Rénovation intérieure d’une maison",
+    "service": "Rénovation intérieure",
+    "city": "Coulommiers",
+    "description": "Parquet, peintures et éclairage d’un rez-de-chaussée ouvert entre salle à manger et salon.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&h=650&q=70",
+      "alt": "Salle à manger et salon rénovés avec parquet clair et grandes fenêtres"
+    }
+  }
+]
