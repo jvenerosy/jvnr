@@ -2,41 +2,50 @@
   "steps": [
     {
       "title": "Appel et diagnostic",
-      "text": "Vous décrivez la panne ou le projet. Nous posons les questions utiles et fixons un passage."
+      "text": "Vous décrivez la panne ou le projet. Nous posons les questions utiles et fixons un passage.",
+      "icon": "phone"
     },
     {
       "title": "Devis écrit",
-      "text": "Sur place, nous relevons l’installation et remettons un devis poste par poste."
+      "text": "Sur place, nous relevons l’installation et remettons un devis poste par poste.",
+      "icon": "file-text"
     },
     {
       "title": "Intervention",
-      "text": "Coupure, travaux, remise sous tension. Les gravats sont évacués le jour même."
+      "text": "Coupure, travaux, remise sous tension. Les gravats sont évacués le jour même.",
+      "icon": "wrench"
     },
     {
       "title": "Essais et remise",
-      "text": "Essais en votre présence, schéma et repérage du tableau remis."
+      "text": "Essais en votre présence, schéma et repérage du tableau remis.",
+      "icon": "gauge"
     }
   ],
   "commitments": [
     {
       "title": "Prix de départ affichés",
-      "text": "Chaque prestation a un prix de départ visible sur ce site."
+      "text": "Chaque prestation a un prix de départ visible sur ce site.",
+      "icon": "tag"
     },
     {
       "title": "Devis écrit avant travaux",
-      "text": "Aucun travail engagé sans votre accord sur un devis."
+      "text": "Aucun travail engagé sans votre accord sur un devis.",
+      "icon": "file-check"
     },
     {
       "title": "Essais en votre présence",
-      "text": "Chaque circuit est testé avant notre départ."
+      "text": "Chaque circuit est testé avant notre départ.",
+      "icon": "gauge"
     },
     {
       "title": "Tableau repéré",
-      "text": "Chaque disjoncteur est étiqueté, le schéma vous est remis."
+      "text": "Chaque disjoncteur est étiqueté, le schéma vous est remis.",
+      "icon": "list-checks"
     },
     {
       "title": "Chantier rangé",
-      "text": "Protection des sols, gravats évacués le jour même."
+      "text": "Protection des sols, gravats évacués le jour même.",
+      "icon": "brush-cleaning"
     }
   ]
 }

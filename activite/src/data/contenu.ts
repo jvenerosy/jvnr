@@ -96,21 +96,21 @@ export const needs = [
 
 /** Options : prix volontairement absents, chiffrés sur devis. */
 export const options = [
-  { title: 'Pages supplémentaires', text: 'Une page par service, par ville importante ou par type de chantier.' },
-  { title: 'Rédaction des textes', text: 'Je rédige à partir d’un échange avec vous, au lieu de partir de vos notes.' },
-  { title: 'Maintenance', text: 'Mises à jour et petites modifications, sans engagement obligatoire.' },
-  { title: 'Hébergement', text: 'Je peux m’en occuper, ou installer le site chez l’hébergeur de votre choix.' },
-  { title: 'Nom de domaine', text: 'Réservation ou transfert, à votre nom.' },
-  { title: 'Site marchand ou fonctionnalités spécifiques', text: 'Prise de rendez-vous, espace client, catalogue… étudiés au cas par cas.' },
+  { icon: 'file-plus', title: 'Pages supplémentaires', text: 'Une page par service, par ville importante ou par type de chantier.' },
+  { icon: 'pen-line', title: 'Rédaction des textes', text: 'Je rédige à partir d’un échange avec vous, au lieu de partir de vos notes.' },
+  { icon: 'wrench', title: 'Maintenance', text: 'Mises à jour et petites modifications, sans engagement obligatoire.' },
+  { icon: 'server', title: 'Hébergement', text: 'Je peux m’en occuper, ou installer le site chez l’hébergeur de votre choix.' },
+  { icon: 'globe', title: 'Nom de domaine', text: 'Réservation ou transfert, à votre nom.' },
+  { icon: 'shopping-cart', title: 'Site marchand ou fonctionnalités spécifiques', text: 'Prise de rendez-vous, espace client, catalogue… étudiés au cas par cas.' },
 ];
 
 /** Accueil : ce que le site doit faire. */
 export const siteJobs = [
-  { title: 'Rassurer', text: 'Qui vous êtes, depuis quand, où vous travaillez. Un visiteur qui ne vous connaît pas doit pouvoir vous faire confiance en une minute.' },
-  { title: 'Montrer les chantiers', text: 'Des photos de vrais travaux, avec la commune. C’est souvent ce qui décide un client.' },
-  { title: 'Expliquer les services', text: 'Ce que vous faites, ce que vous ne faites pas, en mots simples.' },
-  { title: 'Afficher la zone', text: 'Le visiteur doit savoir tout de suite si vous intervenez chez lui.' },
-  { title: 'Faciliter l’appel ou le devis', text: 'Un bouton d’appel toujours à portée de pouce et un formulaire court qui vous donne les bonnes informations.' },
+  { icon: 'shield-check', title: 'Rassurer', text: 'Qui vous êtes, depuis quand, où vous travaillez. Un visiteur qui ne vous connaît pas doit pouvoir vous faire confiance en une minute.' },
+  { icon: 'images', title: 'Montrer les chantiers', text: 'Des photos de vrais travaux, avec la commune. C’est souvent ce qui décide un client.' },
+  { icon: 'list-checks', title: 'Expliquer les services', text: 'Ce que vous faites, ce que vous ne faites pas, en mots simples.' },
+  { icon: 'map-pin', title: 'Afficher la zone', text: 'Le visiteur doit savoir tout de suite si vous intervenez chez lui.' },
+  { icon: 'phone-call', title: 'Faciliter l’appel ou le devis', text: 'Un bouton d’appel toujours à portée de pouce et un formulaire court qui vous donne les bonnes informations.' },
 ];
 
 /** Accueil : le projet en quatre étapes. */

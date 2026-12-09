@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import { site, formEndpoint } from '../config';
 import { formOptions as o } from '../data/contenu';
 import { phoneHref } from '../lib/contact';
+import Icon from '../components/Icon.astro';
 
 const field = 'mt-2 block w-full min-h-12 rounded-md border border-ink/40 bg-surface px-4 py-3 text-base aria-[invalid=true]:border-error aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-error';
 const label = 'block font-semibold';
@@ -105,9 +106,9 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
       <aside class="lg:col-span-4" aria-labelledby="direct">
         <div class="border-t-2 border-ink pt-6 lg:sticky lg:top-28">
           <h2 id="direct" class="font-sans text-xl font-semibold">Vous préférez appeler ?</h2>
-          <a href={phoneHref(site.phone)} class="mt-4 block font-display text-3xl font-bold tabular-nums hover:underline">{site.phone}</a>
-          <a href={`mailto:${site.email}`} class="link mt-3 inline-block">{site.email}</a>
-          <p class="mt-6 text-muted">Basé à {site.city}, en {site.department}. J’interviens en priorité en {site.area}.</p>
+          <a href={phoneHref(site.phone)} class="mt-4 flex items-center gap-3 font-display text-3xl font-bold tabular-nums hover:underline"><Icon name="phone" size={26} class="text-accent" />{site.phone}</a>
+          <a href={`mailto:${site.email}`} class="link mt-3 inline-flex items-center gap-2"><Icon name="mail" size={18} />{site.email}</a>
+          <p class="mt-6 flex gap-2 text-muted"><Icon name="map-pin" size={18} class="mt-1 text-accent" /><span>Basé à {site.city}, en {site.department}. J’interviens en priorité en {site.area}.</span></p>
         </div>
       </aside>
     </div>

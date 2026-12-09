@@ -16,7 +16,8 @@
       "src": "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=2000&q=65",
       "alt": "Carrés potagers en bois plantés de salades et de ciboulette"
     },
-    "priceFrom": 3500
+    "priceFrom": 3500,
+    "icon": "sprout"
   },
   {
     "id": "entretien",
@@ -34,7 +35,8 @@
       "src": "https://images.unsplash.com/photo-1710492873117-b790ba523fd4?auto=format&fit=crop&w=2000&q=65",
       "alt": "Mains gantées qui taillent un arbuste au sécateur"
     },
-    "priceFrom": 60
+    "priceFrom": 60,
+    "icon": "leaf"
   },
   {
     "id": "taille-elagage",
@@ -53,7 +55,8 @@
       "src": "https://images.unsplash.com/photo-1734079692079-172d8243ebd3?auto=format&fit=crop&w=2000&q=65",
       "alt": "Jardinier en veste verte qui taille une haie de thuyas au taille-haie"
     },
-    "priceFrom": 250
+    "priceFrom": 250,
+    "icon": "tree-deciduous"
   },
   {
     "id": "terrasses-clotures",
@@ -71,6 +74,7 @@
       "src": "https://images.unsplash.com/photo-1656646549633-80ad4bd2ab40?auto=format&fit=crop&w=2000&q=65",
       "alt": "Terrasse en bois avec table et chaises, au pied d’une maison entourée d’arbres"
     },
-    "priceFrom": 2800
+    "priceFrom": 2800,
+    "icon": "fence"
   }
 ]

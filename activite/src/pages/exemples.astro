@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Devices from '../components/Devices.astro';
 import FinalCta from '../components/FinalCta.astro';
+import Icon from '../components/Icon.astro';
 import { examples } from '../data/contenu';
 import { site } from '../config';
 ---
@@ -28,15 +29,15 @@ import { site } from '../config';
             <p class="lead mt-6">{x.goal}</p>
             <dl class="mt-8 space-y-6">
               <div>
-                <dt class="font-semibold">Client visé</dt>
+                <dt class="flex items-center gap-2 font-semibold"><Icon name="users" size={18} class="text-accent" />Client visé</dt>
                 <dd class="mt-1 text-muted">{x.audience}</dd>
               </div>
               <div>
-                <dt class="font-semibold">Mis en avant</dt>
+                <dt class="flex items-center gap-2 font-semibold"><Icon name="sparkles" size={18} class="text-accent" />Mis en avant</dt>
                 <dd class="mt-1"><ul class="list-disc space-y-1 pl-5 text-muted">{x.highlights.map((h) => <li>{h}</li>)}</ul></dd>
               </div>
               <div>
-                <dt class="font-semibold">Demande de devis</dt>
+                <dt class="flex items-center gap-2 font-semibold"><Icon name="file-text" size={18} class="text-accent" />Demande de devis</dt>
                 <dd class="mt-1 text-muted">{x.quotePath}</dd>
               </div>
             </dl>

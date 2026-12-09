@@ -163,6 +163,13 @@ content:
         label: Prestations
         type: string
         list: { min: 1, max: 12 }
+      - name: icon
+        label: Icône
+        type: string
+        description: "Facultatif. Nom d’une icône Lucide en minuscules, tel qu’affiché sur lucide.dev/icons (ex. « paint-roller », « bath »). Vide ou inconnu : icône par défaut."
+        pattern:
+          regex: '^[a-z0-9-]*$'
+          message: Minuscules, chiffres et tirets uniquement (nom Lucide).
       - name: priceFrom
         label: Prix « à partir de » (en euros TTC)
         type: number
@@ -205,6 +212,7 @@ content:
         fields:
           - { name: title, label: Titre de l’étape, type: string, required: true }
           - { name: text, label: Explication, type: text, required: true }
+          - { name: icon, label: Icône (facultatif), type: string, description: "Facultatif. Nom d’une icône Lucide en minuscules, tel qu’affiché sur lucide.dev/icons (ex. « paint-roller », « bath »). Vide ou inconnu : icône par défaut." }
       - name: commitments
         label: Engagements
         type: object
@@ -212,6 +220,7 @@ content:
         fields:
           - { name: title, label: Engagement, type: string, required: true }
           - { name: text, label: Explication, type: text, required: true }
+          - { name: icon, label: Icône (facultatif), type: string, description: "Facultatif. Nom d’une icône Lucide en minuscules, tel qu’affiché sur lucide.dev/icons (ex. « paint-roller », « bath »). Vide ou inconnu : icône par défaut." }
 
   - name: devis
     label: Formulaire de devis

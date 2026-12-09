@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site, offer } from '../config';
 import { phoneHref } from '../lib/contact';
+import Icon from '../components/Icon.astro';
 
 interface Props { title: string; description: string; /** Image Open Graph (chemin local). */ image?: string }
 const { title, description, image = '/images/exemples/carnet-bureau.jpg' } = Astro.props;
@@ -82,8 +83,8 @@ const jsonLd = {
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
         <details class="group lg:hidden">
           <summary class="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center gap-2 rounded-md border border-ink/30 px-3 font-medium [&::-webkit-details-marker]:hidden">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="group-open:hidden"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="hidden group-open:block"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></svg>
+            <Icon name="menu" class="group-open:hidden" />
+            <Icon name="x" class="hidden group-open:block" />
             Menu
           </summary>
           <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-ground shadow-sm">
@@ -110,9 +111,9 @@ const jsonLd = {
         <div class="md:col-span-3">
           <h2 class="font-sans text-base font-semibold">Contact</h2>
           <ul class="mt-4 space-y-2">
-            <li><a href={phoneHref(site.phone)} class="num hover:underline">{site.phone}</a></li>
-            <li><a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a></li>
-            {social.map((s) => <li><a href={s.url} rel="me noopener" class="hover:underline">{s.label}</a></li>)}
+            <li class="flex items-center gap-2.5"><Icon name="phone" size={18} class="text-accent-on-deep" /><a href={phoneHref(site.phone)} class="num hover:underline">{site.phone}</a></li>
+            <li class="flex items-center gap-2.5"><Icon name="mail" size={18} class="text-accent-on-deep" /><a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a></li>
+            {social.map((s) => <li><a href={s.url} rel="me noopener" class="inline-flex items-center gap-2 hover:underline">{s.label}<Icon name="external-link" size={14} /></a></li>)}
             <li><a href="/contact/" class="font-semibold text-accent-on-deep hover:underline">Discuter de mon projet</a></li>
           </ul>
         </div>

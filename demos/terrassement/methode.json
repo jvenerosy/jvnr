@@ -2,37 +2,45 @@
   "steps": [
     {
       "title": "Visite du terrain",
-      "text": "Nous regardons l’accès, la pente, la nature du sol et l’étude de sol si vous en avez une."
+      "text": "Nous regardons l’accès, la pente, la nature du sol et l’étude de sol si vous en avez une.",
+      "icon": "map-pin"
     },
     {
       "title": "Devis et planning",
-      "text": "Un devis par ouvrage (fouilles, fondations, murs) et des dates calées avec les autres entreprises."
+      "text": "Un devis par ouvrage (fouilles, fondations, murs) et des dates calées avec les autres entreprises.",
+      "icon": "calendar"
     },
     {
       "title": "Terrassement et fondations",
-      "text": "Réseaux repérés avant de creuser, fouilles, semelles, hérisson et dalle."
+      "text": "Réseaux repérés avant de creuser, fouilles, semelles, hérisson et dalle.",
+      "icon": "hammer"
     },
     {
       "title": "Maçonnerie et réception",
-      "text": "Murs montés, abords remis en état, réception des ouvrages ensemble."
+      "text": "Murs montés, abords remis en état, réception des ouvrages ensemble.",
+      "icon": "circle-check"
     }
   ],
   "commitments": [
     {
       "title": "Visite avant chiffrage",
-      "text": "Pas de prix au téléphone : le terrain décide du chantier."
+      "text": "Pas de prix au téléphone : le terrain décide du chantier.",
+      "icon": "search"
     },
     {
       "title": "Réseaux repérés",
-      "text": "Les déclarations obligatoires sont faites et les réseaux marqués avant le premier coup de pelle."
+      "text": "Les déclarations obligatoires sont faites et les réseaux marqués avant le premier coup de pelle.",
+      "icon": "cable"
     },
     {
       "title": "Terres gérées",
-      "text": "Évacuées ou régalées sur la parcelle, comme prévu au devis."
+      "text": "Évacuées ou régalées sur la parcelle, comme prévu au devis.",
+      "icon": "truck"
     },
     {
       "title": "Chantier tenu",
-      "text": "Accès protégé, voirie nettoyée, matériel rangé chaque soir."
+      "text": "Accès protégé, voirie nettoyée, matériel rangé chaque soir.",
+      "icon": "hard-hat"
     }
   ]
 }

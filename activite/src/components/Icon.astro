@@ -1,0 +1,21 @@
+---
+// Icône Lucide (paquet officiel lucide-static) rendue en SVG inline au build : aucun JavaScript côté client.
+// Nom en kebab-case, comme sur lucide.dev/icons (ex. « paint-roller »). Inconnu → `fallback` (avertissement au build).
+// Décorative par défaut (aria-hidden) : l'icône double toujours un texte. `label` seulement si elle est seule.
+// Taille et trait : props, puis la classe CSS .icon de chaque thème (stroke-width) ; couleur = currentColor.
+import * as lucide from 'lucide-static';
+
+interface Props { name?: string; fallback?: string; size?: number; class?: string; label?: string }
+const { name, fallback = 'circle', size = 20, class: cls = '', label } = Astro.props;
+const icons = lucide as unknown as Record<string, string>;
+const pascal = (n: string) => n.trim().replace(/(?:^|-)([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+let svg = name ? icons[pascal(name)] : undefined;
+if (name && !svg) console.warn(`[icône] « ${name} » n'existe pas dans Lucide, remplacée par « ${fallback} ».`);
+svg ??= icons[pascal(fallback)];
+const a11y = label ? `role="img" aria-label="${label.replace(/[&"<>]/g, '')}"` : 'aria-hidden="true"';
+const html = svg.trim()
+  .replace(/class="[^"]*"/, `class="icon ${cls}" ${a11y} focusable="false"`)
+  .replace('width="24"', `width="${size}"`)
+  .replace('height="24"', `height="${size}"`);
+---
+<Fragment set:html={html} />

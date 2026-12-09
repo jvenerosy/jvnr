@@ -14,7 +14,8 @@
       "src": "https://images.unsplash.com/photo-1772338537689-056082f100a9?auto=format&fit=crop&w=1400&q=65",
       "alt": "Main qui fixe une patte métallique au tournevis sur un mur blanc"
     },
-    "priceFrom": 90
+    "priceFrom": 90,
+    "icon": "zap"
   },
   {
     "id": "mise-aux-normes",
@@ -32,7 +33,8 @@
       "src": "https://images.unsplash.com/photo-1576446470246-499c738d1c8e?auto=format&fit=crop&w=1400&q=65",
       "alt": "Tableau électrique ouvert, disjoncteurs alignés et peignes de raccordement"
     },
-    "priceFrom": 1200
+    "priceFrom": 1200,
+    "icon": "shield-check"
   },
   {
     "id": "renovation-eclairage",
@@ -49,7 +51,8 @@
       "src": "https://images.unsplash.com/photo-1526116638181-d787e552d669?auto=format&fit=crop&w=1400&q=65",
       "alt": "Rail d’éclairage avec deux spots noirs au plafond"
     },
-    "priceFrom": 2500
+    "priceFrom": 2500,
+    "icon": "lightbulb"
   },
   {
     "id": "bornes-recharge",
@@ -66,6 +69,7 @@
       "src": "https://images.unsplash.com/photo-1600490819734-6311c5c6f517?auto=format&fit=crop&w=1400&q=65",
       "alt": "Borne de recharge murale noire fixée sur un mur de briques"
     },
-    "priceFrom": 1300
+    "priceFrom": 1300,
+    "icon": "plug-zap"
   }
 ]

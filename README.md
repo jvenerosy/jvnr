@@ -43,12 +43,14 @@ Tout le contenu est dans `content/` :
 | Fichier | Contenu |
 |---|---|
 | `entreprise.json` | nom, téléphone, e-mail, zone, textes d'accueil, images, logo, mentions légales, `noindex`, mention démo |
-| `services.json` | services : titre, textes, prestations, image, `priceFrom` (euros entiers, ou `null` pour masquer) |
+| `services.json` | services : titre, textes, prestations, image, `icon` facultatif (nom Lucide, ex. `paint-roller`), `priceFrom` (euros entiers, ou `null` pour masquer) |
 | `realisations.json` | réalisations : titre, type, commune, description, image |
 | `zones.json` | secteurs et communes desservies |
-| `methode.json` | étapes du projet et engagements |
+| `methode.json` | étapes du projet et engagements, chacun avec une `icon` Lucide facultative |
 | `devis.json` | choix « délai » et « budget » du formulaire |
 | `libelles.json` | titres de sections, boutons, libellés et messages d'erreur du formulaire, textes des pages intérieures, propres au métier ; `{name}`, `{area}` et `{tagline}` y sont remplacés |
+
+Icônes : [Lucide](https://lucide.dev/icons) (paquet `lucide-static`), SVG inline au build par `src/components/Icon.astro`, aucun JavaScript ; nom inconnu ou vide = icône par défaut.
 
 Images : une URL `https://…` ou un fichier déposé dans `public/images/` et référencé `/images/nom.jpg`, toujours avec un `alt`. Le comparateur avant/après (`beforeAfter`) reste masqué tant que les deux photos de la même pièce ne sont pas renseignées.
 Le build **refuse** un contenu invalide (téléphone, e-mail, prix, image, alt manquant, libellé manquant dans `libelles.json`, autre chose que 4 services pour le thème `terrassement`) avec un message qui indique le fichier et l'entrée.

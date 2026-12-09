@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
+import Icon from '../components/Icon.astro';
 import { offer, site } from '../config';
 import { methodSteps } from '../data/contenu';
 const principles = [
-  { title: 'Un interlocuteur unique', text: `Vous parlez à ${site.firstName} du début à la fin. Pas de commercial, pas de chef de projet intermédiaire.` },
-  { title: 'Sans jargon', text: 'Je vous explique ce que je fais et pourquoi, avec des mots simples. Vous décidez en connaissance de cause.' },
-  { title: 'Des étapes claires', text: 'À chaque étape, vous savez ce que j’attends de vous et ce que vous recevez.' },
-  { title: 'Un site qui évolue', text: 'Ajouter un chantier, un service ou une page doit rester simple, même dans deux ans.' },
+  { icon: 'user-round', title: 'Un interlocuteur unique', text: `Vous parlez à ${site.firstName} du début à la fin. Pas de commercial, pas de chef de projet intermédiaire.` },
+  { icon: 'message-square-text', title: 'Sans jargon', text: 'Je vous explique ce que je fais et pourquoi, avec des mots simples. Vous décidez en connaissance de cause.' },
+  { icon: 'list-ordered', title: 'Des étapes claires', text: 'À chaque étape, vous savez ce que j’attends de vous et ce que vous recevez.' },
+  { icon: 'trending-up', title: 'Un site qui évolue', text: 'Ajouter un chantier, un service ou une page doit rester simple, même dans deux ans.' },
 ];
 ---
 <Base title="Méthode" description={`Comment se déroule la création de votre site internet d’artisan : six étapes claires, un interlocuteur unique à ${site.city}, en ${site.department}, et un langage sans jargon.`}>
@@ -31,7 +32,7 @@ const principles = [
       <h2 id="principes">Ce sur quoi vous pouvez compter</h2>
       <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
         {principles.map((p) => (
-          <li class="border-t-2 border-ink pt-5"><h3>{p.title}</h3><p class="mt-2 text-muted">{p.text}</p></li>
+          <li class="border-t-2 border-ink pt-5"><Icon name={p.icon} size={24} class="text-accent" /><h3 class="mt-3">{p.title}</h3><p class="mt-2 text-muted">{p.text}</p></li>
         ))}
       </ul>
     </div>

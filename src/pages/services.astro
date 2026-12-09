@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
 import { company, services, euros, labels as l, fill } from '../lib/content';
 ---
 <Base title={l.services.metaTitle} description={fill(l.services.metaDescription)}>
@@ -18,7 +19,8 @@ import { company, services, euros, labels as l, fill } from '../lib/content';
       <img src={s.image.src} alt={s.image.alt} width="1600" height="686" loading={i ? 'lazy' : 'eager'} decoding="async" class="photo aspect-[4/3] w-full rounded-sm object-cover sm:aspect-[21/9]" />
       <div class="grid12 mt-8 gap-y-8">
         <div class="lg:col-span-7">
-          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          <Icon name={s.icon} fallback="hammer" size={32} class="text-num" />
+          <h2 id={`${s.id}-title`} class="mt-4">{s.title}</h2>
           <p class="mt-5 text-lg text-muted">{s.description}</p>
         </div>
         <div class="lg:col-span-5">

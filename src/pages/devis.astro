@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { company, steps, quoteOptions as o, labels, fill } from '../lib/content';
 const l = labels.devis;
@@ -121,7 +122,7 @@ const choice = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-sm borde
           ))}
         </ol>
         <p class="mt-8 border-t border-line pt-6 text-muted">{l.callPrompt}</p>
-        <a href={company.phoneHref} class="num link-draw font-serif text-3xl">{company.phone}</a>
+        <a href={company.phoneHref} class="num inline-flex items-center gap-3 font-serif text-3xl"><Icon name="phone" size={26} /><span class="link-draw">{company.phone}</span></a>
       </div>
     </aside>
     </div>

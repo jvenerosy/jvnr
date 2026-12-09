@@ -75,19 +75,21 @@ html[data-theme="terrassement"] {
 
 @layer base {
   [data-theme="paysage"] :is(h1, h2) { font-weight: 400; }
-  [data-theme="paysage"] h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.01em; }
+  [data-theme="paysage"] h1 { font-size: clamp(2.25rem, 4.2vw, 3.75rem); line-height: 1.05; letter-spacing: -0.01em; }
   [data-theme="paysage"] h2 { letter-spacing: 0; }
 
   [data-theme="electricite"] :is(h1, h2):not(.font-sans) { font-weight: 800; font-stretch: 66%; text-transform: uppercase; letter-spacing: 0; }
-  [data-theme="electricite"] h1:not(.font-sans) { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.92; }
+  [data-theme="electricite"] h1:not(.font-sans) { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 0.92; }
   [data-theme="electricite"] h2:not(.font-sans) { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 0.95; }
 
   [data-theme="terrassement"] :is(h1, h2):not(.font-sans) { font-weight: 800; letter-spacing: -0.01em; }
-  [data-theme="terrassement"] h1:not(.font-sans) { font-size: clamp(2.25rem, 6.5vw, 6rem); line-height: 0.95; overflow-wrap: break-word; hyphens: auto; }
+  [data-theme="terrassement"] h1:not(.font-sans) { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 0.95; overflow-wrap: break-word; hyphens: auto; }
   [data-theme="terrassement"] h2:not(.font-sans) { line-height: 1; }
 }
 
 @layer components {
+  [data-theme="electricite"] .icon { stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+  [data-theme="terrassement"] .icon { stroke-width: 2.25; }
   .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .smallcaps { font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-weight: 700; }
   /* Panneau étiquette (paysage) : posé sur la photo, angles droits. */

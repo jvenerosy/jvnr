@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { company, nav, services, zones, labels as l, theme, themeName } from '../lib/content';
 
 interface Props { title: string; description: string; current?: string }
@@ -72,15 +73,15 @@ const isCurrent = (href: string) => current.startsWith(href);
         </nav>
 
         <div class="hidden items-center gap-5 lg:flex">
-          <a href={company.phoneHref} class="num font-semibold whitespace-nowrap link-draw">{company.phone}</a>
+          <a href={company.phoneHref} class="num inline-flex items-center gap-2 font-semibold whitespace-nowrap"><Icon name="phone" size={18} /><span class="link-draw">{company.phone}</span></a>
           <a href="/devis/" class="btn btn-primary whitespace-nowrap">{l.nav.quote}</a>
         </div>
 
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
         <details class="group lg:hidden">
           <summary class="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center gap-2 rounded-sm border border-ink/30 px-3 font-medium [&::-webkit-details-marker]:hidden">
-            <span aria-hidden="true" class="text-lg leading-none group-open:hidden">☰</span>
-            <span aria-hidden="true" class="hidden text-lg leading-none group-open:inline">✕</span>
+            <Icon name="menu" class="group-open:hidden" />
+            <Icon name="x" class="hidden group-open:block" />
             Menu
           </summary>
           <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-ground">
@@ -107,8 +108,8 @@ const isCurrent = (href: string) => current.startsWith(href);
         <div class="lg:col-span-3">
           <h2 class="font-sans text-base font-semibold">Contact</h2>
           <ul class="mt-4 space-y-2">
-            <li><a href={company.phoneHref} class="num link-draw">{company.phone}</a></li>
-            <li><a href={`mailto:${company.email}`} class="link-draw">{company.email}</a></li>
+            <li class="flex items-center gap-2.5"><Icon name="phone" size={18} /><a href={company.phoneHref} class="num link-draw">{company.phone}</a></li>
+            <li class="flex items-center gap-2.5"><Icon name="mail" size={18} /><a href={`mailto:${company.email}`} class="link-draw">{company.email}</a></li>
             <li><a href="/devis/" class="link-draw font-semibold text-accent-on-band">{l.nav.quote}</a></li>
           </ul>
         </div>
@@ -129,7 +130,7 @@ const isCurrent = (href: string) => current.startsWith(href);
     <!-- Barre d'action mobile : le padding-bottom du body évite qu'elle masque le pied de page. -->
     <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-line bg-ground/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <a href={company.phoneHref} class="btn btn-secondary">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <Icon name="phone" size={18} />
         {l.nav.call}
       </a>
       <a href="/devis/" class="btn btn-primary">{l.nav.quoteShort}</a>

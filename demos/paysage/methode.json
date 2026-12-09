@@ -2,37 +2,45 @@
   "steps": [
     {
       "title": "Visite du jardin",
-      "text": "Nous venons voir le terrain, l’exposition, la nature du sol et ce que vous voulez en faire."
+      "text": "Nous venons voir le terrain, l’exposition, la nature du sol et ce que vous voulez en faire.",
+      "icon": "map"
     },
     {
       "title": "Plan et devis",
-      "text": "Vous recevez un plan simple et un devis poste par poste, avec la période conseillée pour les travaux."
+      "text": "Vous recevez un plan simple et un devis poste par poste, avec la période conseillée pour les travaux.",
+      "icon": "clipboard-list"
     },
     {
       "title": "Travaux de saison",
-      "text": "Nous plantons et taillons au bon moment de l’année, et laissons le jardin propre chaque soir."
+      "text": "Nous plantons et taillons au bon moment de l’année, et laissons le jardin propre chaque soir.",
+      "icon": "shovel"
     },
     {
       "title": "Suivi",
-      "text": "Nous repassons après la reprise des plantations et proposons un entretien si vous le souhaitez."
+      "text": "Nous repassons après la reprise des plantations et proposons un entretien si vous le souhaitez.",
+      "icon": "calendar-check"
     }
   ],
   "commitments": [
     {
       "title": "Un devis détaillé",
-      "text": "Chaque poste est chiffré : végétaux, main-d’œuvre, évacuation des déchets verts."
+      "text": "Chaque poste est chiffré : végétaux, main-d’œuvre, évacuation des déchets verts.",
+      "icon": "file-text"
     },
     {
       "title": "La bonne saison",
-      "text": "Nous vous disons quand planter ou tailler, quitte à décaler un chantier de quelques semaines."
+      "text": "Nous vous disons quand planter ou tailler, quitte à décaler un chantier de quelques semaines.",
+      "icon": "sun"
     },
     {
       "title": "Des déchets verts évacués",
-      "text": "Branches broyées ou emportées : le jardin est rendu propre."
+      "text": "Branches broyées ou emportées : le jardin est rendu propre.",
+      "icon": "recycle"
     },
     {
       "title": "Un interlocuteur",
-      "text": "La même personne suit votre jardin, de la visite à l’entretien."
+      "text": "La même personne suit votre jardin, de la visite à l’entretien.",
+      "icon": "user-round"
     }
   ]
 }

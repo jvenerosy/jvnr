@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import Steps from '../components/Steps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Hero from '../components/home/Hero.astro';
@@ -40,7 +41,7 @@ const stepsImg = company.aboutImage;
       <ul class="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {commitments.map((c) => (
           <li class="border-t border-on-band/25 pt-5">
-            <h3>{c.title}</h3>
+            <h3 class="flex items-center gap-3"><Icon name={c.icon} fallback="circle-check" size={22} class="text-accent-on-band" />{c.title}</h3>
             <p class="mt-2 text-on-band-muted">{c.text}</p>
           </li>
         ))}

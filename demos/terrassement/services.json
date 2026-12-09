@@ -14,7 +14,8 @@
       "src": "https://images.unsplash.com/photo-1759950345011-ee5a96640e00?auto=format&fit=crop&w=1400&q=65",
       "alt": "Mini-pelle jaune qui creuse une tranchée dans un terrain herbeux"
     },
-    "priceFrom": 2500
+    "priceFrom": 2500,
+    "icon": "shovel"
   },
   {
     "id": "fondations-dalles",
@@ -31,7 +32,8 @@
       "src": "https://images.unsplash.com/photo-1673978484202-ea21a0750148?auto=format&fit=crop&w=1400&q=65",
       "alt": "Béton coulé sur le ferraillage d’une dalle"
     },
-    "priceFrom": 4500
+    "priceFrom": 4500,
+    "icon": "layers"
   },
   {
     "id": "maconnerie",
@@ -48,7 +50,8 @@
       "src": "https://images.unsplash.com/photo-1586417753090-9058c92b350d?auto=format&fit=crop&w=1400&q=65",
       "alt": "Mur en pierres maçonnées aux joints apparents"
     },
-    "priceFrom": 6000
+    "priceFrom": 6000,
+    "icon": "brick-wall"
   },
   {
     "id": "amenagements-exterieurs",
@@ -65,6 +68,7 @@
       "src": "https://images.unsplash.com/photo-1792284085022-e736f9db3d9b?auto=format&fit=crop&w=1400&q=65",
       "alt": "Cour pavée à joints engazonnés devant un portail"
     },
-    "priceFrom": 3000
+    "priceFrom": 3000,
+    "icon": "trees"
   }
 ]
