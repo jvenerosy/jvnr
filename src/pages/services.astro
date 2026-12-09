@@ -20,7 +20,7 @@ import { company, services, euros } from '../lib/content';
               <li class="flex gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>{it}</li>
             ))}
           </ul>
-          {s.priceFrom !== null && (
+          {s.priceFrom != null && (
             <p class="mt-6"><span class="font-semibold">À partir de {euros(s.priceFrom)}</span> <span class="text-sm text-muted">— prix indicatif*</span></p>
           )}
           <a href={`/devis/?type=${s.id}`} class="btn btn-primary mt-8">Demander un devis {s.title.toLowerCase()}</a>

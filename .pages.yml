@@ -1,0 +1,222 @@
+# Back office Pages CMS (https://pagescms.org) : décrit les champs de content/*.json
+# avec des libellés pour le client. Les règles (téléphone, e-mail, prix, images) doivent
+# rester alignées sur src/lib/validate.ts ; tests/quote.test.ts vérifie les regex ci-dessous.
+
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+  rename: safe          # noms de fichiers sans espaces ni accents (attendu par le build)
+  maxsize: 2MB
+
+settings:
+  content:
+    merge: true         # conserve les clés non décrites ici au lieu de les supprimer
+
+components:
+  photo:
+    type: object
+    label: Photo
+    required: true
+    fields:
+      - name: src
+        label: Image
+        type: image
+        required: true
+        description: Format paysage conseillé (au moins 1 200 pixels de large), 2 Mo maximum.
+      - name: alt
+        label: Description de la photo
+        type: string
+        required: true
+        description: Ce que montre la photo, en une phrase (lue par les malvoyants et Google). Ex. « Cuisine blanche avec îlot central ».
+        options: { minlength: 5, maxlength: 160 }
+
+content:
+  - name: entreprise
+    label: Mon entreprise
+    type: file
+    path: content/entreprise.json
+    fields:
+      - name: name
+        label: Nom de l’entreprise
+        type: string
+        required: true
+        options: { maxlength: 60 }
+      - name: tagline
+        label: Activité en une ligne
+        type: string
+        required: true
+        options: { maxlength: 120 }
+      - name: phone
+        label: Téléphone
+        type: string
+        required: true
+        description: Numéro français, ex. 01 23 45 67 89 ou +33 1 23 45 67 89.
+        pattern:
+          # regex-telephone
+          regex: '^(?:\+33|0033|0)[\s.\-]*[1-9](?:[\s.\-]*\d){8}$'
+          message: Numéro de téléphone français invalide (ex. 01 23 45 67 89).
+      - name: email
+        label: Adresse e-mail
+        type: string
+        required: true
+        pattern:
+          # regex-email
+          regex: '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$'
+          message: Adresse e-mail invalide (ex. contact@mon-entreprise.fr).
+      - name: area
+        label: Zone d’intervention (une ligne)
+        type: string
+        required: true
+        description: Ex. « Seine-et-Marne et est de l’Île-de-France ».
+      - name: logo
+        label: Logo (facultatif)
+        type: image
+        description: Laisser vide pour afficher le nom de l’entreprise en texte.
+      - name: heroTitle
+        label: Grand titre de la page d’accueil
+        type: string
+        required: true
+        options: { maxlength: 90 }
+      - name: heroSubtitle
+        label: Phrase sous le grand titre
+        type: text
+        required: true
+        options: { maxlength: 220 }
+      - name: heroImage
+        label: Grande photo de la page d’accueil
+        component: photo
+      - name: aboutImage
+        label: Photo de la page « L’entreprise »
+        component: photo
+      - name: beforeAfter
+        label: Comparateur avant / après (page Réalisations)
+        type: object
+        fields:
+          - { name: before, label: Photo « avant », component: photo }
+          - { name: after, label: Photo « après », component: photo }
+      - name: priceNote
+        label: Note sous les prix
+        type: text
+        description: Précision affichée sous les prix « à partir de » (TTC, fournitures, etc.).
+      - name: legal
+        label: Mentions légales
+        type: object
+        fields:
+          - { name: publisher, label: Éditeur du site (nom, statut, SIRET, adresse), type: text, required: true }
+          - name: publisherContact
+            label: E-mail de l’éditeur
+            type: string
+            required: true
+            pattern:
+              regex: '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$'
+              message: Adresse e-mail invalide.
+          - { name: host, label: Hébergeur (nom, adresse, téléphone), type: text, required: true }
+      - name: footerNote
+        label: Petite ligne en bas de page
+        type: string
+      # Réglages réservés au développeur : visibles mais non modifiables par le client.
+      - { name: demoNotice, label: Mention « site de démonstration » (réglage développeur), type: string, readonly: true }
+      - { name: noindex, label: Masquer le site de Google (réglage développeur), type: boolean, readonly: true }
+
+  - name: services
+    label: Services et prix
+    type: file
+    path: content/services.json
+    list: true
+    fields:
+      - name: title
+        label: Nom du service
+        type: string
+        required: true
+        options: { maxlength: 60 }
+      - name: id
+        label: Identifiant (adresse web)
+        type: string
+        required: true
+        description: Minuscules, chiffres et tirets uniquement, ex. « salle-de-bain ». À ne pas changer une fois le site en ligne.
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Uniquement des minuscules sans accent, des chiffres et des tirets.
+      - name: short
+        label: Résumé (page d’accueil)
+        type: text
+        required: true
+        options: { maxlength: 180 }
+      - name: description
+        label: Description détaillée (page Services)
+        type: text
+        required: true
+      - name: items
+        label: Prestations
+        type: string
+        list: { min: 1, max: 12 }
+      - name: priceFrom
+        label: Prix « à partir de » (en euros TTC)
+        type: number
+        description: Nombre entier sans espace ni symbole, ex. 8000. Laisser vide pour ne pas afficher de prix.
+        options: { min: 0, max: 10000000 }
+      - name: image
+        label: Photo du service
+        component: photo
+
+  - name: realisations
+    label: Réalisations
+    type: file
+    path: content/realisations.json
+    list: true
+    fields:
+      - { name: title, label: Titre du chantier, type: string, required: true, options: { maxlength: 90 } }
+      - { name: service, label: Type de travaux, type: string, required: true, description: "Ex. « Salle de bain », « Cuisine »." }
+      - { name: city, label: Commune, type: string, required: true }
+      - { name: description, label: Description courte, type: text, required: true, options: { maxlength: 300 } }
+      - { name: image, label: Photo du chantier, component: photo }
+
+  - name: zones
+    label: Zone d’intervention
+    type: file
+    path: content/zones.json
+    list: true
+    fields:
+      - { name: name, label: Nom du secteur, type: string, required: true }
+      - { name: cities, label: Communes, type: string, list: { min: 1 } }
+
+  - name: methode
+    label: Méthode et engagements
+    type: file
+    path: content/methode.json
+    fields:
+      - name: steps
+        label: Étapes d’un projet
+        type: object
+        list: { min: 1, max: 6 }
+        fields:
+          - { name: title, label: Titre de l’étape, type: string, required: true }
+          - { name: text, label: Explication, type: text, required: true }
+      - name: commitments
+        label: Engagements
+        type: object
+        list: { min: 1, max: 9 }
+        fields:
+          - { name: title, label: Engagement, type: string, required: true }
+          - { name: text, label: Explication, type: text, required: true }
+
+  - name: devis
+    label: Formulaire de devis
+    type: file
+    path: content/devis.json
+    fields:
+      - name: delays
+        label: Choix « Délai souhaité »
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: label, label: Texte affiché, type: string, required: true }
+          - { name: value, label: Code interne, type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - name: budgets
+        label: Choix « Budget envisagé »
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: label, label: Texte affiché, type: string, required: true }
+          - { name: value, label: Code interne, type: string, required: true, pattern: '^[a-z0-9-]+$' }

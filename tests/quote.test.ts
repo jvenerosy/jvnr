@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateQuote } from '../src/lib/quote.ts';
-import { isFrenchPhone, isImageSrc, isPrice, phoneHref, checkContent } from '../src/lib/validate.ts';
+import { isEmail, isFrenchPhone, isImageSrc, isPrice, phoneHref, checkContent } from '../src/lib/validate.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), 'utf8'));
 const devis = json('devis.json');
@@ -51,4 +51,14 @@ test('une saisie erronée dans le contenu est détectée', () => {
   services[0] = { ...services[0], priceFrom: 'gratuit', image: { src: 'javascript:x', alt: '' } };
   const errs = checkContent({ entreprise: ent, services, realisations: json('realisations.json') });
   assert.equal(errs.length, 5, errs.join('\n'));
+});
+
+test('les regex du back office (.pages.yml) suivent les règles du build', () => {
+  const yml = readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8');
+  const rx = (marker: string) => new RegExp(yml.split(`# ${marker}`)[1].match(/regex: '([^']+)'/)![1]);
+  const phone = rx('regex-telephone');
+  for (const v of ['0612345678', '06.12.34.56.78', '+33 6 12 34 56 78', '0033612345678', '01 00 00 00 00', '12345', '0012345678', '+33 0 12 34 56 78', '06 12 34 56 7', 'abc'])
+    assert.equal(phone.test(v), isFrenchPhone(v), v);
+  const email = rx('regex-email');
+  for (const v of ['a@b.fr', 'marie@', 'a b@c.fr', 'x@y.z']) assert.equal(email.test(v), isEmail(v), v);
 });

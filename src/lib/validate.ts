@@ -54,7 +54,7 @@ export function checkContent(c: ContentToCheck): string[] {
     const w = `services.json n°${i + 1} (${s.title})`;
     if (!/^[a-z0-9-]+$/.test(s.id ?? '') || ids.has(s.id)) errs.push(`${w} : id invalide ou en double (minuscules, chiffres, tirets).`);
     ids.add(s.id);
-    if (!isPrice(s.priceFrom)) errs.push(`${w} : prix invalide (nombre entier en euros, ou null).`);
+    if (!isPrice(s.priceFrom ?? null)) errs.push(`${w} : prix invalide (nombre entier en euros, ou null).`);
     img(w, s.image);
   });
   c.realisations.forEach((p, i) => {

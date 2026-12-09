@@ -40,3 +40,17 @@ Le build **refuse** un contenu invalide (téléphone, e-mail, prix, image, alt m
 
 Le `Dockerfile` construit le site (tests compris : un contenu invalide bloque le déploiement) et le sert avec nginx (`nginx.conf` : CSP, en-têtes de sécurité, cache des assets).
 Dans Coolify : nouvelle ressource depuis le dépôt GitHub, build pack **Dockerfile**, port **80**. Aucune variable d'environnement.
+
+## Back office client (Pages CMS)
+
+Le client modifie son contenu dans [Pages CMS](https://pagescms.org) : formulaires en français, connexion par e-mail, aucun compte GitHub. Chaque enregistrement crée un commit sur le dépôt et Coolify redéploie le site. Si une saisie est invalide, le build échoue et l'ancienne version reste en ligne.
+Les champs, libellés et règles (téléphone, e-mail, prix, photos + description) sont dans `.pages.yml`. Les photos envoyées vont dans `public/images/`.
+
+Brancher une nouvelle copie du template :
+1. Créer le dépôt du client sur le GitHub du propriétaire (copie de ce template).
+2. Installer la GitHub App de l'instance Pages CMS sur ce dépôt (GitHub → Settings → GitHub Apps → Configure → ajouter le dépôt).
+3. Ouvrir l'instance Pages CMS (connecté avec GitHub), choisir le dépôt et la branche de production : `.pages.yml` est lu automatiquement.
+4. Onglet **Collaborators** → **Invite collaborator** → e-mail du client. Il reçoit une invitation et se connecte avec un code envoyé par e-mail.
+5. Dans Coolify, vérifier que le déploiement automatique sur push est activé pour cette branche.
+
+À garder en tête : si on ajoute une clé dans `content/*.json`, il faut la décrire dans `.pages.yml` (sinon elle reste conservée mais n'est pas modifiable). Les regex téléphone/e-mail de `.pages.yml` sont vérifiées par `npm test` contre celles du build.
