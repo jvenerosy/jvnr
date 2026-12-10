@@ -164,6 +164,7 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    {!noindex && <script is:inline defer src="https://analytics.jvnr.fr/script.js" data-website-id="5f1a2ae4-4444-4bdc-979c-2ea0f4ecfdd4"></script>}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body class="pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">
@@ -184,11 +185,11 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
           </ul>
         </nav>
         <div class="hidden items-center gap-5 lg:flex">
-          <a href={phoneHref(site.phone)} class="num hidden items-center gap-2 font-semibold whitespace-nowrap hover:underline xl:inline-flex">
+          <a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="num hidden items-center gap-2 font-semibold whitespace-nowrap hover:underline xl:inline-flex">
             <Icon name="phone" size={18} class="text-accent" />
             {site.phone}
           </a>
-          <a href="/contact/" class:list={['btn btn-primary whitespace-nowrap', isCurrent('/contact/') && 'bg-accent-hover ring-2 ring-accent ring-offset-2 ring-offset-ground']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Discuter de mon projet</a>
+          <a href="/contact/" data-umami-event="clic-contact" class:list={['btn btn-primary whitespace-nowrap', isCurrent('/contact/') && 'bg-accent-hover ring-2 ring-accent ring-offset-2 ring-offset-ground']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Discuter de mon projet</a>
         </div>
 
         <!-- Menu mobile sans JavaScript : <details> natif, accessible au clavier. -->
@@ -202,7 +203,7 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
             <ul class="wrap flex flex-col py-3 text-lg">
               <li><a href="/" class:list={['block py-3 underline-offset-8', path === '/' && 'font-semibold underline decoration-accent decoration-2']} aria-current={path === '/' ? 'page' : undefined}>Accueil</a></li>
               {nav.map((l) => <li><a href={l.href} class:list={['block py-3 underline-offset-8', isCurrent(l.href) && 'font-semibold underline decoration-accent decoration-2']} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
-              <li><a href="/contact/" class:list={['block py-3 font-semibold text-accent underline-offset-8', isCurrent('/contact/') && 'underline decoration-accent decoration-2']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a></li>
+              <li><a href="/contact/" data-umami-event="clic-contact" class:list={['block py-3 font-semibold text-accent underline-offset-8', isCurrent('/contact/') && 'underline decoration-accent decoration-2']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a></li>
             </ul>
           </nav>
         </details>
@@ -222,10 +223,10 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
         <div class="md:col-span-3">
           <h2 class="font-sans text-base font-semibold">Contact</h2>
           <ul class="mt-4 space-y-2">
-            <li class="flex items-center gap-2.5"><Icon name="phone" size={18} class="text-accent-on-deep" /><a href={phoneHref(site.phone)} class="num hover:underline">{site.phone}</a></li>
+            <li class="flex items-center gap-2.5"><Icon name="phone" size={18} class="text-accent-on-deep" /><a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="num hover:underline">{site.phone}</a></li>
             <li class="flex items-center gap-2.5"><Icon name="mail" size={18} class="text-accent-on-deep" /><a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a></li>
             {social.map((s) => <li><a href={s.url} rel="me noopener" class="inline-flex items-center gap-2 hover:underline">{s.label}<Icon name="external-link" size={14} /></a></li>)}
-            <li><a href="/contact/" class="font-semibold text-accent-on-deep hover:underline">Discuter de mon projet</a></li>
+            <li><a href="/contact/" data-umami-event="clic-contact" class="font-semibold text-accent-on-deep hover:underline">Discuter de mon projet</a></li>
           </ul>
         </div>
         <div class="md:col-span-3">
@@ -233,7 +234,7 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
           <ul class="mt-4 space-y-2">
             <li><a href="/" class="hover:underline">Accueil</a></li>
             {nav.map((l) => <li><a href={l.href} class="hover:underline">{l.label}</a></li>)}
-            <li><a href="/contact/" class="hover:underline">Contact</a></li>
+            <li><a href="/contact/" data-umami-event="clic-contact" class="hover:underline">Contact</a></li>
             <li><a href="/mentions-legales/" class="hover:underline">Mentions légales</a></li>
             <li><a href="/confidentialite/" class="hover:underline">Confidentialité</a></li>
           </ul>
@@ -246,8 +247,8 @@ const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': grap
 
     <!-- Barre d'action mobile : le padding-bottom du body évite qu'elle masque le pied de page. -->
     <nav aria-label="Actions rapides" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] gap-2 border-t border-line bg-ground px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-      <a href={phoneHref(site.phone)} class="btn btn-secondary px-4 text-[0.9375rem] whitespace-nowrap"><Icon name="phone" size={18} />Appeler</a>
-      <a href="/contact/" class:list={['btn btn-primary px-3 text-[0.9375rem] leading-tight', isCurrent('/contact/') && 'bg-accent-hover ring-2 ring-accent ring-offset-2 ring-offset-ground']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Discuter de mon projet</a>
+      <a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="btn btn-secondary px-4 text-[0.9375rem] whitespace-nowrap"><Icon name="phone" size={18} />Appeler</a>
+      <a href="/contact/" data-umami-event="clic-contact" class:list={['btn btn-primary px-3 text-[0.9375rem] leading-tight', isCurrent('/contact/') && 'bg-accent-hover ring-2 ring-accent ring-offset-2 ring-offset-ground']} aria-current={isCurrent('/contact/') ? 'page' : undefined}>Discuter de mon projet</a>
     </nav>
   </body>
 </html>

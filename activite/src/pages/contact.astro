@@ -109,7 +109,7 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
 
         <div id="contact-success" class="hidden border-t-2 border-ink pt-8" tabindex="-1" role="status" aria-live="polite">
           <h2>Merci pour votre demande</h2>
-          <p id="success-text" class="mt-4 text-lg text-muted">Je vous recontacte rapidement pour en parler. Si c’est urgent : <a href={phoneHref(site.phone)} class="link tabular-nums">{site.phone}</a>.</p>
+          <p id="success-text" class="mt-4 text-lg text-muted">Je vous recontacte rapidement pour en parler. Si c’est urgent : <a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="link tabular-nums">{site.phone}</a>.</p>
           {!formEndpoint && <p id="simulated" class="mt-6 hidden rounded-md bg-surface p-4 text-sm text-muted">Envoi simulé : aucun service d’envoi n’est encore branché, rien n’a été transmis.</p>}
           <a href="/" class="btn btn-secondary mt-8">Retour à l’accueil</a>
         </div>
@@ -118,7 +118,7 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
       <aside class="lg:col-span-4" aria-labelledby="direct">
         <div class="border-t-2 border-ink pt-6 lg:sticky lg:top-28">
           <h2 id="direct" class="font-sans text-xl font-semibold">Vous préférez appeler ?</h2>
-          <a href={phoneHref(site.phone)} class="mt-4 flex items-center gap-3 font-display text-3xl font-bold tabular-nums hover:underline"><Icon name="phone" size={26} class="text-accent" />{site.phone}</a>
+          <a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="mt-4 flex items-center gap-3 font-display text-3xl font-bold tabular-nums hover:underline"><Icon name="phone" size={26} class="text-accent" />{site.phone}</a>
           <a href={`mailto:${site.email}`} class="link mt-3 inline-flex items-center gap-2"><Icon name="mail" size={18} />{site.email}</a>
           <p class="mt-6 flex gap-2 text-muted"><Icon name="map-pin" size={18} class="mt-1 text-accent" /><span>Basé à {site.city}, en {site.department}. Je travaille à distance avec des artisans {site.area}.</span></p>
         </div>
@@ -248,6 +248,11 @@ const placeholders: Record<string, string> = { phone: '06 12 34 56 78', email: '
     sendError.classList.add('hidden');
     try {
       const sent = await sendRequest(data);
+      if (sent && !data.website?.trim()) {
+        try {
+          (window as unknown as { umami?: { track?: (name: string) => void } }).umami?.track?.('envoi-formulaire-contact');
+        } catch {}
+      }
       document.querySelector('#simulated')?.classList.toggle('hidden', sent);
       form.classList.add('hidden');
       success.classList.remove('hidden');

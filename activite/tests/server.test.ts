@@ -28,12 +28,16 @@ before(() => {
   fixtureRoot = mkdtempSync(join(tmpdir(), 'jvnr-server-test-'));
   distDir = join(fixtureRoot, 'dist');
   mkdirSync(join(distDir, '_astro'), { recursive: true });
+  mkdirSync(join(distDir, 'contact'), { recursive: true });
   mkdirSync(join(distDir, 'exemples', 'paysage', '_astro'), { recursive: true });
+  mkdirSync(join(distDir, 'exemples', 'renovation'), { recursive: true });
   writeFileSync(join(fixtureRoot, 'secret.txt'), 'TOP_SECRET_OUTSIDE_DIST');
   writeFileSync(join(distDir, 'index.html'), `<!doctype html><html><body>${'Bonjour jvnr '.repeat(120)}</body></html>`);
+  writeFileSync(join(distDir, 'contact', 'index.html'), '<!doctype html><html><body>Page contact</body></html>');
   writeFileSync(join(distDir, '404.html'), '<!doctype html><html><body>Page introuvable</body></html>');
   writeFileSync(join(distDir, '_astro', 'app.abc123.js'), 'console.log("ok");');
   writeFileSync(join(distDir, 'exemples', 'paysage', 'index.html'), '<!doctype html><html><body>Démo paysage</body></html>');
+  writeFileSync(join(distDir, 'exemples', 'renovation', 'index.html'), '<!doctype html><html><body>Démo rénovation</body></html>');
   writeFileSync(join(distDir, 'exemples', 'paysage', '_astro', 'demo.xyz.css'), 'body{color:#000}');
 });
 
@@ -434,8 +438,11 @@ describe('server.mjs — fichiers statiques, sécurité, cache et anti path-trav
     try {
       const r = await rawGet(srv.port, '/', { 'Accept-Encoding': 'gzip' });
       assert.equal(r.status, 200);
-      assert.match(String(r.headers['content-security-policy']), /connect-src 'self'/);
-      assert.match(String(r.headers['content-security-policy']), /frame-ancestors 'none'/);
+      const csp = String(r.headers['content-security-policy']);
+      assert.match(csp, /script-src 'self' https:\/\/analytics\.jvnr\.fr(?:;|$)/);
+      assert.match(csp, /connect-src 'self' https:\/\/analytics\.jvnr\.fr(?:;|$)/);
+      assert.match(csp, /frame-ancestors 'none'/);
+      assert.doesNotMatch(csp, /unsafe-inline|\*/);
       assert.equal(r.headers['x-content-type-options'], 'nosniff');
       assert.equal(r.headers['referrer-policy'], 'strict-origin-when-cross-origin');
       assert.equal(r.headers['permissions-policy'], 'camera=(), microphone=(), geolocation=()');
@@ -481,6 +488,35 @@ describe('server.mjs — fichiers statiques, sécurité, cache et anti path-trav
         assert.equal(res.status, 403, `path=${badPath}`);
         assert.doesNotMatch(res.body.toString('utf8'), /TOP_SECRET/);
       }
+    } finally {
+      await srv.close();
+    }
+  });
+
+  test('conserve intégralement les paramètres UTM sur /, /contact/ et /exemples/renovation/ (avec ou sans / final)', async () => {
+    const srv = await startTestServer();
+    try {
+      const utm = '?utm_source=email&utm_medium=prospection&utm_campaign=vague_2026_12_11&utm_content=exemple_renovation';
+
+      const homeRes = await fetch(`${srv.baseUrl}/${utm}`, { redirect: 'manual' });
+      assert.equal(homeRes.status, 200);
+      assert.match(await homeRes.text(), /Bonjour jvnr/);
+
+      const contactNoSlash = await fetch(`${srv.baseUrl}/contact${utm}`, { redirect: 'manual' });
+      assert.equal(contactNoSlash.status, 301);
+      assert.equal(contactNoSlash.headers.get('location'), `/contact/${utm}`);
+
+      const contactWithSlash = await fetch(`${srv.baseUrl}/contact/${utm}`, { redirect: 'manual' });
+      assert.equal(contactWithSlash.status, 200);
+      assert.match(await contactWithSlash.text(), /Page contact/);
+
+      const demoNoSlash = await fetch(`${srv.baseUrl}/exemples/renovation${utm}`, { redirect: 'manual' });
+      assert.equal(demoNoSlash.status, 301);
+      assert.equal(demoNoSlash.headers.get('location'), `/exemples/renovation/${utm}`);
+
+      const demoWithSlash = await fetch(`${srv.baseUrl}/exemples/renovation/${utm}`, { redirect: 'manual' });
+      assert.equal(demoWithSlash.status, 200);
+      assert.match(await demoWithSlash.text(), /Démo rénovation/);
     } finally {
       await srv.close();
     }

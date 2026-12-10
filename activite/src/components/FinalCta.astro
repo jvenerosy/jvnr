@@ -14,8 +14,8 @@ const {
       <p class="mt-6 text-lg text-on-deep-muted">{text}</p>
     </div>
     <div class="flex flex-col gap-4 lg:col-span-4 lg:items-end">
-      <a href="/contact/" class="btn btn-on-deep min-h-14 w-full px-8 text-lg sm:w-auto">Discuter de mon projet</a>
-      <p class="text-on-deep-muted">ou appelez le <a href={phoneHref(site.phone)} class="num font-semibold text-on-deep underline underline-offset-4">{site.phone}</a></p>
+      <a href="/contact/" data-umami-event="clic-contact" class="btn btn-on-deep min-h-14 w-full px-8 text-lg sm:w-auto">Discuter de mon projet</a>
+      <p class="text-on-deep-muted">ou appelez le <a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="num font-semibold text-on-deep underline underline-offset-4">{site.phone}</a></p>
     </div>
   </div>
 </section>

@@ -30,11 +30,11 @@ const faqSchema = {
       <h1>Un site qui transforme vos chantiers en demandes de devis</h1>
       <p class="lead mt-5 sm:mt-7">Je crée des sites rapides et convaincants pour les artisans et les entreprises du bâtiment, {site.area}. Vos réalisations, vos avis et votre zone d’intervention, présentés pour donner envie de vous appeler.</p>
       <div class="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-        <a href="/contact/" class="btn btn-primary">Discuter de mon projet</a>
+        <a href="/contact/" data-umami-event="clic-contact" class="btn btn-primary">Discuter de mon projet</a>
         <a href="/exemples/" class="btn btn-secondary">Voir les exemples</a>
       </div>
       <p class="mt-5 text-muted sm:mt-7">{site.firstName}, développeur web à {site.city} ({site.postalCode.slice(0, 2)}). Travail à distance, {site.area}. Un seul interlocuteur, du premier appel à la mise en ligne.</p>
-      <p class="mt-3"><a href={phoneHref(site.phone)} class="inline-flex min-h-11 items-center gap-2 font-semibold tabular-nums hover:underline"><Icon name="phone" size={18} class="text-accent" />{site.phone}</a></p>
+      <p class="mt-3"><a href={phoneHref(site.phone)} data-umami-event="clic-telephone" class="inline-flex min-h-11 items-center gap-2 font-semibold tabular-nums hover:underline"><Icon name="phone" size={18} class="text-accent" />{site.phone}</a></p>
     </div>
     <div class="lg:col-span-6">
       <a href={hero.url} tabindex="-1" aria-hidden="true" class="block"><Devices desktop={hero.desktop} mobile={hero.mobile} name={hero.demoName} eager /></a>
@@ -113,7 +113,7 @@ const faqSchema = {
         <p class="mt-3 text-muted">{offer.priceNote}</p>
         <p class="mt-6">Un site complet de {offer.pages}, hébergement standard et domaine .fr inclus la première année, prêt à recevoir des demandes. Règlement en deux fois (50 % à la commande, 50 % à la mise en ligne).</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/contact/" class="btn btn-primary">Discuter de mon projet</a>
+          <a href="/contact/" data-umami-event="clic-contact" class="btn btn-primary">Discuter de mon projet</a>
           <a href="/offre/" class="btn btn-secondary">Le détail de l’offre</a>
         </div>
       </div>

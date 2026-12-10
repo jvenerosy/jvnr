@@ -13,7 +13,15 @@ for (const [slug, theme] of Object.entries(demos)) {
   rmSync(out, { recursive: true, force: true });
   execFileSync('npx', ['astro', 'build', '--silent'], {
     cwd: root, stdio: 'inherit',
-    env: { ...process.env, THEME: theme, BASE: base, OUT_DIR: out, BACK_URL: '/' },
+    env: {
+      ...process.env,
+      THEME: theme,
+      BASE: base,
+      OUT_DIR: out,
+      BACK_URL: '/',
+      UMAMI_SCRIPT_URL: 'https://analytics.jvnr.fr/script.js',
+      UMAMI_WEBSITE_ID: '5f1a2ae4-4444-4bdc-979c-2ea0f4ecfdd4',
+    },
   });
   // Astro préfixe ses propres fichiers (/_astro/) ; le template écrit ses liens en dur (« /devis/ », « /fonts/… »).
   rewriteDir(out, base);

@@ -88,7 +88,7 @@ const serviceSchema = {
         <h2 id="offre-principale">Site internet artisan</h2>
         <p class="mt-6 font-display text-[clamp(3.5rem,8vw,6rem)] leading-none font-bold tracking-tight tabular-nums">{euros(offer.price)}</p>
         <p class="mt-3 text-muted">{offer.priceNote}</p>
-        <a href="/contact/" class="btn btn-primary mt-8">Discuter de mon projet</a>
+        <a href="/contact/" data-umami-event="clic-contact" class="btn btn-primary mt-8">Discuter de mon projet</a>
       </div>
       <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
         {offerItems.map((o) => (

@@ -166,3 +166,48 @@ test('GEO : llms.txt présent et faits clés en clair dans le HTML statique', ()
     assert.ok(home.includes(fact) || home.includes(fact.replace('\u202f', ' ')), `accueil doit afficher ${fact}`);
   }
 });
+
+test('Umami : balise exacte sur pages publiques + 4 démos, événements agrégés, zéro traceur tiers', () => {
+  const umamiTag = '<script defer src="https://analytics.jvnr.fr/script.js" data-website-id="5f1a2ae4-4444-4bdc-979c-2ea0f4ecfdd4"></script>';
+  const forbiddenTrackers = /google-analytics|googletagmanager|gtag\(|fbevents\.js|fbq\(/i;
+
+  for (const page of INDEXABLE_PAGES) {
+    const html = read(page.file);
+    const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? '';
+    assert.ok(head.includes(umamiTag), `balise Umami manquante dans <head> : ${page.file}`);
+    assert.doesNotMatch(html, forbiddenTrackers, `traceur tiers interdit : ${page.file}`);
+
+    const telLinks = [...html.matchAll(/<a\b[^>]*href="tel:[^"]*"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(telLinks.length >= 3, `liens tel: attendus sur ${page.file}`);
+    for (const tag of telLinks) {
+      assert.match(tag, /data-umami-event="clic-telephone"/, `clic-telephone manquant sur ${tag} (${page.file})`);
+    }
+
+    const contactLinks = [...html.matchAll(/<a\b[^>]*href="\/contact\/"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(contactLinks.length >= 4, `liens /contact/ attendus sur ${page.file}`);
+    for (const tag of contactLinks) {
+      assert.match(tag, /data-umami-event="clic-contact"/, `clic-contact manquant sur ${tag} (${page.file})`);
+    }
+  }
+
+  assert.ok(!read('404.html').includes('analytics.jvnr.fr'), '404.html ne doit pas charger Umami');
+
+  for (const slug of Object.keys(demos)) {
+    const demoDir = join(dist, 'exemples', slug);
+    const demoHtmlFiles = readdirSync(demoDir, { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.endsWith('.html'))
+      .map((e) => join(e.parentPath, e.name));
+    for (const file of demoHtmlFiles) {
+      const html = readFileSync(file, 'utf8');
+      const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? '';
+      assert.ok(head.includes(umamiTag), `balise Umami manquante dans démo : ${file.slice(dist.length)}`);
+      assert.doesNotMatch(html, forbiddenTrackers, `traceur tiers interdit dans démo : ${file.slice(dist.length)}`);
+      assert.doesNotMatch(html, /data-umami-event="clic-telephone"/, `ne pas suivre les faux téléphones de démo : ${file.slice(dist.length)}`);
+    }
+  }
+
+  const privacy = read('confidentialite/index.html');
+  for (const mention of ['Umami Analytics', 'analytics.jvnr.fr', 'aucun cookie', 'OVH']) {
+    assert.ok(privacy.includes(mention), `confidentialite doit mentionner « ${mention} »`);
+  }
+});
