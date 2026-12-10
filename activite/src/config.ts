@@ -26,7 +26,7 @@ export const site = {
   phone: '06 98 16 41 67',
 
   /** E-mail professionnel affiché sur le site. */
-  email: 'julien.venerosy@gmail.com',
+  email: 'contact@jvnr.fr',
 
   /** Nom de domaine utilisé pour les URL canoniques, le sitemap et Open Graph. */
   domain: 'https://jvnr.fr',
